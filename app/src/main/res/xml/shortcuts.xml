@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="scan_ocr"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutShortLabel="@string/shortcut_scan_short"
+        android:shortcutLongLabel="@string/shortcut_scan_long">
+        <intent
+            android:action="io.appfactory.meterlens.action.SCAN_OCR"
+            android:targetClass="io.appfactory.meterlens.MainActivity"
+            android:targetPackage="io.appfactory.meterlens" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="log_reading"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_log"
+        android:shortcutShortLabel="@string/shortcut_log_short"
+        android:shortcutLongLabel="@string/shortcut_log_long">
+        <intent
+            android:action="io.appfactory.meterlens.action.LOG_READING"
+            android:targetClass="io.appfactory.meterlens.MainActivity"
+            android:targetPackage="io.appfactory.meterlens" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="bill_forecast"
+        android:enabled="true"
+        android:icon="@drawable/ic_meterlens_notif"
+        android:shortcutShortLabel="@string/shortcut_forecast_short"
+        android:shortcutLongLabel="@string/shortcut_forecast_long">
+        <intent
+            android:action="io.appfactory.meterlens.action.BILL_FORECAST"
+            android:targetClass="io.appfactory.meterlens.MainActivity"
+            android:targetPackage="io.appfactory.meterlens" />
+    </shortcut>
+</shortcuts>

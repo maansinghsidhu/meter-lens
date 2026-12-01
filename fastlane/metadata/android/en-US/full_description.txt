@@ -1,0 +1,28 @@
+Track electricity, gas, water, heating, and solar utility meters 100% offline with zero ads or accounts. Capture timestamped photo proofs, forecast utility bills, scan 7-segment & rolling-drum dials with offline camera OCR, and catch hidden water leaks early.
+
+Designed like a Swiss precision instrument ledger, MeterLens turns manual meter checks into clean daily burn rates, verified billing evidence, and actionable cost forecasts—all stored privately on your device.
+
+FREE OFFLINE CORE (ZERO ADS, ZERO SIGN-UP)
+• Unlimited Utility Meters: Track Electricity, Gas, Water, Heating, and Solar Net-Metering with configurable dial digits and decimals.
+• Timestamped Photo-Proof & SHA-256 Integrity: Attach a local photo to every reading with an embedded SHA-256 checksum for landlord or utility billing disputes.
+• Normalized Daily & Monthly Charts: Interactive consumption charts normalize irregular reading intervals into true unit/day burn rates against your rolling baseline.
+• Flat & Dual-Tariff Bill Forecaster: Model flat rates, day/night tariffs, daily standing charges, and solar export credits to forecast your next bill.
+• ECAS CSV Import & JSON/CSV Backup: Import existing meter logs via ECAS CSV and export complete offline backups anytime.
+• Instant Sample Home Lab: Load realistic sample meters with one tap to test charts, forecasts, and OCR immediately.
+
+PRO TOOLS (100% ON-DEVICE)
+• Offline Camera Meter OCR: Scan 7-segment LCDs and mechanical rolling-drum registers on-device with torch control, glare compensation, and per-digit confidence highlights for instant tap-to-correct verification.
+• Hidden Water Leak & Standby Anomaly Radar: Rolling-baseline and seasonal spike detection flags unexpected overnight water flow or standby power jumps before your bill arrives.
+• Multi-Tier Time-of-Use (TOU) Tariffs: Configure peak/off-peak TOU schedules and tiered consumption blocks.
+• Photo-Proof PDF Dispute Report: Export formatted multi-reading PDF packets with register deltas, timestamps, and photo-proof checksums.
+
+BUILT FOR ANDROID
+• Glance Home Screen Widget: Pin your monthly estimated bill and daily burn rate with 1-tap Scan OCR and +Log actions.
+• 1st-of-Month Reading Reminders: Customizable monthly notification reminders with inline Scan OCR and Quick Log actions.
+• Static App Shortcuts & Photo Share Target: Launch straight into Scan OCR, Log Reading, or Bill Forecast, or share a meter photo from your Gallery.
+• Drafting Paper Light & Substation Graphite Dark Modes: Tabular JetBrains Mono counter drums, 1dp gauge hairlines, and optional Material You dynamic color.
+
+PRIVACY & OPEN SOURCE GUARANTEE
+• Zero ads, zero analytics, zero tracking SDKs, and no mandatory sign-up wall.
+• Open source under Apache License 2.0.
+• FOSS builds remove INTERNET and ACCESS_NETWORK_STATE permissions completely—your meter readings, tariffs, and photo proofs never leave your phone.

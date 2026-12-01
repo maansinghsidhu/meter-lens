@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MeterLens</string>
+    <string name="share_meter_photo">Scan Meter Photo with MeterLens</string>
+    <string name="widget_label">MeterLens Burn &amp; Bill</string>
+    <string name="widget_description">Monthly estimated utility bill and daily burn rate across pinned meters.</string>
+    <string name="shortcut_scan_short">Scan Meter</string>
+    <string name="shortcut_scan_long">Scan Utility Meter with Camera OCR</string>
+    <string name="shortcut_log_short">Log Reading</string>
+    <string name="shortcut_log_long">Log Utility Meter Reading</string>
+    <string name="shortcut_forecast_short">Bill Forecast</string>
+    <string name="shortcut_forecast_long">View Monthly Bill Forecast &amp; Anomalies</string>
+</resources>

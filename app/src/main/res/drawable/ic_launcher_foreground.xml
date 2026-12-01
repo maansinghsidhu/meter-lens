@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Precision Aperture Corners -->
+    <path
+        android:strokeColor="#60A5FA"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="square"
+        android:pathData="M24,36 L24,24 L36,24 M72,24 L84,24 L84,36 M84,72 L84,84 L72,84 M36,84 L24,84 L24,72" />
+    <!-- Counter Drum Bezel -->
+    <path
+        android:fillColor="#171D26"
+        android:strokeColor="#3B82F6"
+        android:strokeWidth="2.2"
+        android:pathData="M28,42 L80,42 A3,3 0 0,1 83,45 L83,63 A3,3 0 0,1 80,66 L28,66 A3,3 0 0,1 25,63 L25,45 A3,3 0 0,1 28,42 Z" />
+    <!-- Drum Dividers -->
+    <path
+        android:strokeColor="#2D3748"
+        android:strokeWidth="1.2"
+        android:pathData="M40,42 L40,66 M54,42 L54,66 M68,42 L68,66" />
+    <!-- Decimal Accent Wheel (Red/Copper Utility Drum) -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M69,43.5 L81.5,43.5 L81.5,64.5 L69,64.5 Z" />
+    <!-- 7-Segment Illuminated Digits -->
+    <path
+        android:strokeColor="#F1F5F9"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M30,48 H35 M30,48 V54 M35,48 V54 M30,54 V60 M35,54 V60 M30,60 H35" />
+    <path
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M44,48 H50 M50,48 V54 M44,54 H50 M44,54 V60 M44,60 H50" />
+    <path
+        android:strokeColor="#34D399"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M58,48 H64 M64,48 V60 M58,54 H64" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M73,48 V60 M73,48 H77 V54 H73" />
+    <!-- Top Gauge Arc Indicator -->
+    <path
+        android:strokeColor="#34D399"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M38,32 L70,32" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M54,73 L58,79 L50,79 Z" />
+</vector>

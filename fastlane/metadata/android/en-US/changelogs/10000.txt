@@ -1,0 +1,8 @@
+MeterLens v1.0.0 — Initial Release:
+• Unlimited offline Electricity, Gas, Water, Heating & Solar meters
+• Timestamped photo-proof attachments with SHA-256 checksums
+• On-device 7-segment LCD & rolling-drum camera OCR with glare compensation
+• Hidden water leak & standby power anomaly alerts
+• Flat, Day/Night & multi-tier TOU bill forecaster + PDF dispute report export
+• ECAS CSV import & JSON/CSV backup
+• Glance home widget, 1st-of-month reminders & app shortcuts

@@ -1,0 +1,8 @@
+app/src/play/google-services.json
+local.properties
+keystore.properties
+*.keystore
+*.jks
+.gradle/
+build/
+app/build/
