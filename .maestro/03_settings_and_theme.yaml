@@ -1,0 +1,17 @@
+appId: io.appfactory.meterlens
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "MeterLens"
+    timeout: 15000
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Distribution & Tenant Isolation"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Dark"
+    direction: DOWN
+- tapOn: "Dark"
+- assertVisible: "Drafting Theme & Currency"
+- takeScreenshot: "04-settings-dark-theme"

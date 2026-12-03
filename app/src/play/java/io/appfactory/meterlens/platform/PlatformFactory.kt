@@ -8,4 +8,6 @@ object PlatformFactory {
     fun createCloudSyncRepository(context: Context): CloudSyncRepository = PlatformCloudSyncRepository(context)
 
     fun createMeterOcrEngine(): MeterOcrEngine = PlatformMeterOcrEngine()
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

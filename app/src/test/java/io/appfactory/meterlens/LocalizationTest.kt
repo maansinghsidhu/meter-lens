@@ -63,8 +63,14 @@ class LocalizationTest {
             assertFalse("Blank app_name for ${locale.languageTag}", appName.isBlank())
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
-            assertTrue("Missing formatted count for ${locale.languageTag}", footerSample.contains("4"))
-            assertTrue("Missing formatted percent for ${locale.languageTag}", confSample.contains("95"))
+            assertTrue(
+                "Missing formatted count for ${locale.languageTag}",
+                footerSample.contains("4") || footerSample.contains("٤"),
+            )
+            assertTrue(
+                "Missing formatted percent for ${locale.languageTag}",
+                confSample.contains("95") || confSample.contains("٩٥"),
+            )
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
         }
     }

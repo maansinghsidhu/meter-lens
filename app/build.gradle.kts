@@ -62,6 +62,7 @@ android {
     }
 
     val keystorePropsFile = rootProject.file("keystore.properties")
+    val envKeystorePath = System.getenv("PLAY_KEYSTORE_PATH")
     signingConfigs {
         if (keystorePropsFile.exists()) {
             val props = Properties().apply { keystorePropsFile.inputStream().use { load(it) } }
@@ -70,6 +71,13 @@ android {
                 storePassword = props.getProperty("storePassword")
                 keyAlias = props.getProperty("keyAlias")
                 keyPassword = props.getProperty("keyPassword")
+            }
+        } else if (!envKeystorePath.isNullOrBlank() && file(envKeystorePath).exists()) {
+            create("release") {
+                storeFile = file(envKeystorePath)
+                storePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PLAY_KEY_ALIAS")
+                keyPassword = System.getenv("PLAY_KEY_PASSWORD")
             }
         }
     }
@@ -183,6 +191,7 @@ dependencies {
     "playImplementation"(libs.firebase.auth)
     "playImplementation"(libs.firebase.firestore)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
+    "playImplementation"("com.google.android.play:review-ktx:2.0.2")
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
