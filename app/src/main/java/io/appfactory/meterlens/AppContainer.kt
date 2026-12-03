@@ -10,6 +10,7 @@ import io.appfactory.meterlens.data.repository.MeterPortabilityService
 import io.appfactory.meterlens.platform.AccountAuthRepository
 import io.appfactory.meterlens.platform.CloudSyncRepository
 import io.appfactory.meterlens.platform.EntitlementRepository
+import io.appfactory.meterlens.platform.InAppReviewHelper
 import io.appfactory.meterlens.platform.LocalPreviewEntitlementRepository
 import io.appfactory.meterlens.platform.MeterOcrEngine
 import io.appfactory.meterlens.platform.PlatformFactory
@@ -54,5 +55,9 @@ class AppContainer(context: Context) {
 
     val meterOcrEngine: MeterOcrEngine by lazy {
         PlatformFactory.createMeterOcrEngine()
+    }
+
+    val inAppReviewHelper: InAppReviewHelper by lazy {
+        PlatformFactory.createInAppReviewHelper()
     }
 }

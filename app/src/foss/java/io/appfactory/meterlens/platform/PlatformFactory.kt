@@ -10,4 +10,6 @@ object PlatformFactory {
         PlatformCloudSyncRepository()
 
     fun createMeterOcrEngine(): MeterOcrEngine = PlatformMeterOcrEngine()
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

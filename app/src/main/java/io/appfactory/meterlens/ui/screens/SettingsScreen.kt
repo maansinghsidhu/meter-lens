@@ -118,7 +118,9 @@ fun SettingsScreen(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { TierSwitcherCard(state = state, onSetTier = onSetTier) }
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            item { TierSwitcherCard(state = state, onSetTier = onSetTier) }
+        }
         item { AccountAndTenantCard(state, { onSignIn(activity) }, onSignOut, onSyncCloud) }
         item {
             ReminderSettingsCard(

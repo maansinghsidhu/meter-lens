@@ -1,14 +1,19 @@
 # MeterLens
 
+![MeterLens Feature Graphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
+
 **Offline-first electricity, gas, water, heating & solar utility meter tracker with camera OCR, SHA-256 photo proofs, leak anomaly detection, and bill forecasting — zero ads, zero accounts, and zero internet permission in FOSS builds.**
 
 > **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
 
+[![Website](https://img.shields.io/badge/Website-MeterLens-0F172A?logo=googlechrome&logoColor=white)](https://maansinghsidhu.github.io/northfield-software-ltd/apps/meter-lens.html)
 [![Google Play](https://img.shields.io/badge/Google%20Play-MeterLens-1D4ED8?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=io.appfactory.meterlens)
 [![F-Droid](https://img.shields.io/badge/F--Droid-FOSS%20Build-0891B2?logo=fdroid&logoColor=white)](https://f-droid.org/packages/io.appfactory.meterlens/)
 [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-FOSS%20APK-D97706?logo=android&logoColor=white)](https://apt.izzysoft.de/fdroid/index/apk/io.appfactory.meterlens)
-[![GitHub Releases](https://img.shields.io/badge/GitHub%20Releases-Signed%20FOSS%20APK-181715?logo=github&logoColor=white)](../../releases)
+[![GitHub Releases](https://img.shields.io/badge/GitHub%20Releases-Signed%20FOSS%20APK-181715?logo=github&logoColor=white)](https://github.com/maansinghsidhu/meter-lens/releases)
 [![License](https://img.shields.io/badge/License-Apache%202.0-059669.svg)](LICENSE)
+
+**Product Page:** [maansinghsidhu.github.io/northfield-software-ltd/apps/meter-lens.html](https://maansinghsidhu.github.io/northfield-software-ltd/apps/meter-lens.html) · **Signed FOSS APKs:** [GitHub Releases](https://github.com/maansinghsidhu/meter-lens/releases)
 
 Package ID: `io.appfactory.meterlens` · Version: `1.0.0` (`10000`) · Min SDK: `26` (Android 8.0) · Target SDK: `35` (Android 15) · Stack: Kotlin, Jetpack Compose, Material 3, Room, DataStore, Glance, WorkManager, CameraX
 

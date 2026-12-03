@@ -1,0 +1,21 @@
+appId: io.appfactory.meterlens
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "MeterLens"
+    timeout: 15000
+- tapOn: "Sample Home"
+- extendedWaitUntil:
+    visible: "Main Panel Electric"
+    timeout: 10000
+- tapOn: "Water"
+- assertVisible: "Basement Water Main"
+- tapOn: "All"
+- assertVisible: "Main Panel Electric"
+- tapOn: "Analytics"
+- extendedWaitUntil:
+    visible: "Water Leak & Standby Anomaly Radar"
+    timeout: 10000
+- assertVisible: "Monthly Bill Distribution by Meter"
+- takeScreenshot: "03-analytics-forecast"
