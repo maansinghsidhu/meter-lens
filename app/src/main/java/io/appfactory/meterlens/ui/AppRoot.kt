@@ -47,12 +47,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.meterlens.AppContainer
 import io.appfactory.meterlens.MeterLensApplication
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.data.preferences.ThemeMode
 import io.appfactory.meterlens.domain.model.CaptureMethod
 import io.appfactory.meterlens.domain.model.UtilityMeter
@@ -168,6 +170,7 @@ private fun AppRootHost(
 
     val callbacks =
         rememberAppNavCallbacks(
+            context = context,
             state = state,
             mainVm = mainVm,
             navigateTo = navigateTo,
@@ -212,6 +215,7 @@ private fun AppRootHost(
 
 @Suppress("LongParameterList")
 private fun rememberAppNavCallbacks(
+    context: Context,
     state: MeterLensUiState,
     mainVm: MeterLensViewModel,
     navigateTo: (AppNavDestination) -> Unit,
@@ -236,10 +240,8 @@ private fun rememberAppNavCallbacks(
             navigateTo(AppNavDestination.OCR_SCAN)
         } else {
             mainVm.requestProFeature(
-                title = "Camera Meter OCR",
-                summary =
-                "Decode 7-segment LCDs and rolling mechanical dials offline with torch control, " +
-                    "glare compensation, and per-digit confidence correction.",
+                title = context.getString(R.string.pro_ocr_title),
+                summary = context.getString(R.string.pro_ocr_summary),
             )
         }
     },
@@ -303,17 +305,7 @@ private fun AppScaffoldLayout(
                 modifier = Modifier.weight(1f),
                 contentWindowInsets = scaffoldInsets,
                 snackbarHost = { SnackbarHost(snackbarHostState) },
-                topBar = {
-                    if (isTopLevel) {
-                        CenterAlignedTopAppBar(
-                            title = { Text("MeterLens", style = MaterialTheme.typography.titleLarge) },
-                            colors =
-                            TopAppBarDefaults.centerAlignedTopAppBarColors(
-                                containerColor = MaterialTheme.colorScheme.background,
-                            ),
-                        )
-                    }
-                },
+                topBar = { if (isTopLevel) AppTopBar() },
                 bottomBar = {
                     if (!isWide && isTopLevel) {
                         AppBottomNav(activeDest = activeDest, onSelect = callbacks.onNavigate)
@@ -361,15 +353,25 @@ private fun AppScaffoldLayout(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppTopBar() {
+    CenterAlignedTopAppBar(
+        title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge) },
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+    )
+}
+
 @Composable
 private fun AppBottomNav(activeDest: AppNavDestination, onSelect: (AppNavDestination) -> Unit) {
     NavigationBar {
         TOP_LEVEL_TABS.forEach { tab ->
+            val label = stringResource(tab.labelRes)
             NavigationBarItem(
                 selected = activeDest == tab.dest,
                 onClick = { onSelect(tab.dest) },
-                icon = { Icon(tab.icon, contentDescription = tab.label) },
-                label = { Text(tab.label) },
+                icon = { Icon(tab.icon, contentDescription = label) },
+                label = { Text(label) },
             )
         }
     }
@@ -379,11 +381,12 @@ private fun AppBottomNav(activeDest: AppNavDestination, onSelect: (AppNavDestina
 private fun AppRail(activeDest: AppNavDestination, onSelect: (AppNavDestination) -> Unit) {
     NavigationRail {
         TOP_LEVEL_TABS.forEach { tab ->
+            val label = stringResource(tab.labelRes)
             NavigationRailItem(
                 selected = activeDest == tab.dest,
                 onClick = { onSelect(tab.dest) },
-                icon = { Icon(tab.icon, contentDescription = tab.label) },
-                label = { Text(tab.label) },
+                icon = { Icon(tab.icon, contentDescription = label) },
+                label = { Text(label) },
             )
         }
     }
@@ -394,7 +397,9 @@ private fun HomeFab(tier: AppTier, onClick: () -> Unit) {
     FloatingActionButton(onClick = onClick) {
         Icon(
             imageVector = if (tier == AppTier.PRO) Icons.Default.CameraAlt else Icons.Default.Add,
-            contentDescription = if (tier == AppTier.PRO) "Scan Meter OCR" else "Log Reading",
+            contentDescription = stringResource(
+                if (tier == AppTier.PRO) R.string.fab_scan_ocr else R.string.fab_log_reading,
+            ),
         )
     }
 }
@@ -493,10 +498,8 @@ private fun RenderMeterDetail(
                 mainVm.exportDisputePdf(s) { pdfFile -> sharePdfFile(context, pdfFile) }
             } else {
                 mainVm.requestProFeature(
-                    title = "Photo-Proof PDF Dispute Report",
-                    summary =
-                    "Export a timestamped multi-page PDF packet combining reading logs, " +
-                        "tariff breakdowns, anomaly evidence, and SHA-256 photo proofs.",
+                    title = context.getString(R.string.pro_pdf_title),
+                    summary = context.getString(R.string.pro_pdf_summary),
                 )
             }
         },
@@ -554,6 +557,7 @@ private fun RenderOcrScan(
     callbacks: AppNavCallbacks,
     modifier: Modifier = Modifier,
 ) {
+    val capturedNote = stringResource(R.string.ocr_captured_note)
     OcrScanScreen(
         tier = state.tier,
         meters = state.meters,
@@ -588,7 +592,7 @@ private fun RenderOcrScan(
                 captureMethod = CaptureMethod.OCR_CAMERA,
                 ocrConfidence = conf,
                 isResetRollover = false,
-                notes = "Captured via On-Device OCR",
+                notes = capturedNote,
                 photoBitmap = bmp,
                 photoUri = null,
             ) {
@@ -615,6 +619,7 @@ private fun AppRootDialogs(
     val meterTarget = editMeterId?.let { id -> state.meters.firstOrNull { it.id == id } }
     val tariffTarget = editTariffId?.let { id -> state.tariffs.firstOrNull { it.id == id } }
 
+    val context = LocalContext.current
     if (showCreateMeter || meterTarget != null) {
         MeterEditorDialog(
             initialMeter = meterTarget,
@@ -634,10 +639,8 @@ private fun AppRootDialogs(
             isProUnlocked = state.tier == AppTier.PRO,
             onRequirePro = {
                 mainVm.requestProFeature(
-                    title = "Multi-Tier & TOU Tariff Engine",
-                    summary =
-                    "Model conservation block tiers, Peak/Mid/Off-Peak Time-of-Use schedules, " +
-                        "and solar feed-in export credits.",
+                    title = context.getString(R.string.pro_tou_title),
+                    summary = context.getString(R.string.pro_tou_summary),
                 )
             },
             onDismiss = onDismissTariff,
@@ -667,6 +670,8 @@ private fun sharePdfFile(context: Context, pdfFile: File) {
                 putExtra(Intent.EXTRA_STREAM, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-        context.startActivity(Intent.createChooser(shareIntent, "Share Billing Dispute Report"))
+        context.startActivity(
+            Intent.createChooser(shareIntent, context.getString(R.string.share_dispute_report_chooser)),
+        )
     }
 }

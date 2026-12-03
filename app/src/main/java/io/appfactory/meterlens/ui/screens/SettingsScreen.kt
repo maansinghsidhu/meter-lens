@@ -2,6 +2,8 @@ package io.appfactory.meterlens.ui.screens
 
 import android.Manifest
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -18,35 +20,49 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Upload
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.appfactory.meterlens.BuildConfig
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.data.preferences.ThemeMode
 import io.appfactory.meterlens.platform.AccountState
+import io.appfactory.meterlens.platform.AppLocaleManager
 import io.appfactory.meterlens.platform.AppTier
 import io.appfactory.meterlens.platform.DistributionInfo
 import io.appfactory.meterlens.platform.TenantConfig
@@ -73,7 +89,8 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = context.findActivity()
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
 
     val notifPermissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -101,29 +118,20 @@ fun SettingsScreen(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
-            TierSwitcherCard(state = state, onSetTier = onSetTier)
-        }
-        item {
-            AccountAndTenantCard(
-                state = state,
-                onSignIn = { onSignIn(activity) },
-                onSignOut = onSignOut,
-                onSyncCloud = onSyncCloud,
-            )
-        }
+        item { TierSwitcherCard(state = state, onSetTier = onSetTier) }
+        item { AccountAndTenantCard(state, { onSignIn(activity) }, onSignOut, onSyncCloud) }
         item {
             ReminderSettingsCard(
                 state = state,
                 onUpdateReminder = onUpdateReminder,
                 onTestReminder = {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                    val hasPerm = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
                         PackageManager.PERMISSION_GRANTED
-                    ) {
-                        notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    } else {
+                    if (hasPerm) {
                         onSendTestReminder()
+                    } else {
+                        notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                     }
                 },
             )
@@ -137,6 +145,7 @@ fun SettingsScreen(
                 onLoadSampleHome = onLoadSampleHome,
             )
         }
+        item { LanguageSettingsCard(onOpenLanguagePicker = { showLanguageDialog = true }) }
         item {
             AppearanceSettingsCard(
                 state = state,
@@ -145,6 +154,10 @@ fun SettingsScreen(
                 onCurrencyChange = onCurrencyChange,
             )
         }
+    }
+
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = { showLanguageDialog = false })
     }
 }
 
@@ -156,11 +169,15 @@ private fun TierSwitcherCard(state: MeterLensUiState, onSetTier: (AppTier) -> Un
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Tier & Billing Architecture", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_tier_title), style = MaterialTheme.typography.titleMedium)
             Text(
                 text =
-                "Active Tier: ${state.tier.name} · Source: ${state.entitlementSource.name} · " +
-                    "Live Play Billing: ${BuildConfig.BILLING_ENABLED}",
+                stringResource(
+                    R.string.settings_tier_status_format,
+                    state.tier.name,
+                    state.entitlementSource.name,
+                    BuildConfig.BILLING_ENABLED.toString(),
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -171,12 +188,12 @@ private fun TierSwitcherCard(state: MeterLensUiState, onSetTier: (AppTier) -> Un
                 FilterChip(
                     selected = state.tier == AppTier.FREE,
                     onClick = { onSetTier(AppTier.FREE) },
-                    label = { Text("Free Core") },
+                    label = { Text(stringResource(R.string.settings_tier_free_chip)) },
                 )
                 FilterChip(
                     selected = state.tier == AppTier.PRO,
                     onClick = { onSetTier(AppTier.PRO) },
-                    label = { Text("Pro Preview") },
+                    label = { Text(stringResource(R.string.settings_tier_pro_chip)) },
                 )
             }
         }
@@ -196,17 +213,20 @@ private fun AccountAndTenantCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Distribution & Tenant Isolation", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_dist_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Channel: ${DistributionInfo.CHANNEL} · Tenant ID: ${TenantConfig.APP_TENANT_ID}",
+                text =
+                stringResource(
+                    R.string.settings_dist_channel_format,
+                    DistributionInfo.CHANNEL,
+                    TenantConfig.APP_TENANT_ID,
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (!state.isCloudSyncSupported) {
                 Text(
-                    text =
-                    "100% Open-Source FOSS build: zero GMS, zero Firebase, zero trackers, and zero " +
-                        "INTERNET permission. All readings, tariffs, and photo proofs stay strictly on-device.",
+                    text = stringResource(R.string.settings_dist_foss_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -214,20 +234,17 @@ private fun AccountAndTenantCard(
                 when (val acct = state.accountState) {
                     is AccountState.SignedOut -> {
                         Text(
-                            text =
-                            "Optional Google OAuth sync under /tenants/" +
-                                "${TenantConfig.APP_TENANT_ID}/users/{uid}/... " +
-                                "(never uploads photo proofs or PII).",
+                            text = stringResource(R.string.settings_dist_play_note, TenantConfig.APP_TENANT_ID),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         OutlinedButton(onClick = onSignIn) {
-                            Text("Sign in with Google (Optional)")
+                            Text(stringResource(R.string.settings_sign_in_google_btn))
                         }
                     }
                     is AccountState.SignedIn -> {
                         Text(
-                            text = "${acct.displayName} (${acct.provider})",
+                            text = stringResource(R.string.settings_account_format, acct.displayName, acct.provider),
                             style = MaterialTheme.typography.labelLarge,
                         )
                         FlowRow(
@@ -244,9 +261,17 @@ private fun AccountAndTenantCard(
                                     modifier = Modifier.size(16.dp),
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(if (state.isSyncing) "Syncing..." else "Sync Tenant Data")
+                                Text(
+                                    stringResource(
+                                        if (state.isSyncing) {
+                                            R.string.settings_syncing_btn
+                                        } else {
+                                            R.string.settings_sync_tenant_btn
+                                        },
+                                    ),
+                                )
                             }
-                            TextButton(onClick = onSignOut) { Text("Sign Out") }
+                            TextButton(onClick = onSignOut) { Text(stringResource(R.string.settings_sign_out_btn)) }
                         }
                     }
                 }
@@ -270,6 +295,8 @@ private fun ReminderSettingsCard(
     onTestReminder: () -> Unit,
 ) {
     val s = state.settings
+    val decreaseCd = stringResource(R.string.settings_decrease_day_cd)
+    val increaseCd = stringResource(R.string.settings_increase_day_cd)
     SwissHairlineCard {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -281,9 +308,9 @@ private fun ReminderSettingsCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("1st-of-Month Reading Reminder", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.settings_reminder_title), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        text = "WorkManager notification with Scan OCR & Quick Log actions",
+                        text = stringResource(R.string.settings_reminder_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -299,7 +326,7 @@ private fun ReminderSettingsCard(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    text = "Cycle Day: ${s.reminderDayOfMonth}",
+                    text = stringResource(R.string.settings_cycle_day_format, s.reminderDayOfMonth),
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.align(Alignment.CenterVertically),
                 )
@@ -315,7 +342,7 @@ private fun ReminderSettingsCard(
                         modifier =
                         Modifier
                             .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                            .semantics { contentDescription = "Decrease reminder cycle day" },
+                            .semantics { contentDescription = decreaseCd },
                     ) {
                         Text("-")
                     }
@@ -330,7 +357,7 @@ private fun ReminderSettingsCard(
                         modifier =
                         Modifier
                             .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                            .semantics { contentDescription = "Increase reminder cycle day" },
+                            .semantics { contentDescription = increaseCd },
                     ) {
                         Text("+")
                     }
@@ -338,7 +365,7 @@ private fun ReminderSettingsCard(
                 OutlinedButton(onClick = onTestReminder) {
                     Icon(Icons.Default.Notifications, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Test Alert")
+                    Text(stringResource(R.string.settings_test_alert_btn))
                 }
             }
         }
@@ -358,7 +385,7 @@ private fun DataPortabilityCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("ECAS CSV & Local Backup", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_data_title), style = MaterialTheme.typography.titleMedium)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -366,12 +393,12 @@ private fun DataPortabilityCard(
                 OutlinedButton(onClick = onImportCsv, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Import ECAS CSV")
+                    Text(stringResource(R.string.settings_import_csv_btn))
                 }
                 OutlinedButton(onClick = onExportCsv, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Default.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Export CSV")
+                    Text(stringResource(R.string.settings_export_csv_btn))
                 }
             }
             Row(
@@ -379,17 +406,100 @@ private fun DataPortabilityCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedButton(onClick = onExportJson, modifier = Modifier.weight(1f)) {
-                    Text("Backup JSON")
+                    Text(stringResource(R.string.settings_backup_json_btn))
                 }
                 OutlinedButton(onClick = onRestoreJson, modifier = Modifier.weight(1f)) {
-                    Text("Restore JSON")
+                    Text(stringResource(R.string.settings_restore_json_btn))
                 }
             }
             TextButton(onClick = onLoadSampleHome) {
-                Text("Load / Refresh 4 Sample Home Meters")
+                Text(stringResource(R.string.settings_load_sample_btn))
             }
         }
     }
+}
+
+@Composable
+private fun LanguageSettingsCard(onOpenLanguagePicker: () -> Unit) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            AppLocaleManager.getSelectedLocaleTag(context),
+            stringResource(R.string.language_system_default),
+        )
+    SwissHairlineCard {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Default.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(stringResource(R.string.settings_language_title), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            OutlinedButton(onClick = onOpenLanguagePicker) {
+                Text(stringResource(R.string.settings_language_change))
+            }
+        }
+    }
+}
+
+@Composable
+private fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -405,7 +515,7 @@ private fun AppearanceSettingsCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Drafting Theme & Currency", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -414,7 +524,7 @@ private fun AppearanceSettingsCard(
                     FilterChip(
                         selected = state.settings.themeMode == mode,
                         onClick = { onThemeChange(mode) },
-                        label = { Text(mode.name.lowercase().replaceFirstChar { it.uppercase() }) },
+                        label = { Text(stringResource(mode.labelRes)) },
                     )
                 }
             }
@@ -423,7 +533,7 @@ private fun AppearanceSettingsCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Material You Dynamic Color", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
                 Switch(checked = state.settings.dynamicColor, onCheckedChange = onDynamicColorChange)
             }
             Row(
@@ -440,4 +550,10 @@ private fun AppearanceSettingsCard(
             }
         }
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

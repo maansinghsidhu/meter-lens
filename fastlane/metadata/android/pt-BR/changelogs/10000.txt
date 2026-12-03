@@ -1,0 +1,7 @@
+MedidorLens v1.0.0 — Lançamento inicial:
+• Medidores offline ilimitados: luz, gás, água, aquecimento e solar
+• Fotos com carimbo de data/hora e checksum SHA-256
+• OCR local para LCD 7 segmentos e tambores com anti-reflexo
+• Alertas de vazamento de água e consumo em espera
+• Previsão de faturas (Fixa, Dia/Noite, TOU) e exportação PDF
+• Importação CSV ECAS, backup JSON/CSV, widget Glance e lembretes mensais

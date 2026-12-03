@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">表计镜头</string>
+    <string name="share_meter_photo">使用表计镜头扫描水电表照片</string>
+    <string name="widget_label">表计镜头 用量与账单</string>
+    <string name="widget_description">已置顶表计的每月预估账单和日均消耗速率。</string>
+    <string name="shortcut_scan_short">扫码抄表</string>
+    <string name="shortcut_scan_long">使用相机 OCR 扫描表计读数</string>
+    <string name="shortcut_log_short">手动抄表</string>
+    <string name="shortcut_log_long">记录水电气表读数</string>
+    <string name="shortcut_forecast_short">账单预测</string>
+    <string name="shortcut_forecast_long">查看月度账单预测与异常检测</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_meters">表计</string>
+    <string name="nav_analytics">分析</string>
+    <string name="nav_settings">设置</string>
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+    <string name="fab_scan_ocr">相机 OCR 抄表</string>
+    <string name="fab_log_reading">记录读数</string>
+
+    <!-- Domain Enums -->
+    <string name="utility_electricity">电力</string>
+    <string name="utility_gas">燃气</string>
+    <string name="utility_water">水表</string>
+    <string name="utility_heat">供暖</string>
+    <string name="utility_solar">光伏净计量</string>
+    <string name="utility_other">其他</string>
+
+    <string name="register_single">单费率字轮</string>
+    <string name="register_dual_day_night">峰谷双计费</string>
+    <string name="register_solar_net">购电 / 上网余电</string>
+
+    <string name="display_seven_segment_lcd">7段数码管 LCD</string>
+    <string name="display_mechanical_drum">机械滚轮字轮</string>
+
+    <string name="capture_ocr_camera">相机 OCR</string>
+    <string name="capture_manual">手动录入</string>
+    <string name="capture_import">ECAS CSV</string>
+
+    <string name="tariff_model_flat">单一电价</string>
+    <string name="tariff_model_dual">峰谷双费率</string>
+    <string name="tariff_model_multi_tier_tou">阶梯与分时 (TOU)</string>
+
+    <string name="anomaly_severity_normal">正常</string>
+    <string name="anomaly_severity_watch">偏高</string>
+    <string name="anomaly_severity_critical">异常警报</string>
+
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+
+    <!-- Pro Feature Gate Prompts & Dialog -->
+    <string name="pro_gate_title_format">%1$s (表计镜头 Pro)</string>
+    <string name="pro_gate_preview_note">计费当前处于本地预览模式。立即开启 Pro 预览，即可在本地免费测试相机 OCR 识数、漏水异常雷达、阶梯分时电价和带图证据 PDF 争议报告。</string>
+    <string name="pro_gate_enable_btn">开启 Pro 预览</string>
+    <string name="pro_gate_stay_free_btn">保持免费版</string>
+    <string name="pro_ocr_title">相机表计 OCR 识数</string>
+    <string name="pro_ocr_summary">完全离线识别 7 段数码管 LCD 与机械滚轮表盘，支持补光灯、防反光补偿和逐位置信度校正。</string>
+    <string name="pro_pdf_title">带图证据 PDF 争议报告</string>
+    <string name="pro_pdf_summary">导出带时间戳的多页 PDF 档案，汇总读数记录、费率明细、异常证据及 SHA-256 照片存证。</string>
+    <string name="pro_tou_title">多阶梯与分时 (TOU) 计费引擎</string>
+    <string name="pro_tou_summary">配置阶梯用量档位、尖峰/平段/低谷时段费率以及光伏上网补贴。</string>
+    <string name="share_dispute_report_chooser">分享账单争议报告</string>
+
+    <!-- Meters Screen -->
+    <string name="meters_hero_label">本月预估水电总账单</string>
+    <string name="meters_add_short">表计</string>
+    <string name="meters_status_footer_format">%1$d 个启用表计 · %2$s 版</string>
+    <string name="meters_alerts_badge_format">%1$d 条警报</string>
+    <string name="meters_filter_all">全部</string>
+    <string name="meters_filter_empty_format">没有匹配 %1$s 的表计</string>
+    <string name="meters_show_all_btn">显示全部表计</string>
+    <string name="meters_empty_title">精密公用事业表计账本</string>
+    <string name="meters_empty_body">完全离线记录水、电、气、供暖和光伏净计量表计。为每次抄表附加带时间戳的照片存证、预测账单并及早发现暗漏。</string>
+    <string name="meters_add_btn">添加表计</string>
+    <string name="meters_sample_home_btn">示例家庭</string>
+    <string name="meters_log_reading_btn">记录读数</string>
+    <string name="meters_scan_ocr_btn">OCR 扫描</string>
+    <string name="meters_ocr_pro_btn">OCR (Pro)</string>
+    <string name="meters_no_burn_rate">暂无日均用量</string>
+    <string name="meters_burn_rate_format">%1$s %2$s/天</string>
+    <string name="meters_est_bill_format">预估 %1$s/月</string>
+    <string name="meters_no_tariff">未关联费率</string>
+
+    <!-- Meter Detail Screen -->
+    <string name="detail_meter_not_found">未找到表计</string>
+    <string name="detail_back_to_ledger">返回账本</string>
+    <string name="detail_delete_title_format">删除 %1$s？</string>
+    <string name="detail_delete_body_format">将移除此表计以及全部 %1$d 条本地读数和照片存证。</string>
+    <string name="detail_reading_ledger_format">抄表台账 (%1$d)</string>
+    <string name="detail_edit_meter_cd">编辑表计</string>
+    <string name="detail_delete_meter_cd">删除表计</string>
+    <string name="detail_current_register_format">当前表盘读数 (%1$s)</string>
+    <string name="detail_secondary_register_format">副表读数: %1$s %2$s</string>
+    <string name="detail_chart_title">归一化消耗曲线</string>
+    <string name="detail_chart_daily">日均</string>
+    <string name="detail_chart_monthly">月度</string>
+    <string name="detail_chart_unit_per_day_format">%1$s/天</string>
+    <string name="detail_chart_secondary_daily_format">+%1$s %2$s / %3$s天</string>
+    <string name="detail_chart_secondary_monthly_format">%1$s (%2$s天)</string>
+    <string name="detail_forecast_title">账单预测与争议档案</string>
+    <string name="detail_pdf_report_btn">PDF 报告</string>
+    <string name="detail_pdf_pro_btn">PDF (Pro)</string>
+    <string name="detail_link_tariff_hint">请在“编辑表计”或“分析”中关联费率方案以预测账单。</string>
+    <string name="detail_projected_cycle_format">预计本月: %1$s · 当前周期: %2$s</string>
+    <string name="detail_anomaly_card_title">漏水与待机异常雷达</string>
+    <string name="detail_excess_waste_format">预估超额损耗: %1$s/月</string>
+    <string name="detail_delete_reading_cd_format">删除 %1$s 的读数</string>
+    <string name="detail_rollover_tag"> · 换表归零</string>
+    <string name="detail_proof_chip">存证</string>
+
+    <!-- Log Reading Screen -->
+    <string name="log_no_meters_title">记录读数前请先创建一个表计</string>
+    <string name="log_add_utility_meter_btn">添加表计</string>
+    <string name="log_screen_title">记录表计读数</string>
+    <string name="log_ocr_short_btn">OCR</string>
+    <string name="log_register_preview">字轮预览</string>
+    <string name="log_previous_logged_format">上次读数: %1$s %2$s</string>
+    <string name="log_label_day_peak_format">峰时 / 日间读数 (%1$s)</string>
+    <string name="log_label_grid_import_format">电网购入读数 (%1$s)</string>
+    <string name="log_label_counter_format">表计读数 (%1$s)</string>
+    <string name="log_invalid_reading_error">请输入有效的非负读数</string>
+    <string name="log_label_solar_export_format">光伏上网输出 (%1$s)</string>
+    <string name="log_label_night_offpeak_format">谷时 / 夜间 (%1$s)</string>
+    <string name="log_rollover_title">更换新表 / 满表归零</string>
+    <string name="log_rollover_subtitle">当新表从零重新计数时开启</string>
+    <string name="log_photo_replace_btn">已附带照片存证 (点击替换)</string>
+    <string name="log_photo_attach_btn">附加带时间戳的照片存证</string>
+    <string name="log_notes_label">备注 (可选)</string>
+    <string name="log_save_reading_btn">保存读数</string>
+
+    <!-- Analytics Screen -->
+    <string name="analytics_no_tariffs_hint">尚未配置费率。请创建单一费率、峰谷双费率或阶梯 TOU 方案。</string>
+    <string name="analytics_create_tariff_btn">创建费率</string>
+    <string name="analytics_cost_dist_title">各表计月度费用分布</string>
+    <string name="analytics_cost_secondary_format">%1$s/月</string>
+    <string name="analytics_tariff_studio_format">费率工作室 (%1$d)</string>
+    <string name="analytics_new_tariff_btn">新建费率</string>
+    <string name="analytics_anomaly_radar_title">暗漏与异常待机雷达</string>
+    <string name="analytics_anomaly_pro_pitch">基于滚动基线与季节性 MAD 算法的 Pro 检测器可自动发现马桶暗漏、加热器常开和待机功耗暴增。</string>
+    <string name="analytics_enable_pro_scan_btn">开启 Pro 预览进行检测</string>
+    <string name="analytics_anomaly_empty_hint">添加表计或加载示例家庭以监控基线与消耗异常。</string>
+    <string name="analytics_anomaly_rate_format">当前: %1$s %2$s/天 · 基线: %3$s %2$s/天</string>
+    <string name="analytics_tariff_rate_format">基础 %1$s/%2$s · 日固定费 %3$s/天</string>
+    <string name="analytics_edit_tariff_cd">编辑费率</string>
+    <string name="analytics_delete_tariff_cd">删除费率</string>
+
+    <!-- OCR Scan Screen -->
+    <string name="ocr_title">本地表计 OCR 识数</string>
+    <string name="ocr_detected_format">识别结果: %1$s %2$s</string>
+    <string name="ocr_confidence_format">置信度 %1$d%%</string>
+    <string name="ocr_rescan_btn">重新扫描</string>
+    <string name="ocr_save_proof_btn">保存 + 存证</string>
+    <string name="ocr_add_meter_first_hint">请先添加一个表计再保存扫描读数。</string>
+    <string name="ocr_frozen_capture_cd">已定格的表盘画面</string>
+    <string name="ocr_grant_camera_hint">请授予相机权限以实时识别，或在下方测试示例表盘</string>
+    <string name="ocr_camera_unavailable_hint">相机不可用 — 请选择照片或运行示例表盘测试</string>
+    <string name="ocr_grant_camera_btn">授权相机</string>
+    <string name="ocr_torch_btn">闪光灯</string>
+    <string name="ocr_live_btn">实时</string>
+    <string name="ocr_freeze_btn">定格</string>
+    <string name="ocr_photo_btn">相册</string>
+    <string name="ocr_test_seven_seg_btn">测试 7段 LCD</string>
+    <string name="ocr_test_drum_glare_btn">测试滚轮+反光</string>
+    <string name="ocr_pro_badge">表计镜头 PRO 工具</string>
+    <string name="ocr_pro_headline">离线 7段数码管与滚轮 OCR</string>
+    <string name="ocr_pro_body">支持离线扫描数字液晶和机械字轮，内置闪光灯控制、防反光补偿、逐位置信度条和一键纠错。</string>
+    <string name="ocr_enable_pro_now_btn">立即开启 Pro 预览</string>
+    <string name="ocr_switch_manual_btn">改用手动抄表 (免费)</string>
+    <string name="ocr_captured_note">通过本地离线 OCR 采集</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_tier_title">版本等级与计费架构</string>
+    <string name="settings_tier_status_format">当前等级: %1$s · 来源: %2$s · Play 计费启用: %3$s</string>
+    <string name="settings_tier_free_chip">免费核心版</string>
+    <string name="settings_tier_pro_chip">Pro 预览版</string>
+    <string name="settings_dist_title">分发渠道与租户隔离</string>
+    <string name="settings_dist_channel_format">渠道: %1$s · 租户 ID: %2$s</string>
+    <string name="settings_dist_foss_note" formatted="false">100% 开源 FOSS 构建：零 GMS、零 Firebase、零追踪器且无 INTERNET 权限。所有读数、费率和照片存证仅保存在本地设备。</string>
+    <string name="settings_dist_play_note">可选的 Google OAuth 同步路径 /tenants/%1$s/users/{uid}/...（绝不上传照片原图或个人敏感信息）。</string>
+    <string name="settings_sign_in_google_btn">使用 Google 登录 (可选)</string>
+    <string name="settings_account_format">%1$s (%2$s)</string>
+    <string name="settings_syncing_btn">同步中...</string>
+    <string name="settings_sync_tenant_btn">同步数据</string>
+    <string name="settings_sign_out_btn">退出登录</string>
+    <string name="settings_reminder_title">每月 1 日抄表提醒</string>
+    <string name="settings_reminder_subtitle">带 OCR 扫描与快速记录按钮的 WorkManager 通知</string>
+    <string name="settings_cycle_day_format">提醒日: 每月 %1$d 日</string>
+    <string name="settings_decrease_day_cd">减少提醒日期</string>
+    <string name="settings_increase_day_cd">增加提醒日期</string>
+    <string name="settings_test_alert_btn">测试通知</string>
+    <string name="settings_data_title">ECAS CSV 与本地备份</string>
+    <string name="settings_import_csv_btn">导入 ECAS CSV</string>
+    <string name="settings_export_csv_btn">导出 CSV</string>
+    <string name="settings_backup_json_btn">备份 JSON</string>
+    <string name="settings_restore_json_btn">恢复 JSON</string>
+    <string name="settings_load_sample_btn">加载 / 刷新 4 个示例家庭表计</string>
+    <string name="settings_appearance_title">制图主题与货币</string>
+    <string name="settings_dynamic_color">Material You 动态取色</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+    <string name="language_system_default">跟随系统</string>
+
+    <!-- Components & Charts -->
+    <string name="proof_dialog_title">照片存证详情</string>
+    <string name="proof_dialog_close_cd">关闭照片存证</string>
+    <string name="proof_dialog_image_cd_format">%1$s 的带时间戳表计照片</string>
+    <string name="proof_dialog_missing">本地存储中已找不到该照片文件。</string>
+    <string name="proof_dialog_reading_meta_format">读数: %1$s · 拍摄: %2$s</string>
+    <string name="proof_dialog_sha_format">SHA-256: %1$s</string>
+
+    <string name="ocr_digit_a11y_format">第 %1$d 位数字为 %2$s，置信度百分之 %3$d</string>
+    <string name="ocr_digit_slot_hint_format">第 %1$d 位 · 再次点击切换候选或微调</string>
+    <string name="ocr_digit_decrement_cd">减小选中数字</string>
+    <string name="ocr_digit_increment_cd">增大选中数字</string>
+
+    <string name="chart_empty_hint">记录 2 次以上读数后即可绘制归一化消耗曲线</string>
+    <string name="chart_header_value_format">%1$s: %2$s %3$s</string>
+    <string name="chart_canvas_cd_format">消耗图表: %1$d 个区间，%2$s %3$s %4$s</string>
+
+    <!-- Meter & Tariff Editor Dialogs -->
+    <string name="dialog_add_meter_title">添加表计</string>
+    <string name="dialog_edit_meter_title">编辑表计</string>
+    <string name="dialog_meter_label_hint">表计名称 (如 主电表)</string>
+    <string name="dialog_meter_name_error">请输入表计名称</string>
+    <string name="dialog_utility_type_label">能源类型</string>
+    <string name="dialog_measurement_unit_label">计量单位</string>
+    <string name="dialog_display_style_label">表盘样式与计费方式</string>
+    <string name="dialog_total_digits_format">总位数: %1$d</string>
+    <string name="dialog_decimals_format">小数位: %1$d</string>
+    <string name="dialog_linked_tariff_label">关联费率方案</string>
+    <string name="dialog_linked_tariff_none">无</string>
+    <string name="dialog_pin_widget_label">固定到桌面微件</string>
+    <string name="dialog_meter_notes_hint">安装位置 / 备注 (仅本地保存)</string>
+    <string name="dialog_save_meter_btn">保存表计</string>
+
+    <string name="dialog_create_tariff_title">创建费率方案</string>
+    <string name="dialog_edit_tariff_title">编辑费率方案</string>
+    <string name="dialog_save_tariff_btn">保存费率</string>
+    <string name="dialog_tariff_name_hint">费率名称 (如 居民峰谷电价)</string>
+    <string name="dialog_tariff_pro_option_format">%1$s (Pro)</string>
+    <string name="dialog_tariff_primary_rate_format">主费率 / 峰时单价 (%1$s / %2$s)</string>
+    <string name="dialog_tariff_night_rate_format">夜间 / 谷时单价 (%1$s)</string>
+    <string name="dialog_tariff_tier1_allowance_format">第一阶梯额度 (%1$s/月)</string>
+    <string name="dialog_tariff_tier2_rate_format">第二阶梯及以上单价 (%1$s)</string>
+    <string name="dialog_tariff_peak_rate_format">尖峰 TOU 单价 (%1$s)</string>
+    <string name="dialog_tariff_standing_charge_format">每日固定基础费 (%1$s/天)</string>
+    <string name="dialog_tariff_solar_credit_format">光伏上网补贴 (%1$s/kWh)</string>
+    <string name="dialog_tariff_cycle_day_format">账单周期结算日: 每月 %1$d 日</string>
+
+    <!-- ViewModel & Service Status Messages -->
+    <string name="msg_pro_enabled">已开启 Pro 预览：OCR 识数、漏水雷达、TOU 费率和 PDF 报告已解锁。</string>
+    <string name="msg_free_switched">已切换回免费版。</string>
+    <string name="msg_tier_update_failed_format">更新版本失败: %1$s</string>
+    <string name="msg_meter_saved_format">已保存 %1$s</string>
+    <string name="msg_meter_save_failed_format">保存表计失败: %1$s</string>
+    <string name="msg_meter_deleted">表计已删除</string>
+    <string name="msg_meter_delete_failed_format">删除表计失败: %1$s</string>
+    <string name="msg_tariff_saved_format">已保存费率 %1$s</string>
+    <string name="msg_tariff_save_failed_format">保存费率失败: %1$s</string>
+    <string name="msg_tariff_removed">费率已移除</string>
+    <string name="msg_tariff_delete_failed_format">删除费率失败: %1$s</string>
+    <string name="msg_photo_proof_unavailable">无法保存照片存证</string>
+    <string name="msg_photo_proof_failed_format">附加照片存证失败: %1$s</string>
+    <string name="msg_reading_logged">读数已记录</string>
+    <string name="msg_reading_logged_with_proof">读数与时间戳照片存证已保存</string>
+    <string name="msg_reading_save_failed_format">保存读数失败: %1$s</string>
+    <string name="msg_reading_deleted">读数已删除</string>
+    <string name="msg_reading_delete_failed_format">删除读数失败: %1$s</string>
+    <string name="msg_sample_home_loaded">已加载 4 个示例家庭表计（含漏水演示）</string>
+    <string name="msg_sample_home_failed_format">加载示例失败: %1$s</string>
+    <string name="msg_reminder_set_format">月度提醒已设为每月 %1$d 日</string>
+    <string name="msg_reminder_paused">月度提醒已暂停</string>
+    <string name="msg_test_reminder_scheduled">已安排测试提醒通知</string>
+    <string name="msg_csv_read_error">无法读取所选 CSV 文件</string>
+    <string name="msg_csv_empty">所选 CSV 文件为空</string>
+    <string name="msg_csv_imported_format">已向 %2$d 个新表计导入 %1$d 条读数（跳过 %3$d 条）</string>
+    <string name="msg_csv_import_failed_format">CSV 导入失败: %1$s</string>
+    <string name="msg_csv_exported">已导出 CSV 台账</string>
+    <string name="msg_csv_export_failed">导出 CSV 失败</string>
+    <string name="msg_csv_export_error_format">导出 CSV 失败: %1$s</string>
+    <string name="msg_json_saved">已保存 JSON 备份快照</string>
+    <string name="msg_json_save_failed">保存 JSON 备份失败</string>
+    <string name="msg_json_save_error_format">保存 JSON 备份失败: %1$s</string>
+    <string name="msg_json_read_error">无法读取 JSON 备份文件</string>
+    <string name="msg_json_empty">所选 JSON 备份文件为空</string>
+    <string name="msg_json_invalid_format">无效的备份文件: %1$s</string>
+    <string name="msg_pdf_generated_format">已生成 PDF 争议报告 (%1$s)</string>
+    <string name="msg_pdf_failed_format">PDF 导出失败: %1$s</string>
+    <string name="msg_signed_in_format">已登录为 %1$s (%2$s)</string>
+    <string name="msg_sign_in_failed_format">登录已取消或不可用: %1$s</string>
+    <string name="msg_signed_out">已退出登录</string>
+    <string name="msg_sync_failed_format">同步失败: %1$s</string>
+    <string name="msg_restored_backup_format">已恢复 %1$d 个表计、%2$d 条读数和 %3$d 个费率。</string>
+
+    <!-- OCR Scanner ViewModel Status Notes -->
+    <string name="ocr_status_align">请将表计数字对准取景框内</string>
+    <string name="ocr_status_camera_unavailable">相机不可用 — 请选择照片或运行示例表盘 OCR</string>
+    <string name="ocr_status_verified_suffix_format">%1$s (已核对)</string>
+    <string name="ocr_status_glare">检测到反光 — 请微调相机角度或开启闪光灯</string>
+    <string name="ocr_status_strong_lock_format">清晰锁定 (%1$d%%) — 点击定格确认</string>
+    <string name="ocr_status_reading_format">识别中 %1$s — 点击定格或微调位置</string>
+    <string name="ocr_status_decode_error">无法解码所选图片</string>
+    <string name="ocr_status_unexpected_error">发生意外识别错误</string>
+    <string name="ocr_status_failed_format">OCR 失败: %1$s</string>
+    <string name="ocr_status_analyzed_format">照片已分析 (%1$s) — 点击任意数字核对</string>
+    <string name="ocr_status_sample_glare_format">防反光补偿示例 (%1$s) — 如有需要可轻触修正</string>
+    <string name="ocr_status_sample_decoded_format">示例表盘已识别 (%1$s) · %2$s</string>
+
+    <!-- Widget & Reminder Worker -->
+    <string name="widget_header_brand">表计镜头</string>
+    <string name="widget_monthly_est_format">预估 %1$s / 月</string>
+    <string name="widget_empty_hint">置顶表计即可追踪月度预估账单与日均消耗。</string>
+    <string name="widget_burn_rate_format">%1$s %2$s/天</string>
+    <string name="widget_scan_ocr_btn">OCR 扫描</string>
+    <string name="widget_log_reading_btn">+ 抄表</string>
+    <string name="reminder_channel_name">每月抄表提醒</string>
+    <string name="reminder_channel_desc">每月 1 日提醒记录水电气表读数。</string>
+    <string name="reminder_default_meters">您的表计</string>
+    <string name="reminder_notif_title_format">记录 %1$s 表计读数</string>
+    <string name="reminder_notif_body_format">%1$s 的月度抄表提醒。立即拍照记录带时间戳的读数。</string>
+    <string name="reminder_action_scan">OCR 扫描</string>
+    <string name="reminder_action_quick_log">快速记录</string>
+
+    <!-- Localized Anomaly & Tariff UI Strings -->
+    <string name="anomaly_baseline_building_title">正在建立基线</string>
+    <string name="anomaly_baseline_building_body">在不同日期记录至少 3 次读数即可启用漏水与待机异常检测。</string>
+    <string name="anomaly_water_leak_title">检测到疑似漏水</string>
+    <string name="anomaly_thermal_surge_title">异常供暖/燃气激增</string>
+    <string name="anomaly_standby_load_title">高待机/异常持续负荷</string>
+    <string name="anomaly_critical_water_body_format">消耗量较季节基线激增 %1$s（%2$s 对比 %3$s %4$s/天）。请检查马桶水箱、室外水龙头及管道阀门。</string>
+    <string name="anomaly_critical_other_body_format">消耗量较季节基线激增 %1$s（%2$s 对比 %3$s %4$s/天）。请检查电暖器、空调或持续运行的电器。</string>
+    <string name="anomaly_watch_title_format">基线偏高漂移 (+%1$s)</string>
+    <string name="anomaly_watch_body_format">当前速率 (%1$s %2$s/天) 高于常规基线 %3$s %2$s/天。请在 24 小时后再次抄表确认。</string>
+    <string name="anomaly_normal_title">处于预期基线范围内</string>
+    <string name="anomaly_normal_body_format">当前 %1$s %2$s/天 与基线 %3$s %2$s/天 保持稳定一致。</string>
+
+    <string name="tariff_line_standard_rate">标准费率</string>
+    <string name="tariff_line_day_peak">日间 / 峰时</string>
+    <string name="tariff_line_night_offpeak">夜间 / 谷时</string>
+    <string name="tariff_line_solar_export">光伏上网补贴</string>
+    <string name="tariff_line_overflow_tier">超额阶梯</string>
+</resources>

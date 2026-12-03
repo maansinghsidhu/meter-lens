@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CompteurLens</string>
+    <string name="share_meter_photo">Scanner la photo avec CompteurLens</string>
+    <string name="widget_label">CompteurLens Conso &amp; Facture</string>
+    <string name="widget_description">Facture mensuelle estimée et rythme quotidien des compteurs épinglés.</string>
+    <string name="shortcut_scan_short">Scanner</string>
+    <string name="shortcut_scan_long">Scanner un compteur par OCR caméra</string>
+    <string name="shortcut_log_short">Relever</string>
+    <string name="shortcut_log_long">Saisir un relevé de compteur</string>
+    <string name="shortcut_forecast_short">Prévision</string>
+    <string name="shortcut_forecast_long">Voir la prévision de facture et anomalies</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_meters">Compteurs</string>
+    <string name="nav_analytics">Analyses</string>
+    <string name="nav_settings">Paramètres</string>
+    <string name="action_back">Retour</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="fab_scan_ocr">Scanner compteur OCR</string>
+    <string name="fab_log_reading">Saisir un relevé</string>
+
+    <!-- Domain Enums -->
+    <string name="utility_electricity">Électricité</string>
+    <string name="utility_gas">Gaz</string>
+    <string name="utility_water">Eau</string>
+    <string name="utility_heat">Chauffage</string>
+    <string name="utility_solar">Solaire net</string>
+    <string name="utility_other">Autre</string>
+
+    <string name="register_single">Cadran simple</string>
+    <string name="register_dual_day_night">Double Jour / Nuit</string>
+    <string name="register_solar_net">Import / Export solaire</string>
+
+    <string name="display_seven_segment_lcd">LCD 7 segments</string>
+    <string name="display_mechanical_drum">Rouleaux mécaniques</string>
+
+    <string name="capture_ocr_camera">Caméra OCR</string>
+    <string name="capture_manual">Manuel</string>
+    <string name="capture_import">CSV ECAS</string>
+
+    <string name="tariff_model_flat">Tarif fixe</string>
+    <string name="tariff_model_dual">Heures Pleines / Creuses</string>
+    <string name="tariff_model_multi_tier_tou">Paliers &amp; plages TOU</string>
+
+    <string name="anomaly_severity_normal">Nominal</string>
+    <string name="anomaly_severity_watch">Élevé</string>
+    <string name="anomaly_severity_critical">Alerte anomalie</string>
+
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+
+    <!-- Pro Feature Gate Prompts & Dialog -->
+    <string name="pro_gate_title_format">%1$s (CompteurLens Pro)</string>
+    <string name="pro_gate_preview_note">La facturation est en mode aperçu local. Activez Pro Preview pour tester gratuitement sur l\'appareil l\'OCR caméra, le radar de fuites, les tarifs TOU par paliers et l\'export PDF de litige.</string>
+    <string name="pro_gate_enable_btn">Activer Pro Preview</string>
+    <string name="pro_gate_stay_free_btn">Rester en Gratuit</string>
+    <string name="pro_ocr_title">OCR caméra pour compteurs</string>
+    <string name="pro_ocr_summary">Décodez hors ligne les écrans LCD 7 segments et compteurs à rouleaux avec torche, compensation d\'éblouissement et correction chiffre par chiffre.</string>
+    <string name="pro_pdf_title">Rapport PDF de litige avec photo</string>
+    <string name="pro_pdf_summary">Exportez un dossier PDF horodaté combinant relevés, détail tarifaire, preuves d\'anomalie et photos certifiées SHA-256.</string>
+    <string name="pro_tou_title">Moteur tarifaire paliers &amp; TOU</string>
+    <string name="pro_tou_summary">Modélisez les tranches progressives, plages Pointe/Creuse et crédits de revente solaire.</string>
+    <string name="share_dispute_report_chooser">Partager le dossier de litige</string>
+
+    <!-- Meters Screen -->
+    <string name="meters_hero_label">ESTIMATION MENSUELLE DU REGISTRE</string>
+    <string name="meters_add_short">Compteur</string>
+    <string name="meters_status_footer_format">%1$d compteur(s) actif(s) · Niveau %2$s</string>
+    <string name="meters_alerts_badge_format">%1$d alerte(s)</string>
+    <string name="meters_filter_all">Tous</string>
+    <string name="meters_filter_empty_format">Aucun compteur pour %1$s</string>
+    <string name="meters_show_all_btn">Tout afficher</string>
+    <string name="meters_empty_title">Registre de Compteurs de Précision</string>
+    <string name="meters_empty_body">Suivez électricité, gaz, eau, chauffage et solaire hors ligne. Joignez des photos horodatées, anticipez vos factures et détectez les fuites d\'eau cachées.</string>
+    <string name="meters_add_btn">Ajouter compteur</string>
+    <string name="meters_sample_home_btn">Maison exemple</string>
+    <string name="meters_log_reading_btn">Relever</string>
+    <string name="meters_scan_ocr_btn">Scanner OCR</string>
+    <string name="meters_ocr_pro_btn">OCR (Pro)</string>
+    <string name="meters_no_burn_rate">Pas encore de rythme</string>
+    <string name="meters_burn_rate_format">%1$s %2$s/jour</string>
+    <string name="meters_est_bill_format">Est. %1$s/mois</string>
+    <string name="meters_no_tariff">Aucun tarif lié</string>
+
+    <!-- Meter Detail Screen -->
+    <string name="detail_meter_not_found">Compteur introuvable</string>
+    <string name="detail_back_to_ledger">Retour au registre</string>
+    <string name="detail_delete_title_format">Supprimer %1$s ?</string>
+    <string name="detail_delete_body_format">Supprime ce compteur ainsi que ses %1$d relevé(s) locaux et preuves photo.</string>
+    <string name="detail_reading_ledger_format">HISTORIQUE DES RELEVÉS (%1$d)</string>
+    <string name="detail_edit_meter_cd">Modifier le compteur</string>
+    <string name="detail_delete_meter_cd">Supprimer le compteur</string>
+    <string name="detail_current_register_format">INDEX ACTUEL (%1$s)</string>
+    <string name="detail_secondary_register_format">Index secondaire : %1$s %2$s</string>
+    <string name="detail_chart_title">Consommation normalisée</string>
+    <string name="detail_chart_daily">Quotidien</string>
+    <string name="detail_chart_monthly">Mensuel</string>
+    <string name="detail_chart_unit_per_day_format">%1$s/j</string>
+    <string name="detail_chart_secondary_daily_format">+%1$s %2$s / %3$sj</string>
+    <string name="detail_chart_secondary_monthly_format">%1$s (%2$sj)</string>
+    <string name="detail_forecast_title">Prévision &amp; dossier de litige</string>
+    <string name="detail_pdf_report_btn">Rapport PDF</string>
+    <string name="detail_pdf_pro_btn">PDF (Pro)</string>
+    <string name="detail_link_tariff_hint">Associez un plan tarifaire dans Modifier ou Analyses pour estimer vos factures.</string>
+    <string name="detail_projected_cycle_format">Mois projeté : %1$s · Cycle en cours : %2$s</string>
+    <string name="detail_anomaly_card_title">Radar de fuites &amp; veille</string>
+    <string name="detail_excess_waste_format">Surcoût est. : %1$s/mois</string>
+    <string name="detail_delete_reading_cd_format">Supprimer le relevé du %1$s</string>
+    <string name="detail_rollover_tag"> · Remise à zéro</string>
+    <string name="detail_proof_chip">Preuve</string>
+
+    <!-- Log Reading Screen -->
+    <string name="log_no_meters_title">Créez d\'abord un compteur avant de saisir un relevé</string>
+    <string name="log_add_utility_meter_btn">Ajouter un compteur</string>
+    <string name="log_screen_title">Saisir un relevé</string>
+    <string name="log_ocr_short_btn">OCR</string>
+    <string name="log_register_preview">APERÇU DU CADRAN</string>
+    <string name="log_previous_logged_format">Dernier relevé : %1$s %2$s</string>
+    <string name="log_label_day_peak_format">Index Jour / Heures Pleines (%1$s)</string>
+    <string name="log_label_grid_import_format">Index soutiré réseau (%1$s)</string>
+    <string name="log_label_counter_format">Index du compteur (%1$s)</string>
+    <string name="log_invalid_reading_error">Saisissez une valeur valide positive ou nulle</string>
+    <string name="log_label_solar_export_format">Injection solaire (%1$s)</string>
+    <string name="log_label_night_offpeak_format">Nuit / Heures Creuses (%1$s)</string>
+    <string name="log_rollover_title">Compteur remplacé / Remise à zéro</string>
+    <string name="log_rollover_subtitle">À activer si un nouveau compteur est reparti à zéro</string>
+    <string name="log_photo_replace_btn">Preuve photo jointe (toucher pour remplacer)</string>
+    <string name="log_photo_attach_btn">Joindre une preuve photo horodatée</string>
+    <string name="log_notes_label">Notes (facultatif)</string>
+    <string name="log_save_reading_btn">Enregistrer le relevé</string>
+
+    <!-- Analytics Screen -->
+    <string name="analytics_no_tariffs_hint">Aucun tarif configuré. Créez un plan Fixe, Heures Pleines/Creuses ou TOU par paliers.</string>
+    <string name="analytics_create_tariff_btn">Créer un tarif</string>
+    <string name="analytics_cost_dist_title">Répartition mensuelle par compteur</string>
+    <string name="analytics_cost_secondary_format">%1$s/mois</string>
+    <string name="analytics_tariff_studio_format">Studio des tarifs (%1$d)</string>
+    <string name="analytics_new_tariff_btn">Nouveau tarif</string>
+    <string name="analytics_anomaly_radar_title">Radar de fuites d\'eau &amp; veille</string>
+    <string name="analytics_anomaly_pro_pitch">Le détecteur Pro à référence glissante et MAD saisonnière repère les chasses d\'eau qui fuient, radiateurs bloqués et veilles excessives.</string>
+    <string name="analytics_enable_pro_scan_btn">Activer Pro Preview pour analyser</string>
+    <string name="analytics_anomaly_empty_hint">Ajoutez des compteurs ou chargez la Maison exemple pour surveiller les anomalies.</string>
+    <string name="analytics_anomaly_rate_format">Actuel : %1$s %2$s/j · Réf. : %3$s %2$s/j</string>
+    <string name="analytics_tariff_rate_format">Base %1$s/%2$s · Abonnement %3$s/jour</string>
+    <string name="analytics_edit_tariff_cd">Modifier le tarif</string>
+    <string name="analytics_delete_tariff_cd">Supprimer le tarif</string>
+
+    <!-- OCR Scan Screen -->
+    <string name="ocr_title">OCR sur l\'appareil</string>
+    <string name="ocr_detected_format">Détecté : %1$s %2$s</string>
+    <string name="ocr_confidence_format">%1$d%% conf.</string>
+    <string name="ocr_rescan_btn">Rescanner</string>
+    <string name="ocr_save_proof_btn">Enregistrer + Preuve</string>
+    <string name="ocr_add_meter_first_hint">Ajoutez d\'abord un compteur pour enregistrer des relevés.</string>
+    <string name="ocr_frozen_capture_cd">Capture figée du cadran</string>
+    <string name="ocr_grant_camera_hint">Autorisez la caméra pour scanner en direct ou testez avec les cadrans ci-dessous</string>
+    <string name="ocr_camera_unavailable_hint">Caméra indisponible — utilisez une photo ou le cadran de test</string>
+    <string name="ocr_grant_camera_btn">Autoriser la caméra</string>
+    <string name="ocr_torch_btn">Torche</string>
+    <string name="ocr_live_btn">Direct</string>
+    <string name="ocr_freeze_btn">Figer</string>
+    <string name="ocr_photo_btn">Photo</string>
+    <string name="ocr_test_seven_seg_btn">Tester LCD 7-Seg</string>
+    <string name="ocr_test_drum_glare_btn">Tester Rouleaux + Reflet</string>
+    <string name="ocr_pro_badge">OUTIL METERLENS PRO</string>
+    <string name="ocr_pro_headline">OCR local LCD 7 segments &amp; rouleaux</string>
+    <string name="ocr_pro_body">Scannez vos écrans LCD et rouleaux mécaniques hors ligne avec torche, anti-reflets, indices de confiance et correction en 1 geste.</string>
+    <string name="ocr_enable_pro_now_btn">Activer Pro Preview maintenant</string>
+    <string name="ocr_switch_manual_btn">Saisie manuelle (Gratuit)</string>
+    <string name="ocr_captured_note">Capturé via OCR local</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_tier_title">Offre et architecture tarifaire</string>
+    <string name="settings_tier_status_format">Niveau actif : %1$s · Source : %2$s · Play Billing actif : %3$s</string>
+    <string name="settings_tier_free_chip">Base Gratuite</string>
+    <string name="settings_tier_pro_chip">Pro Preview</string>
+    <string name="settings_dist_title">Distribution et isolation</string>
+    <string name="settings_dist_channel_format">Canal : %1$s · ID locataire : %2$s</string>
+    <string name="settings_dist_foss_note" formatted="false">Version FOSS 100% open source : sans GMS, sans Firebase, sans traceur et sans permission INTERNET. Relevés, tarifs et photos restent sur l\'appareil.</string>
+    <string name="settings_dist_play_note">Synchronisation Google OAuth facultative sous /tenants/%1$s/users/{uid}/... (n\'envoie jamais les photos ni données personnelles).</string>
+    <string name="settings_sign_in_google_btn">Connexion Google (Facultatif)</string>
+    <string name="settings_account_format">%1$s (%2$s)</string>
+    <string name="settings_syncing_btn">Synchronisation...</string>
+    <string name="settings_sync_tenant_btn">Synchroniser les données</string>
+    <string name="settings_sign_out_btn">Déconnexion</string>
+    <string name="settings_reminder_title">Rappel du 1er du mois</string>
+    <string name="settings_reminder_subtitle">Notification WorkManager avec actions Scanner OCR et Saisie rapide</string>
+    <string name="settings_cycle_day_format">Jour du cycle : %1$d</string>
+    <string name="settings_decrease_day_cd">Diminuer le jour du rappel</string>
+    <string name="settings_increase_day_cd">Augmenter le jour du rappel</string>
+    <string name="settings_test_alert_btn">Tester l\'alerte</string>
+    <string name="settings_data_title">CSV ECAS et sauvegarde locale</string>
+    <string name="settings_import_csv_btn">Importer CSV ECAS</string>
+    <string name="settings_export_csv_btn">Exporter CSV</string>
+    <string name="settings_backup_json_btn">Sauvegarde JSON</string>
+    <string name="settings_restore_json_btn">Restaurer JSON</string>
+    <string name="settings_load_sample_btn">Charger / actualiser 4 compteurs exemple</string>
+    <string name="settings_appearance_title">Thème technique et devise</string>
+    <string name="settings_dynamic_color">Couleurs dynamiques Material You</string>
+    <string name="settings_language_title">Langue</string>
+    <string name="settings_language_change">Modifier</string>
+    <string name="settings_language_dialog_title">Choisir la langue</string>
+    <string name="language_system_default">Par défaut du système</string>
+
+    <!-- Components & Charts -->
+    <string name="proof_dialog_title">Preuve photographique</string>
+    <string name="proof_dialog_close_cd">Fermer la preuve photo</string>
+    <string name="proof_dialog_image_cd_format">Photo horodatée du compteur pour %1$s</string>
+    <string name="proof_dialog_missing">Le fichier photo n\'est plus présent sur le stockage local.</string>
+    <string name="proof_dialog_reading_meta_format">Relevé : %1$s · Capture : %2$s</string>
+    <string name="proof_dialog_sha_format">SHA-256 : %1$s</string>
+
+    <string name="ocr_digit_a11y_format">Chiffre %1$d est %2$s, confiance %3$d pour cent</string>
+    <string name="ocr_digit_slot_hint_format">Position %1$d · Appuyer encore pour faire défiler</string>
+    <string name="ocr_digit_decrement_cd">Diminuer le chiffre sélectionné</string>
+    <string name="ocr_digit_increment_cd">Augmenter le chiffre sélectionné</string>
+
+    <string name="chart_empty_hint">Saisissez 2+ relevés pour tracer la courbe normalisée</string>
+    <string name="chart_header_value_format">%1$s : %2$s %3$s</string>
+    <string name="chart_canvas_cd_format">Graphique de consommation : %1$d intervalles, %2$s %3$s %4$s</string>
+
+    <!-- Meter & Tariff Editor Dialogs -->
+    <string name="dialog_add_meter_title">Ajouter un compteur</string>
+    <string name="dialog_edit_meter_title">Modifier le compteur</string>
+    <string name="dialog_meter_label_hint">Libellé (ex. Électricité principale)</string>
+    <string name="dialog_meter_name_error">Entrez un nom de compteur</string>
+    <string name="dialog_utility_type_label">Type d\'énergie</string>
+    <string name="dialog_measurement_unit_label">Unité de mesure</string>
+    <string name="dialog_display_style_label">Type d\'affichage et cadran</string>
+    <string name="dialog_total_digits_format">Chiffres totaux : %1$d</string>
+    <string name="dialog_decimals_format">Décimales : %1$d</string>
+    <string name="dialog_linked_tariff_label">Plan tarifaire associé</string>
+    <string name="dialog_linked_tariff_none">Aucun</string>
+    <string name="dialog_pin_widget_label">Épingler au widget d\'accueil</string>
+    <string name="dialog_meter_notes_hint">Emplacement / notes (local uniquement)</string>
+    <string name="dialog_save_meter_btn">Enregistrer</string>
+
+    <string name="dialog_create_tariff_title">Créer un tarif</string>
+    <string name="dialog_edit_tariff_title">Modifier le tarif</string>
+    <string name="dialog_save_tariff_btn">Enregistrer le tarif</string>
+    <string name="dialog_tariff_name_hint">Nom du tarif (ex. Tarif HP/HC)</string>
+    <string name="dialog_tariff_pro_option_format">%1$s (Pro)</string>
+    <string name="dialog_tariff_primary_rate_format">Tarif principal / jour (%1$s par %2$s)</string>
+    <string name="dialog_tariff_night_rate_format">Tarif nuit / heures creuses (%1$s)</string>
+    <string name="dialog_tariff_tier1_allowance_format">Seuil Palier 1 (%1$s/mois)</string>
+    <string name="dialog_tariff_tier2_rate_format">Tarif Palier 2+ (%1$s)</string>
+    <string name="dialog_tariff_peak_rate_format">Tarif Pointe TOU (%1$s)</string>
+    <string name="dialog_tariff_standing_charge_format">Abonnement (%1$s par jour)</string>
+    <string name="dialog_tariff_solar_credit_format">Crédit revente solaire (%1$s/kWh)</string>
+    <string name="dialog_tariff_cycle_day_format">Jour de remise à zéro : %1$d</string>
+
+    <!-- ViewModel & Service Status Messages -->
+    <string name="msg_pro_enabled">Pro Preview activé : OCR, Radar de fuites, tarifs TOU et PDF débloqués.</string>
+    <string name="msg_free_switched">Basculé vers le niveau Gratuit.</string>
+    <string name="msg_tier_update_failed_format">Échec mise à jour niveau : %1$s</string>
+    <string name="msg_meter_saved_format">%1$s enregistré</string>
+    <string name="msg_meter_save_failed_format">Échec enregistrement compteur : %1$s</string>
+    <string name="msg_meter_deleted">Compteur supprimé</string>
+    <string name="msg_meter_delete_failed_format">Échec suppression compteur : %1$s</string>
+    <string name="msg_tariff_saved_format">Tarif %1$s enregistré</string>
+    <string name="msg_tariff_save_failed_format">Échec enregistrement tarif : %1$s</string>
+    <string name="msg_tariff_removed">Tarif supprimé</string>
+    <string name="msg_tariff_delete_failed_format">Échec suppression tarif : %1$s</string>
+    <string name="msg_photo_proof_unavailable">Impossible d\'enregistrer la preuve photo</string>
+    <string name="msg_photo_proof_failed_format">Échec pièce jointe photo : %1$s</string>
+    <string name="msg_reading_logged">Relevé enregistré</string>
+    <string name="msg_reading_logged_with_proof">Relevé enregistré avec preuve photo</string>
+    <string name="msg_reading_save_failed_format">Échec enregistrement relevé : %1$s</string>
+    <string name="msg_reading_deleted">Relevé supprimé</string>
+    <string name="msg_reading_delete_failed_format">Échec suppression relevé : %1$s</string>
+    <string name="msg_sample_home_loaded">4 compteurs exemple chargés avec démo de fuite</string>
+    <string name="msg_sample_home_failed_format">Échec chargement exemple : %1$s</string>
+    <string name="msg_reminder_set_format">Rappel mensuel réglé pour le jour %1$d</string>
+    <string name="msg_reminder_paused">Rappels mensuels en pause</string>
+    <string name="msg_test_reminder_scheduled">Notification de test programmée</string>
+    <string name="msg_csv_read_error">Impossible de lire le fichier CSV</string>
+    <string name="msg_csv_empty">Le fichier CSV sélectionné est vide</string>
+    <string name="msg_csv_imported_format">%1$d relevé(s) importé(s) sur %2$d nouveau(x) compteur(s) (%3$d ignoré(s))</string>
+    <string name="msg_csv_import_failed_format">Échec import CSV : %1$s</string>
+    <string name="msg_csv_exported">Registre CSV exporté</string>
+    <string name="msg_csv_export_failed">Échec export CSV</string>
+    <string name="msg_csv_export_error_format">Échec export CSV : %1$s</string>
+    <string name="msg_json_saved">Sauvegarde JSON enregistrée</string>
+    <string name="msg_json_save_failed">Échec sauvegarde JSON</string>
+    <string name="msg_json_save_error_format">Échec sauvegarde JSON : %1$s</string>
+    <string name="msg_json_read_error">Impossible de lire la sauvegarde JSON</string>
+    <string name="msg_json_empty">Le fichier de sauvegarde JSON est vide</string>
+    <string name="msg_json_invalid_format">Fichier de sauvegarde invalide : %1$s</string>
+    <string name="msg_pdf_generated_format">Rapport PDF de litige généré (%1$s)</string>
+    <string name="msg_pdf_failed_format">Échec export PDF : %1$s</string>
+    <string name="msg_signed_in_format">Connecté en tant que %1$s (%2$s)</string>
+    <string name="msg_sign_in_failed_format">Connexion annulée ou indisponible : %1$s</string>
+    <string name="msg_signed_out">Déconnecté</string>
+    <string name="msg_sync_failed_format">Échec synchronisation : %1$s</string>
+    <string name="msg_restored_backup_format">Restauré : %1$d compteur(s), %2$d relevé(s) et %3$d tarif(s).</string>
+
+    <!-- OCR Scanner ViewModel Status Notes -->
+    <string name="ocr_status_align">Alignez les chiffres du compteur dans le cadre</string>
+    <string name="ocr_status_camera_unavailable">Caméra indisponible — choisissez une photo ou testez le cadran exemple</string>
+    <string name="ocr_status_verified_suffix_format">%1$s (Vérifié)</string>
+    <string name="ocr_status_glare">Reflet détecté — inclinez légèrement la caméra ou activez la torche</string>
+    <string name="ocr_status_strong_lock_format">Verrouillage fiable (%1$d%%) — figez pour valider</string>
+    <string name="ocr_status_reading_format">Lecture %1$s — touchez Figer ou ajustez le cadrage</string>
+    <string name="ocr_status_decode_error">Impossible de décoder l\'image sélectionnée</string>
+    <string name="ocr_status_unexpected_error">Erreur de reconnaissance inattendue</string>
+    <string name="ocr_status_failed_format">Échec OCR : %1$s</string>
+    <string name="ocr_status_analyzed_format">Photo analysée (%1$s) — touchez un chiffre pour vérifier</string>
+    <string name="ocr_status_sample_glare_format">Échantillon anti-reflet (%1$s) — corrigez les chiffres si besoin</string>
+    <string name="ocr_status_sample_decoded_format">Cadran exemple décodé (%1$s) via %2$s</string>
+
+    <!-- Widget & Reminder Worker -->
+    <string name="widget_header_brand">COMPTEURLENS</string>
+    <string name="widget_monthly_est_format">%1$s / mois est.</string>
+    <string name="widget_empty_hint">Épinglez un compteur pour suivre la facture mensuelle et le rythme quotidien.</string>
+    <string name="widget_burn_rate_format">%1$s %2$s/j</string>
+    <string name="widget_scan_ocr_btn">Scanner OCR</string>
+    <string name="widget_log_reading_btn">+ Relever</string>
+    <string name="reminder_channel_name">Rappels mensuels de relevé</string>
+    <string name="reminder_channel_desc">Rappels programmés le 1er du mois pour relever vos compteurs.</string>
+    <string name="reminder_default_meters">vos compteurs</string>
+    <string name="reminder_notif_title_format">Relever les compteurs (%1$s)</string>
+    <string name="reminder_notif_body_format">Bilan mensuel pour %1$s. Enregistrez un relevé horodaté maintenant.</string>
+    <string name="reminder_action_scan">Scanner OCR</string>
+    <string name="reminder_action_quick_log">Saisie rapide</string>
+
+    <!-- Localized Anomaly & Tariff UI Strings -->
+    <string name="anomaly_baseline_building_title">Base en cours d\'apprentissage</string>
+    <string name="anomaly_baseline_building_body">Saisissez au moins 3 relevés sur des jours distincts pour activer la détection de fuites.</string>
+    <string name="anomaly_water_leak_title">Fuite d\'eau possible détectée</string>
+    <string name="anomaly_thermal_surge_title">Pic thermique ou veilleuse anormal</string>
+    <string name="anomaly_standby_load_title">Forte consommation en veille</string>
+    <string name="anomaly_critical_water_body_format">Hausse de %1$s au-dessus de la normale (%2$s contre %3$s %4$s/jour). Vérifiez chasses d\'eau, robinets extérieurs et soupapes.</string>
+    <string name="anomaly_critical_other_body_format">Hausse de %1$s au-dessus de la normale (%2$s contre %3$s %4$s/jour). Vérifiez radiateurs, PAC ou appareils restés allumés.</string>
+    <string name="anomaly_watch_title_format">Dérive de base élevée (+%1$s)</string>
+    <string name="anomaly_watch_body_format">Le rythme actuel (%1$s %2$s/jour) dépasse la base de %3$s %2$s/jour. Faites un contrôle sous 24 h.</string>
+    <string name="anomaly_normal_title">Conforme à la ligne de base</string>
+    <string name="anomaly_normal_body_format">Le rythme actuel de %1$s %2$s/jour reste stable face à la base de %3$s %2$s/jour.</string>
+
+    <string name="tariff_line_standard_rate">Tarif standard</string>
+    <string name="tariff_line_day_peak">Jour / Heures Pleines</string>
+    <string name="tariff_line_night_offpeak">Nuit / Heures Creuses</string>
+    <string name="tariff_line_solar_export">Crédit d\'export solaire</string>
+    <string name="tariff_line_overflow_tier">Tranche supérieure</string>
+</resources>

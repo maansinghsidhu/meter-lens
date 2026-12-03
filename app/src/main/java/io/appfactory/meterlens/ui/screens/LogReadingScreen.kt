@@ -45,8 +45,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.engine.SevenSegmentAndDrumClassifier
 import io.appfactory.meterlens.domain.model.MeterRegisterMode
 import io.appfactory.meterlens.domain.model.UtilityMeter
@@ -302,11 +304,11 @@ private fun LogNoMetersFallback(onBack: () -> Unit, onAddMeterFirst: () -> Unit,
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Create a meter first before logging readings", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.log_no_meters_title), style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.padding(6.dp))
-        Button(onClick = onAddMeterFirst) { Text("Add Utility Meter") }
+        Button(onClick = onAddMeterFirst) { Text(stringResource(R.string.log_add_utility_meter_btn)) }
         Spacer(modifier = Modifier.padding(4.dp))
-        OutlinedButton(onClick = onBack) { Text("Back to Ledger") }
+        OutlinedButton(onClick = onBack) { Text(stringResource(R.string.detail_back_to_ledger)) }
     }
 }
 
@@ -314,13 +316,17 @@ private fun LogNoMetersFallback(onBack: () -> Unit, onAddMeterFirst: () -> Unit,
 private fun LogHeaderBar(onBack: () -> Unit, onOpenOcr: () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
         }
-        Text("Log Meter Reading", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+        Text(
+            stringResource(R.string.log_screen_title),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f),
+        )
         OutlinedButton(onClick = onOpenOcr) {
             Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text("OCR")
+            Text(stringResource(R.string.log_ocr_short_btn))
         }
     }
 }
@@ -334,11 +340,11 @@ private fun LogDrumPreviewCard(
 ) {
     SwissHairlineCard(accentStripeColor = accent) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("REGISTER PREVIEW", style = MaterialTheme.typography.labelSmall)
+            Text(stringResource(R.string.log_register_preview), style = MaterialTheme.typography.labelSmall)
             RollingCounterDrum(formattedValue = drumPreview, accentColor = accent, unitLabel = unitSymbol)
             if (previousValue != null) {
                 Text(
-                    text = "Previous logged: $previousValue $unitSymbol",
+                    text = stringResource(R.string.log_previous_logged_format, previousValue.toString(), unitSymbol),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -371,15 +377,19 @@ private fun LogInputFormCard(
                 onValueChange = onValueChange,
                 label = {
                     Text(
-                        when (activeMeter.registerMode) {
-                            MeterRegisterMode.DUAL_DAY_NIGHT -> "Day / Peak Reading (${activeMeter.unit.symbol})"
-                            MeterRegisterMode.SOLAR_NET -> "Grid Import Reading (${activeMeter.unit.symbol})"
-                            MeterRegisterMode.SINGLE -> "Counter Reading (${activeMeter.unit.symbol})"
-                        },
+                        stringResource(
+                            when (activeMeter.registerMode) {
+                                MeterRegisterMode.DUAL_DAY_NIGHT -> R.string.log_label_day_peak_format
+                                MeterRegisterMode.SOLAR_NET -> R.string.log_label_grid_import_format
+                                MeterRegisterMode.SINGLE -> R.string.log_label_counter_format
+                            },
+                            activeMeter.unit.symbol,
+                        ),
                     )
                 },
                 isError = valueError,
-                supportingText = if (valueError) ({ Text("Enter a valid non-negative reading") }) else null,
+                supportingText =
+                if (valueError) ({ Text(stringResource(R.string.log_invalid_reading_error)) }) else null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
@@ -389,51 +399,56 @@ private fun LogInputFormCard(
                     value = secondaryText,
                     onValueChange = onSecondaryChange,
                     label = {
-                        Text(
+                        val resId =
                             if (activeMeter.registerMode == MeterRegisterMode.SOLAR_NET) {
-                                "Solar Export Feed-In (${activeMeter.unit.symbol})"
+                                R.string.log_label_solar_export_format
                             } else {
-                                "Night / Off-Peak (${activeMeter.unit.symbol})"
-                            },
-                        )
+                                R.string.log_label_night_offpeak_format
+                            }
+                        Text(stringResource(resId, activeMeter.unit.symbol))
                     },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Meter Replaced / Rollover Reset", style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        text = "Use when a new meter started at zero",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(checked = isResetRollover, onCheckedChange = onRolloverChange)
-            }
+            LogRolloverToggleRow(checked = isResetRollover, onCheckedChange = onRolloverChange)
             OutlinedButton(onClick = onPickPhoto, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Default.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(if (hasPhoto) "Photo Proof Attached (Tap to Replace)" else "Attach Timestamped Photo Proof")
+                Text(stringResource(if (hasPhoto) R.string.log_photo_replace_btn else R.string.log_photo_attach_btn))
             }
             OutlinedTextField(
                 value = notes,
                 onValueChange = onNotesChange,
-                label = { Text("Notes (optional)") },
+                label = { Text(stringResource(R.string.log_notes_label)) },
                 maxLines = 2,
                 modifier = Modifier.fillMaxWidth(),
             )
             Button(onClick = onSubmit, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Save Reading")
+                Text(stringResource(R.string.log_save_reading_btn))
             }
         }
+    }
+}
+
+@Composable
+private fun LogRolloverToggleRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(stringResource(R.string.log_rollover_title), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = stringResource(R.string.log_rollover_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
     }
 }

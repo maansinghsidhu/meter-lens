@@ -35,8 +35,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.engine.SevenSegmentAndDrumClassifier
 import io.appfactory.meterlens.domain.engine.TariffCalculator
 import io.appfactory.meterlens.domain.model.AnomalySeverity
@@ -109,12 +111,14 @@ fun MetersScreen(
                         modifier = Modifier.padding(20.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
+                        val filterLabel =
+                            state.selectedUtilityFilter?.let { stringResource(it.displayNameRes) }.orEmpty()
                         Text(
-                            text = "No meters match ${state.selectedUtilityFilter?.displayName.orEmpty()}",
+                            text = stringResource(R.string.meters_filter_empty_format, filterLabel),
                             style = MaterialTheme.typography.titleMedium,
                         )
                         OutlinedButton(onClick = { onSelectFilter(null) }) {
-                            Text("Show All Meters")
+                            Text(stringResource(R.string.meters_show_all_btn))
                         }
                     }
                 }
@@ -162,7 +166,7 @@ private fun LedgerTotalRow(totalFormatted: String, onAddMeter: () -> Unit) {
     ) {
         Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
             Text(
-                text = "MONTHLY EST. UTILITY LEDGER",
+                text = stringResource(R.string.meters_hero_label),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -178,7 +182,7 @@ private fun LedgerTotalRow(totalFormatted: String, onAddMeter: () -> Unit) {
         OutlinedButton(onClick = onAddMeter) {
             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Meter")
+            Text(stringResource(R.string.meters_add_short))
         }
     }
 }
@@ -193,7 +197,7 @@ private fun LedgerStatusFooter(state: MeterLensUiState, onOpenAnomalies: () -> U
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "${state.meters.size} active meter(s) · ${state.tier.name} Tier",
+            text = stringResource(R.string.meters_status_footer_format, state.meters.size, state.tier.name),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
@@ -223,7 +227,7 @@ private fun LedgerStatusFooter(state: MeterLensUiState, onOpenAnomalies: () -> U
                             modifier = Modifier.size(14.dp),
                         )
                         Text(
-                            text = "${state.alertCount} Alert(s)",
+                            text = stringResource(R.string.meters_alerts_badge_format, state.alertCount),
                             style = MaterialTheme.typography.labelSmall,
                             color = alertColor,
                         )
@@ -246,7 +250,7 @@ private fun UtilityFilterBar(selected: UtilityType?, onSelect: (UtilityType?) ->
         FilterChip(
             selected = selected == null,
             onClick = { onSelect(null) },
-            label = { Text("All") },
+            label = { Text(stringResource(R.string.meters_filter_all)) },
         )
         listOf(
             UtilityType.ELECTRICITY,
@@ -258,7 +262,7 @@ private fun UtilityFilterBar(selected: UtilityType?, onSelect: (UtilityType?) ->
             FilterChip(
                 selected = selected == type,
                 onClick = { onSelect(if (selected == type) null else type) },
-                label = { Text(type.displayName) },
+                label = { Text(stringResource(type.displayNameRes)) },
             )
         }
     }
@@ -279,13 +283,11 @@ private fun MetersEmptyStateCard(onAddMeter: () -> Unit, onLoadSampleHome: () ->
                 modifier = Modifier.size(36.dp),
             )
             Text(
-                text = "Precision Utility Meter Ledger",
+                text = stringResource(R.string.meters_empty_title),
                 style = MaterialTheme.typography.headlineSmall,
             )
             Text(
-                text =
-                "Track electricity, gas, water, heating, and solar net-metering offline. " +
-                    "Attach timestamped photo proofs, forecast dual/TOU bills, and catch hidden water leaks.",
+                text = stringResource(R.string.meters_empty_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -299,7 +301,7 @@ private fun MetersEmptyStateCard(onAddMeter: () -> Unit, onLoadSampleHome: () ->
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Add Meter")
+                    Text(stringResource(R.string.meters_add_btn))
                 }
                 OutlinedButton(
                     onClick = onLoadSampleHome,
@@ -307,7 +309,7 @@ private fun MetersEmptyStateCard(onAddMeter: () -> Unit, onLoadSampleHome: () ->
                 ) {
                     Icon(Icons.Default.Home, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Sample Home")
+                    Text(stringResource(R.string.meters_sample_home_btn))
                 }
             }
         }
@@ -369,7 +371,7 @@ private fun MeterLedgerCard(
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Log Reading")
+                    Text(stringResource(R.string.meters_log_reading_btn))
                 }
                 Button(
                     onClick = onScanOcr,
@@ -377,7 +379,11 @@ private fun MeterLedgerCard(
                 ) {
                     Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(if (tier == AppTier.PRO) "Scan OCR" else "OCR (Pro)")
+                    Text(
+                        stringResource(
+                            if (tier == AppTier.PRO) R.string.meters_scan_ocr_btn else R.string.meters_ocr_pro_btn,
+                        ),
+                    )
                 }
             }
         }
@@ -404,7 +410,7 @@ private fun MeterCardHeaderRow(
                 if (tier == AppTier.PRO && snapshot.anomaly.severity != AnomalySeverity.NORMAL) {
                     AnomalyStatusPill(
                         severity = snapshot.anomaly.severity,
-                        text = snapshot.anomaly.severity.label,
+                        text = stringResource(snapshot.anomaly.severity.labelRes),
                     )
                 }
             }
@@ -430,14 +436,18 @@ private fun MeterCardMetricsRow(
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         val burnStr =
             if (snapshot.intervals.isEmpty()) {
-                "No burn rate yet"
+                stringResource(R.string.meters_no_burn_rate)
             } else {
-                String.format(Locale.US, "%.2f %s/day", snapshot.currentDailyBurnRate, meter.unit.symbol)
+                val rateFormatted = String.format(Locale.US, "%.2f", snapshot.currentDailyBurnRate)
+                stringResource(R.string.meters_burn_rate_format, rateFormatted, meter.unit.symbol)
             }
         val estStr =
             snapshot.monthlyForecast?.let {
-                "Est. ${TariffCalculator.formatCurrencyCents(it.totalCents, currencyCode)}/mo"
-            } ?: "No tariff linked"
+                stringResource(
+                    R.string.meters_est_bill_format,
+                    TariffCalculator.formatCurrencyCents(it.totalCents, currencyCode),
+                )
+            } ?: stringResource(R.string.meters_no_tariff)
         Text(
             text = burnStr,
             style = MaterialTheme.typography.labelMedium.merge(TabularReadoutStyle),

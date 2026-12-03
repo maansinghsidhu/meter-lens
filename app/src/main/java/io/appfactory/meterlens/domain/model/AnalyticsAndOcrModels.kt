@@ -1,5 +1,8 @@
 package io.appfactory.meterlens.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.meterlens.R
+
 data class ReadingDeltaInterval(
     val startMs: Long,
     val endMs: Long,
@@ -43,6 +46,16 @@ enum class AnomalySeverity(val label: String) {
     NORMAL("Nominal"),
     WATCH("Elevated"),
     CRITICAL("Anomaly Alert"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                NORMAL -> R.string.anomaly_severity_normal
+                WATCH -> R.string.anomaly_severity_watch
+                CRITICAL -> R.string.anomaly_severity_critical
+            }
 }
 
 data class AnomalyAssessment(

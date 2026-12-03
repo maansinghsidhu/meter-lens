@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">मीटरलेंस</string>
+    <string name="share_meter_photo">मीटरलेंस से मीटर फ़ोटो स्कैन करें</string>
+    <string name="widget_label">मीटरलेंस खपत और बिल</string>
+    <string name="widget_description">पिन किए गए मीटरों का मासिक अनुमानित बिल और दैनिक खपत दर।</string>
+    <string name="shortcut_scan_short">स्कैन करें</string>
+    <string name="shortcut_scan_long">कैमरा OCR से यूटिलिटी मीटर स्कैन करें</string>
+    <string name="shortcut_log_short">रीडिंग लिखें</string>
+    <string name="shortcut_log_long">यूटिलिटी मीटर रीडिंग दर्ज करें</string>
+    <string name="shortcut_forecast_short">बिल अनुमान</string>
+    <string name="shortcut_forecast_long">मासिक बिल अनुमान और विसंगतियाँ देखें</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_meters">मीटर</string>
+    <string name="nav_analytics">विश्लेषण</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="action_back">वापस</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएँ</string>
+    <string name="fab_scan_ocr">मीटर OCR स्कैन करें</string>
+    <string name="fab_log_reading">रीडिंग दर्ज करें</string>
+
+    <!-- Domain Enums -->
+    <string name="utility_electricity">बिजली</string>
+    <string name="utility_gas">गैस</string>
+    <string name="utility_water">पानी</string>
+    <string name="utility_heat">हीटिंग</string>
+    <string name="utility_solar">सोलर नेट</string>
+    <string name="utility_other">अन्य</string>
+
+    <string name="register_single">एकल रजिस्टर</string>
+    <string name="register_dual_day_night">दोहरा दिन / रात</string>
+    <string name="register_solar_net">सोलर आयात / निर्यात</string>
+
+    <string name="display_seven_segment_lcd">7-सेगमेंट LCD</string>
+    <string name="display_mechanical_drum">रोलिंग ड्रम</string>
+
+    <string name="capture_ocr_camera">कैमरा OCR</string>
+    <string name="capture_manual">मैनुअल</string>
+    <string name="capture_import">ECAS CSV</string>
+
+    <string name="tariff_model_flat">सपाट दर</string>
+    <string name="tariff_model_dual">दोहरा दिन / रात</string>
+    <string name="tariff_model_multi_tier_tou">मल्टी-टियर और TOU</string>
+
+    <string name="anomaly_severity_normal">सामान्य</string>
+    <string name="anomaly_severity_watch">बढ़ा हुआ</string>
+    <string name="anomaly_severity_critical">विसंगति अलर्ट</string>
+
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+
+    <!-- Pro Feature Gate Prompts & Dialog -->
+    <string name="pro_gate_title_format">%1$s (मीटरलेंस Pro)</string>
+    <string name="pro_gate_preview_note">बिलिंग अभी लोकल प्रीव्यू मोड में है। कैमरा OCR, लीक विसंगति रडार, मल्टी-टियर TOU टैरिफ़ और फ़ोटो-प्रूफ़ PDF विवाद रिपोर्ट को डिवाइस पर मुफ़्त आज़माने के लिए Pro प्रीव्यू चालू करें।</string>
+    <string name="pro_gate_enable_btn">Pro प्रीव्यू चालू करें</string>
+    <string name="pro_gate_stay_free_btn">मुफ़्त पर रहें</string>
+    <string name="pro_ocr_title">कैमरा मीटर OCR</string>
+    <string name="pro_ocr_summary">फ़्लैशलाइट नियंत्रण, चमक सुधार और प्रति-अंक सटीकता सुधार के साथ 7-सेगमेंट LCD और मैकेनिकल डायल ऑफ़लाइन पढ़ें।</string>
+    <string name="pro_pdf_title">फ़ोटो-प्रूफ़ PDF विवाद रिपोर्ट</string>
+    <string name="pro_pdf_summary">रीडिंग लॉग, टैरिफ़ विवरण, विसंगति प्रमाण और SHA-256 फ़ोटो प्रमाण के साथ टाइमस्टैम्प PDF पैकेट निर्यात करें।</string>
+    <string name="pro_tou_title">मल्टी-टियर और TOU टैरिफ़ इंजन</string>
+    <string name="pro_tou_summary">स्लैब ब्लॉक, पीक/ऑफ़-पीक TOU समय और सोलर निर्यात क्रेडिट का मॉडल बनाएँ।</string>
+    <string name="share_dispute_report_chooser">बिलिंग विवाद रिपोर्ट साझा करें</string>
+
+    <!-- Meters Screen -->
+    <string name="meters_hero_label">मासिक अनुमानित यूटिलिटी खाता</string>
+    <string name="meters_add_short">मीटर</string>
+    <string name="meters_status_footer_format">%1$d सक्रिय मीटर · %2$s टियर</string>
+    <string name="meters_alerts_badge_format">%1$d अलर्ट</string>
+    <string name="meters_filter_all">सभी</string>
+    <string name="meters_filter_empty_format">%1$s से कोई मीटर मेल नहीं खाता</string>
+    <string name="meters_show_all_btn">सभी मीटर दिखाएँ</string>
+    <string name="meters_empty_title">सटीक यूटिलिटी मीटर खाता</string>
+    <string name="meters_empty_body">बिजली, गैस, पानी, हीटिंग और सोलर नेट-मीटरिंग को ऑफ़लाइन ट्रैक करें। टाइमस्टैम्प फ़ोटो प्रमाण जोड़ें, बिल का अनुमान लगाएँ और छिपे पानी के रिसाव पकड़ें।</string>
+    <string name="meters_add_btn">मीटर जोड़ें</string>
+    <string name="meters_sample_home_btn">नमूना घर</string>
+    <string name="meters_log_reading_btn">रीडिंग लिखें</string>
+    <string name="meters_scan_ocr_btn">OCR स्कैन</string>
+    <string name="meters_ocr_pro_btn">OCR (Pro)</string>
+    <string name="meters_no_burn_rate">अभी दैनिक दर नहीं</string>
+    <string name="meters_burn_rate_format">%1$s %2$s/दिन</string>
+    <string name="meters_est_bill_format">अनुमानित %1$s/माह</string>
+    <string name="meters_no_tariff">कोई टैरिफ़ जुड़ा नहीं</string>
+
+    <!-- Meter Detail Screen -->
+    <string name="detail_meter_not_found">मीटर नहीं मिला</string>
+    <string name="detail_back_to_ledger">खाते पर लौटें</string>
+    <string name="detail_delete_title_format">%1$s हटाएँ?</string>
+    <string name="detail_delete_body_format">यह मीटर और इसकी सभी %1$d लोकल रीडिंग व फ़ोटो प्रमाण हट जाएँगे।</string>
+    <string name="detail_reading_ledger_format">रीडिंग खाता (%1$d)</string>
+    <string name="detail_edit_meter_cd">मीटर संपादित करें</string>
+    <string name="detail_delete_meter_cd">मीटर हटाएँ</string>
+    <string name="detail_current_register_format">वर्तमान रीडिंग (%1$s)</string>
+    <string name="detail_secondary_register_format">द्वितीयक रजिस्टर: %1$s %2$s</string>
+    <string name="detail_chart_title">सामान्यीकृत खपत</string>
+    <string name="detail_chart_daily">दैनिक</string>
+    <string name="detail_chart_monthly">मासिक</string>
+    <string name="detail_chart_unit_per_day_format">%1$s/दिन</string>
+    <string name="detail_chart_secondary_daily_format">+%1$s %2$s / %3$sदिन</string>
+    <string name="detail_chart_secondary_monthly_format">%1$s (%2$sदिन)</string>
+    <string name="detail_forecast_title">बिल अनुमान और विवाद पैकेट</string>
+    <string name="detail_pdf_report_btn">PDF रिपोर्ट</string>
+    <string name="detail_pdf_pro_btn">PDF (Pro)</string>
+    <string name="detail_link_tariff_hint">बिल अनुमान के लिए मीटर संपादित करें या विश्लेषण में टैरिफ़ प्लान जोड़ें।</string>
+    <string name="detail_projected_cycle_format">अनुमानित माह: %1$s · वर्तमान चक्र: %2$s</string>
+    <string name="detail_anomaly_card_title">रिसाव और स्टैंडबाय विसंगति रडार</string>
+    <string name="detail_excess_waste_format">अनुमानित अतिरिक्त बर्बादी: %1$s/माह</string>
+    <string name="detail_delete_reading_cd_format">%1$s की रीडिंग हटाएँ</string>
+    <string name="detail_rollover_tag"> · रीसेट</string>
+    <string name="detail_proof_chip">प्रमाण</string>
+
+    <!-- Log Reading Screen -->
+    <string name="log_no_meters_title">रीडिंग दर्ज करने से पहले एक मीटर बनाएँ</string>
+    <string name="log_add_utility_meter_btn">यूटिलिटी मीटर जोड़ें</string>
+    <string name="log_screen_title">मीटर रीडिंग दर्ज करें</string>
+    <string name="log_ocr_short_btn">OCR</string>
+    <string name="log_register_preview">डायल प्रीव्यू</string>
+    <string name="log_previous_logged_format">पिछली रीडिंग: %1$s %2$s</string>
+    <string name="log_label_day_peak_format">दिन / पीक रीडिंग (%1$s)</string>
+    <string name="log_label_grid_import_format">ग्रिड आयात रीडिंग (%1$s)</string>
+    <string name="log_label_counter_format">काउंटर रीडिंग (%1$s)</string>
+    <string name="log_invalid_reading_error">कृपया एक मान्य गैर-ऋणात्मक रीडिंग दर्ज करें</string>
+    <string name="log_label_solar_export_format">सोलर निर्यात फीड-इन (%1$s)</string>
+    <string name="log_label_night_offpeak_format">रात / ऑफ़-पीक (%1$s)</string>
+    <string name="log_rollover_title">मीटर बदला गया / शून्य रीसेट</string>
+    <string name="log_rollover_subtitle">जब नया मीटर शून्य से शुरू हुआ हो तब चालू करें</string>
+    <string name="log_photo_replace_btn">फ़ोटो प्रमाण जुड़ा है (बदलने के लिए टैप करें)</string>
+    <string name="log_photo_attach_btn">टाइमस्टैम्प फ़ोटो प्रमाण जोड़ें</string>
+    <string name="log_notes_label">नोट्स (वैकल्पिक)</string>
+    <string name="log_save_reading_btn">रीडिंग सहेजें</string>
+
+    <!-- Analytics Screen -->
+    <string name="analytics_no_tariffs_hint">अभी कोई टैरिफ़ सेट नहीं है। फ़्लैट, दिन/रात या मल्टी-टियर TOU प्लान बनाएँ।</string>
+    <string name="analytics_create_tariff_btn">टैरिफ़ बनाएँ</string>
+    <string name="analytics_cost_dist_title">मीटर के अनुसार मासिक बिल वितरण</string>
+    <string name="analytics_cost_secondary_format">%1$s/माह</string>
+    <string name="analytics_tariff_studio_format">टैरिफ़ स्टूडियो (%1$d)</string>
+    <string name="analytics_new_tariff_btn">नया टैरिफ़</string>
+    <string name="analytics_anomaly_radar_title">पानी रिसाव और स्टैंडबाय रडार</string>
+    <string name="analytics_anomaly_pro_pitch">रोलिंग-बेसलाइन और मौसमी MAD वाला Pro डिटेक्टर छिपे फ्लश रिसाव, चालू हीटर और अनियंत्रित स्टैंडबाय लोड को अपने आप पकड़ता है।</string>
+    <string name="analytics_enable_pro_scan_btn">स्कैन करने के लिए Pro प्रीव्यू चालू करें</string>
+    <string name="analytics_anomaly_empty_hint">विसंगतियों की निगरानी के लिए मीटर जोड़ें या नमूना घर लोड करें।</string>
+    <string name="analytics_anomaly_rate_format">अभी: %1$s %2$s/दिन · आधार: %3$s %2$s/दिन</string>
+    <string name="analytics_tariff_rate_format">आधार %1$s/%2$s · स्थायी %3$s/दिन</string>
+    <string name="analytics_edit_tariff_cd">टैरिफ़ संपादित करें</string>
+    <string name="analytics_delete_tariff_cd">टैरिफ़ हटाएँ</string>
+
+    <!-- OCR Scan Screen -->
+    <string name="ocr_title">ऑन-डिवाइस मीटर OCR</string>
+    <string name="ocr_detected_format">पहचाना गया: %1$s %2$s</string>
+    <string name="ocr_confidence_format">%1$d%% सटीक</string>
+    <string name="ocr_rescan_btn">फिर स्कैन करें</string>
+    <string name="ocr_save_proof_btn">सहेजें + प्रमाण</string>
+    <string name="ocr_add_meter_first_hint">स्कैन की गई रीडिंग सहेजने के लिए पहले एक मीटर जोड़ें।</string>
+    <string name="ocr_frozen_capture_cd">स्थिर किया गया मीटर डायल कैप्चर</string>
+    <string name="ocr_grant_camera_hint">लाइव स्कैनिंग के लिए कैमरा अनुमति दें, या नीचे नमूना डायल आज़माएँ</string>
+    <string name="ocr_camera_unavailable_hint">कैमरा उपलब्ध नहीं — फ़ोटो पिकर या नमूना डायल टेस्ट उपयोग करें</string>
+    <string name="ocr_grant_camera_btn">कैमरा अनुमति दें</string>
+    <string name="ocr_torch_btn">टॉर्च</string>
+    <string name="ocr_live_btn">लाइव</string>
+    <string name="ocr_freeze_btn">स्थिर</string>
+    <string name="ocr_photo_btn">फ़ोटो</string>
+    <string name="ocr_test_seven_seg_btn">7-सेग LCD टेस्ट</string>
+    <string name="ocr_test_drum_glare_btn">ड्रम + चमक टेस्ट</string>
+    <string name="ocr_pro_badge">मीटरलेंस PRO टूल</string>
+    <string name="ocr_pro_headline">ऑन-डिवाइस 7-सेगमेंट और ड्रम OCR</string>
+    <string name="ocr_pro_body">टॉर्च, चमक सुधार, प्रति-अंक विश्वास पट्टी और 1-टैप सुधार के साथ डिजिटल LCD व मैकेनिकल डायल ऑफ़लाइन स्कैन करें।</string>
+    <string name="ocr_enable_pro_now_btn">अभी Pro प्रीव्यू चालू करें</string>
+    <string name="ocr_switch_manual_btn">मैनुअल रूप से दर्ज करें (मुफ़्त)</string>
+    <string name="ocr_captured_note">ऑन-डिवाइस OCR से कैप्चर किया गया</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_tier_title">टियर और बिलिंग आर्किटेक्चर</string>
+    <string name="settings_tier_status_format">सक्रिय टियर: %1$s · स्रोत: %2$s · लाइव Play बिलिंग: %3$s</string>
+    <string name="settings_tier_free_chip">फ़्री कोर</string>
+    <string name="settings_tier_pro_chip">Pro प्रीव्यू</string>
+    <string name="settings_dist_title">वितरण और टेनेंट अलगाव</string>
+    <string name="settings_dist_channel_format">चैनल: %1$s · टेनेंट ID: %2$s</string>
+    <string name="settings_dist_foss_note" formatted="false">100% ओपन-सोर्स FOSS बिल्ड: कोई GMS, Firebase, ट्रैकर या INTERNET अनुमति नहीं। सभी रीडिंग, टैरिफ़ और फ़ोटो प्रमाण केवल आपके डिवाइस पर रहते हैं।</string>
+    <string name="settings_dist_play_note">/tenants/%1$s/users/{uid}/... के अंतर्गत वैकल्पिक Google OAuth सिंक (फ़ोटो प्रमाण या व्यक्तिगत जानकारी कभी अपलोड नहीं होती)।</string>
+    <string name="settings_sign_in_google_btn">Google से साइन इन करें (वैकल्पिक)</string>
+    <string name="settings_account_format">%1$s (%2$s)</string>
+    <string name="settings_syncing_btn">सिंक हो रहा है...</string>
+    <string name="settings_sync_tenant_btn">डेटा सिंक करें</string>
+    <string name="settings_sign_out_btn">साइन आउट</string>
+    <string name="settings_reminder_title">माह की 1 तारीख़ का रिमाइंडर</string>
+    <string name="settings_reminder_subtitle">OCR स्कैन और त्वरित लॉग विकल्पों के साथ WorkManager सूचना</string>
+    <string name="settings_cycle_day_format">चक्र दिवस: %1$d</string>
+    <string name="settings_decrease_day_cd">रिमाइंडर दिवस घटाएँ</string>
+    <string name="settings_increase_day_cd">रिमाइंडर दिवस बढ़ाएँ</string>
+    <string name="settings_test_alert_btn">टेस्ट अलर्ट</string>
+    <string name="settings_data_title">ECAS CSV और लोकल बैकअप</string>
+    <string name="settings_import_csv_btn">ECAS CSV आयात करें</string>
+    <string name="settings_export_csv_btn">CSV निर्यात करें</string>
+    <string name="settings_backup_json_btn">JSON बैकअप</string>
+    <string name="settings_restore_json_btn">JSON पुनर्स्थापित करें</string>
+    <string name="settings_load_sample_btn">4 नमूना घरेलू मीटर लोड / रीफ़्रेश करें</string>
+    <string name="settings_appearance_title">ड्राफ्टिंग थीम और मुद्रा</string>
+    <string name="settings_dynamic_color">Material You डायनामिक रंग</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+
+    <!-- Components & Charts -->
+    <string name="proof_dialog_title">फ़ोटो प्रमाण साक्ष्य</string>
+    <string name="proof_dialog_close_cd">फ़ोटो प्रमाण बंद करें</string>
+    <string name="proof_dialog_image_cd_format">%1$s के लिए टाइमस्टैम्प मीटर फ़ोटो प्रमाण</string>
+    <string name="proof_dialog_missing">फ़ोटो फ़ाइल अब लोकल स्टोरेज में मौजूद नहीं है।</string>
+    <string name="proof_dialog_reading_meta_format">रीडिंग: %1$s · कैप्चर: %2$s</string>
+    <string name="proof_dialog_sha_format">SHA-256: %1$s</string>
+
+    <string name="ocr_digit_a11y_format">अंक %1$d है %2$s, सटीकता %3$d प्रतिशत</string>
+    <string name="ocr_digit_slot_hint_format">स्थान %1$d · बदलने के लिए फिर टैप करें या ऊपर/नीचे करें</string>
+    <string name="ocr_digit_decrement_cd">चयनित अंक घटाएँ</string>
+    <string name="ocr_digit_increment_cd">चयनित अंक बढ़ाएँ</string>
+
+    <string name="chart_empty_hint">सामान्यीकृत खपत वक्र बनाने के लिए 2+ रीडिंग दर्ज करें</string>
+    <string name="chart_header_value_format">%1$s: %2$s %3$s</string>
+    <string name="chart_canvas_cd_format">खपत चार्ट: %1$d अंतराल, %2$s %3$s %4$s</string>
+
+    <!-- Meter & Tariff Editor Dialogs -->
+    <string name="dialog_add_meter_title">यूटिलिटी मीटर जोड़ें</string>
+    <string name="dialog_edit_meter_title">मीटर संपादित करें</string>
+    <string name="dialog_meter_label_hint">मीटर नाम (जैसे मुख्य बिजली)</string>
+    <string name="dialog_meter_name_error">मीटर का नाम दर्ज करें</string>
+    <string name="dialog_utility_type_label">यूटिलिटी प्रकार</string>
+    <string name="dialog_measurement_unit_label">मापन इकाई</string>
+    <string name="dialog_display_style_label">डिस्प्ले शैली और रजिस्टर</string>
+    <string name="dialog_total_digits_format">कुल अंक: %1$d</string>
+    <string name="dialog_decimals_format">दशमलव: %1$d</string>
+    <string name="dialog_linked_tariff_label">जुड़ा टैरिफ़ प्लान</string>
+    <string name="dialog_linked_tariff_none">कोई नहीं</string>
+    <string name="dialog_pin_widget_label">होम स्क्रीन विजेट पर पिन करें</string>
+    <string name="dialog_meter_notes_hint">स्थान / भौतिक नोट्स (केवल लोकल)</string>
+    <string name="dialog_save_meter_btn">मीटर सहेजें</string>
+
+    <string name="dialog_create_tariff_title">टैरिफ़ प्लान बनाएँ</string>
+    <string name="dialog_edit_tariff_title">टैरिफ़ प्लान संपादित करें</string>
+    <string name="dialog_save_tariff_btn">टैरिफ़ सहेजें</string>
+    <string name="dialog_tariff_name_hint">टैरिफ़ नाम (जैसे सिटी इलेक्ट्रिक TOU)</string>
+    <string name="dialog_tariff_pro_option_format">%1$s (Pro)</string>
+    <string name="dialog_tariff_primary_rate_format">प्राथमिक / दिन दर (%1$s प्रति %2$s)</string>
+    <string name="dialog_tariff_night_rate_format">रात / ऑफ़-पीक दर (%1$s)</string>
+    <string name="dialog_tariff_tier1_allowance_format">टियर 1 सीमा (%1$s/माह)</string>
+    <string name="dialog_tariff_tier2_rate_format">टियर 2+ दर (%1$s)</string>
+    <string name="dialog_tariff_peak_rate_format">पीक TOU दर (%1$s)</string>
+    <string name="dialog_tariff_standing_charge_format">स्थायी शुल्क (%1$s प्रति दिन)</string>
+    <string name="dialog_tariff_solar_credit_format">सोलर फ़ीड-इन क्रेडिट (%1$s/kWh)</string>
+    <string name="dialog_tariff_cycle_day_format">बिलिंग चक्र रीसेट दिवस: %1$d</string>
+
+    <!-- ViewModel & Service Status Messages -->
+    <string name="msg_pro_enabled">Pro प्रीव्यू चालू: OCR, लीक रडार, TOU टैरिफ़ और PDF विवाद रिपोर्ट अनलॉक हो गए।</string>
+    <string name="msg_free_switched">मुफ़्त टियर पर स्विच किया गया।</string>
+    <string name="msg_tier_update_failed_format">टियर अपडेट विफल: %1$s</string>
+    <string name="msg_meter_saved_format">%1$s सहेजा गया</string>
+    <string name="msg_meter_save_failed_format">मीटर सहेजना विफल: %1$s</string>
+    <string name="msg_meter_deleted">मीटर हटाया गया</string>
+    <string name="msg_meter_delete_failed_format">मीटर हटाना विफल: %1$s</string>
+    <string name="msg_tariff_saved_format">टैरिफ़ %1$s सहेजा गया</string>
+    <string name="msg_tariff_save_failed_format">टैरिफ़ सहेजना विफल: %1$s</string>
+    <string name="msg_tariff_removed">टैरिफ़ हटाया गया</string>
+    <string name="msg_tariff_delete_failed_format">टैरिफ़ हटाना विफल: %1$s</string>
+    <string name="msg_photo_proof_unavailable">फ़ोटो प्रमाण सहेजने में असमर्थ</string>
+    <string name="msg_photo_proof_failed_format">फ़ोटो प्रमाण जोड़ना विफल: %1$s</string>
+    <string name="msg_reading_logged">रीडिंग दर्ज हो गई</string>
+    <string name="msg_reading_logged_with_proof">टाइमस्टैम्प फ़ोटो प्रमाण के साथ रीडिंग दर्ज हुई</string>
+    <string name="msg_reading_save_failed_format">रीडिंग सहेजना विफल: %1$s</string>
+    <string name="msg_reading_deleted">रीडिंग हटाई गई</string>
+    <string name="msg_reading_delete_failed_format">रीडिंग हटाना विफल: %1$s</string>
+    <string name="msg_sample_home_loaded">लीक विसंगति डेमो के साथ 4 नमूना घरेलू मीटर लोड हुए</string>
+    <string name="msg_sample_home_failed_format">नमूना घर लोड करना विफल: %1$s</string>
+    <string name="msg_reminder_set_format">मासिक रिमाइंडर दिन %1$d के लिए सेट</string>
+    <string name="msg_reminder_paused">मासिक रिमाइंडर रोके गए</string>
+    <string name="msg_test_reminder_scheduled">टेस्ट रिमाइंडर सूचना निर्धारित की गई</string>
+    <string name="msg_csv_read_error">चयनित CSV फ़ाइल पढ़ी नहीं जा सकी</string>
+    <string name="msg_csv_empty">चयनित CSV फ़ाइल खाली है</string>
+    <string name="msg_csv_imported_format">%2$d नए मीटरों में %1$d रीडिंग आयात की गईं (%3$d छोड़ी गईं)</string>
+    <string name="msg_csv_import_failed_format">CSV आयात विफल: %1$s</string>
+    <string name="msg_csv_exported">CSV खाता निर्यात किया गया</string>
+    <string name="msg_csv_export_failed">CSV निर्यात विफल</string>
+    <string name="msg_csv_export_error_format">CSV निर्यात विफल: %1$s</string>
+    <string name="msg_json_saved">JSON बैकअप स्नैपशॉट सहेजा गया</string>
+    <string name="msg_json_save_failed">JSON बैकअप सहेजना विफल</string>
+    <string name="msg_json_save_error_format">JSON बैकअप सहेजना विफल: %1$s</string>
+    <string name="msg_json_read_error">JSON बैकअप फ़ाइल पढ़ी नहीं जा सकी</string>
+    <string name="msg_json_empty">चयनित JSON बैकअप फ़ाइल खाली है</string>
+    <string name="msg_json_invalid_format">अमान्य बैकअप फ़ाइल: %1$s</string>
+    <string name="msg_pdf_generated_format">PDF विवाद रिपोर्ट तैयार हुई (%1$s)</string>
+    <string name="msg_pdf_failed_format">PDF निर्यात विफल: %1$s</string>
+    <string name="msg_signed_in_format">%1$s (%2$s) के रूप में साइन इन किया गया</string>
+    <string name="msg_sign_in_failed_format">साइन इन रद्द या अनुपलब्ध: %1$s</string>
+    <string name="msg_signed_out">साइन आउट हो गया</string>
+    <string name="msg_sync_failed_format">सिंक विफल: %1$s</string>
+    <string name="msg_restored_backup_format">%1$d मीटर, %2$d रीडिंग और %3$d टैरिफ़ पुनर्स्थापित किए गए।</string>
+
+    <!-- OCR Scanner ViewModel Status Notes -->
+    <string name="ocr_status_align">मीटर के अंकों को फ़्रेम पट्टी के अंदर संरेखित करें</string>
+    <string name="ocr_status_camera_unavailable">कैमरा उपलब्ध नहीं — मीटर फ़ोटो चुनें या नमूना डायल OCR चलाएँ</string>
+    <string name="ocr_status_verified_suffix_format">%1$s (सत्यापित)</string>
+    <string name="ocr_status_glare">चमक का पता चला — कैमरे को हल्का झुकाएँ या टॉर्च चालू करें</string>
+    <string name="ocr_status_strong_lock_format">मज़बूत लॉक (%1$d%%) — पुष्टि करने के लिए स्थिर करें</string>
+    <string name="ocr_status_reading_format">रीडिंग %1$s — स्थिर पर टैप करें या फ़्रेम समायोजित करें</string>
+    <string name="ocr_status_decode_error">चयनित छवि डिकोड नहीं हो सकी</string>
+    <string name="ocr_status_unexpected_error">अनपेक्षित पहचान त्रुटि</string>
+    <string name="ocr_status_failed_format">OCR विफल: %1$s</string>
+    <string name="ocr_status_analyzed_format">फ़ोटो विश्लेषित (%1$s) — जाँचने के लिए किसी भी अंक पर टैप करें</string>
+    <string name="ocr_status_sample_glare_format">चमक-सुधारित नमूना (%1$s) — आवश्यकता हो तो अंक सुधारें</string>
+    <string name="ocr_status_sample_decoded_format">नमूना डायल डिकोड हुआ (%1$s) · %2$s</string>
+
+    <!-- Widget & Reminder Worker -->
+    <string name="widget_header_brand">मीटरलेंस</string>
+    <string name="widget_monthly_est_format">अनुमान %1$s / माह</string>
+    <string name="widget_empty_hint">मासिक अनुमानित बिल व दैनिक खपत ट्रैक करने के लिए मीटर पिन करें।</string>
+    <string name="widget_burn_rate_format">%1$s %2$s/दिन</string>
+    <string name="widget_scan_ocr_btn">OCR स्कैन</string>
+    <string name="widget_log_reading_btn">+ रीडिंग लिखें</string>
+    <string name="reminder_channel_name">मासिक मीटर रिमाइंडर</string>
+    <string name="reminder_channel_desc">महीने की 1 तारीख़ को यूटिलिटी मीटर रीडिंग दर्ज करने के निर्धारित रिमाइंडर।</string>
+    <string name="reminder_default_meters">आपके यूटिलिटी मीटर</string>
+    <string name="reminder_notif_title_format">%1$s मीटर रीडिंग दर्ज करें</string>
+    <string name="reminder_notif_body_format">%1$s के लिए मासिक चक्र जाँच। अभी टाइमस्टैम्प रीडिंग कैप्चर करें।</string>
+    <string name="reminder_action_scan">OCR स्कैन</string>
+    <string name="reminder_action_quick_log">त्वरित लॉग</string>
+
+    <!-- Localized Anomaly & Tariff UI Strings -->
+    <string name="anomaly_baseline_building_title">आधार रेखा बन रही है</string>
+    <string name="anomaly_baseline_building_body">रिसाव व स्टैंडबाय आधार अनलॉक करने के लिए अलग-अलग दिनों में कम से कम 3 रीडिंग दर्ज करें।</string>
+    <string name="anomaly_water_leak_title">संभावित पानी का रिसाव मिला</string>
+    <string name="anomaly_thermal_surge_title">असामान्य हीटिंग / पायलट उछाल</string>
+    <string name="anomaly_standby_load_title">उच्च स्टैंडबाय / निरंतर लोड</string>
+    <string name="anomaly_critical_water_body_format">खपत मौसमी आधार से %1$s ऊपर बढ़ी (%2$s बनाम %3$s %4$s/दिन)। शौचालय फ्लैपर, बाहरी नल और पाइप वाल्व जाँचें।</string>
+    <string name="anomaly_critical_other_body_format">खपत मौसमी आधार से %1$s ऊपर बढ़ी (%2$s बनाम %3$s %4$s/दिन)। स्पेस हीटर, HVAC या लगातार चलने वाले उपकरण जाँचें।</string>
+    <string name="anomaly_watch_title_format">आधार से बढ़ा हुआ झुकाव (+%1$s)</string>
+    <string name="anomaly_watch_body_format">वर्तमान खपत (%1$s %2$s/दिन) सामान्य आधार %3$s %2$s/दिन से अधिक है। पुष्टि के लिए 24 घंटे में फिर जाँचें।</string>
+    <string name="anomaly_normal_title">अपेक्षित आधार के भीतर</string>
+    <string name="anomaly_normal_body_format">वर्तमान %1$s %2$s/दिन सामान्य आधार %3$s %2$s/दिन के अनुरूप स्थिर है।</string>
+
+    <string name="tariff_line_standard_rate">मानक दर</string>
+    <string name="tariff_line_day_peak">दिन / पीक</string>
+    <string name="tariff_line_night_offpeak">रात / ऑफ़-पीक</string>
+    <string name="tariff_line_solar_export">सोलर निर्यात क्रेडिट</string>
+    <string name="tariff_line_overflow_tier">अतिरिक्त स्लैब</string>
+</resources>

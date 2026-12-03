@@ -42,7 +42,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.engine.SevenSegmentAndDrumClassifier
 import io.appfactory.meterlens.domain.engine.TariffCalculator
 import io.appfactory.meterlens.domain.model.AnomalySeverity
@@ -57,6 +59,9 @@ import io.appfactory.meterlens.ui.components.RollingCounterDrum
 import io.appfactory.meterlens.ui.components.SwissHairlineCard
 import io.appfactory.meterlens.ui.components.UtilityConsumptionChartCanvas
 import io.appfactory.meterlens.ui.components.UtilityTypeBadge
+import io.appfactory.meterlens.ui.components.localizedAnomalyExplanation
+import io.appfactory.meterlens.ui.components.localizedAnomalyHeadline
+import io.appfactory.meterlens.ui.components.localizedTariffLineLabel
 import io.appfactory.meterlens.ui.theme.LocalIsDarkTheme
 import io.appfactory.meterlens.ui.theme.MeterLensPalette
 import io.appfactory.meterlens.ui.theme.TabularReadoutStyle
@@ -88,8 +93,8 @@ fun MeterDetailScreen(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("Meter not found", style = MaterialTheme.typography.titleMedium)
-            TextButton(onClick = onBack) { Text("Back to Ledger") }
+            Text(stringResource(R.string.detail_meter_not_found), style = MaterialTheme.typography.titleMedium)
+            TextButton(onClick = onBack) { Text(stringResource(R.string.detail_back_to_ledger)) }
         }
         return
     }
@@ -123,8 +128,8 @@ fun MeterDetailScreen(
     if (confirmDeleteMeter) {
         AlertDialog(
             onDismissRequest = { confirmDeleteMeter = false },
-            title = { Text("Delete ${meter.name}?") },
-            text = { Text("Removes this meter and all ${sortedReadings.size} local reading(s) and photo proofs.") },
+            title = { Text(stringResource(R.string.detail_delete_title_format, meter.name)) },
+            text = { Text(stringResource(R.string.detail_delete_body_format, sortedReadings.size)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -132,9 +137,11 @@ fun MeterDetailScreen(
                         onDeleteMeter(meter.id)
                         onBack()
                     },
-                ) { Text("Delete") }
+                ) { Text(stringResource(R.string.action_delete)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDeleteMeter = false }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { confirmDeleteMeter = false }) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 
@@ -209,7 +216,7 @@ private fun MeterDetailBodyList(
         }
         item {
             Text(
-                text = "READING LEDGER (${sortedReadings.size})",
+                text = stringResource(R.string.detail_reading_ledger_format, sortedReadings.size),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
@@ -233,17 +240,17 @@ private fun MeterDetailTopBar(meter: UtilityMeter, onBack: () -> Unit, onEdit: (
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(meter.name, style = MaterialTheme.typography.titleLarge)
             UtilityTypeBadge(meter.utilityType)
         }
         IconButton(onClick = onEdit) {
-            Icon(Icons.Default.Edit, contentDescription = "Edit Meter")
+            Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.detail_edit_meter_cd))
         }
         IconButton(onClick = onDelete) {
-            Icon(Icons.Default.Delete, contentDescription = "Delete Meter")
+            Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.detail_delete_meter_cd))
         }
     }
 }
@@ -268,8 +275,9 @@ private fun HeroMeterDrumCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            val styleLabel = stringResource(meter.displayStyle.labelRes).uppercase(Locale.getDefault())
             Text(
-                text = "CURRENT REGISTER (${meter.displayStyle.label.uppercase(Locale.US)})",
+                text = stringResource(R.string.detail_current_register_format, styleLabel),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -286,7 +294,7 @@ private fun HeroMeterDrumCard(
                         meter.decimalPlaces,
                     )
                 Text(
-                    text = "Secondary Register: $secStr ${meter.unit.symbol}",
+                    text = stringResource(R.string.detail_secondary_register_format, secStr, meter.unit.symbol),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -298,12 +306,12 @@ private fun HeroMeterDrumCard(
                 OutlinedButton(onClick = onLogReading, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Log Reading")
+                    Text(stringResource(R.string.meters_log_reading_btn))
                 }
                 Button(onClick = onScanOcr, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Scan OCR")
+                    Text(stringResource(R.string.meters_scan_ocr_btn))
                 }
             }
         }
@@ -318,7 +326,7 @@ private fun ConsumptionChartCard(
     accent: androidx.compose.ui.graphics.Color,
 ) {
     val zone = ZoneId.systemDefault()
-    val shortDate = remember { DateTimeFormatter.ofPattern("MMM d", Locale.US) }
+    val shortDate = remember { DateTimeFormatter.ofPattern("MMM d", Locale.getDefault()) }
     val points = remember(snapshot, granularity) { buildMeterChartPoints(snapshot, granularity, shortDate, zone) }
 
     SwissHairlineCard {
@@ -332,7 +340,7 @@ private fun ConsumptionChartCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Normalized Consumption",
+                    text = stringResource(R.string.detail_chart_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
@@ -340,12 +348,12 @@ private fun ConsumptionChartCard(
                     FilterChip(
                         selected = granularity == ChartGranularity.DAILY_RATE,
                         onClick = { onGranularityChange(ChartGranularity.DAILY_RATE) },
-                        label = { Text("Daily") },
+                        label = { Text(stringResource(R.string.detail_chart_daily)) },
                     )
                     FilterChip(
                         selected = granularity == ChartGranularity.MONTHLY_TOTAL,
                         onClick = { onGranularityChange(ChartGranularity.MONTHLY_TOTAL) },
-                        label = { Text("Monthly") },
+                        label = { Text(stringResource(R.string.detail_chart_monthly)) },
                     )
                 }
             }
@@ -359,7 +367,7 @@ private fun ConsumptionChartCard(
                 },
                 unitLabel =
                 if (granularity == ChartGranularity.DAILY_RATE) {
-                    "${snapshot.meter.unit.symbol}/d"
+                    stringResource(R.string.detail_chart_unit_per_day_format, snapshot.meter.unit.symbol)
                 } else {
                     snapshot.meter.unit.symbol
                 },
@@ -422,20 +430,24 @@ private fun ForecastAndDisputeCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Bill Forecast & Dispute Packet",
+                    text = stringResource(R.string.detail_forecast_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 OutlinedButton(onClick = onExportPdf) {
                     Icon(Icons.Default.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(if (tier == AppTier.PRO) "PDF Report" else "PDF (Pro)")
+                    Text(
+                        stringResource(
+                            if (tier == AppTier.PRO) R.string.detail_pdf_report_btn else R.string.detail_pdf_pro_btn,
+                        ),
+                    )
                 }
             }
             val forecast = snapshot.monthlyForecast
             if (forecast == null) {
                 Text(
-                    text = "Link a tariff plan to this meter in Edit Meter or Analytics to forecast bills.",
+                    text = stringResource(R.string.detail_link_tariff_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -443,7 +455,7 @@ private fun ForecastAndDisputeCard(
                 val projStr = TariffCalculator.formatCurrencyCents(forecast.totalCents, currencyCode)
                 val cycleStr = TariffCalculator.formatCurrencyCents(snapshot.currentCycleCostCents, currencyCode)
                 Text(
-                    text = "Projected Month: $projStr · Current Cycle: $cycleStr",
+                    text = stringResource(R.string.detail_projected_cycle_format, projStr, cycleStr),
                     style = MaterialTheme.typography.labelLarge.merge(TabularReadoutStyle),
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -452,7 +464,11 @@ private fun ForecastAndDisputeCard(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Text(line.label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Text(
+                            text = localizedTariffLineLabel(line.label),
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.weight(1f),
+                        )
                         Text(
                             text = TariffCalculator.formatCurrencyCents(line.amountCents, currencyCode),
                             style = MaterialTheme.typography.labelMedium.merge(TabularReadoutStyle),
@@ -478,22 +494,22 @@ private fun AnomalyDetailCard(snapshot: MeterAnalyticsSnapshot, currencyCode: St
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Leak & Standby Anomaly Radar",
+                    text = stringResource(R.string.detail_anomaly_card_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
-                AnomalyStatusPill(severity = anomaly.severity, text = anomaly.severity.label)
+                AnomalyStatusPill(severity = anomaly.severity, text = stringResource(anomaly.severity.labelRes))
             }
-            Text(anomaly.headline, style = MaterialTheme.typography.titleSmall)
+            Text(localizedAnomalyHeadline(anomaly), style = MaterialTheme.typography.titleSmall)
             Text(
-                anomaly.explanation,
+                localizedAnomalyExplanation(anomaly),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (anomaly.projectedMonthlyWasteCents > 0L) {
                 val waste = TariffCalculator.formatCurrencyCents(anomaly.projectedMonthlyWasteCents, currencyCode)
                 Text(
-                    text = "Est. excess waste: $waste/mo",
+                    text = stringResource(R.string.detail_excess_waste_format, waste),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -536,7 +552,10 @@ private fun ReadingLedgerRow(
                 Spacer(modifier = Modifier.width(4.dp))
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, contentDescription = "Delete reading from $ts")
+                Icon(
+                    Icons.Default.Delete,
+                    contentDescription = stringResource(R.string.detail_delete_reading_cd_format, ts),
+                )
             }
         }
     }
@@ -558,9 +577,10 @@ private fun ReadingLedgerTextColumn(
             style = MaterialTheme.typography.titleMedium.merge(TabularReadoutStyle),
             color = accentText,
         )
+        val methodLabel = stringResource(reading.captureMethod.displayNameRes)
+        val rolloverTag = if (reading.isResetRollover) stringResource(R.string.detail_rollover_tag) else ""
         Text(
-            text = "$ts · ${reading.captureMethod.displayName}" +
-                if (reading.isResetRollover) " · Rollover" else "",
+            text = "$ts · $methodLabel$rolloverTag",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -599,7 +619,7 @@ private fun ProofEvidenceChip(onViewProof: () -> Unit) {
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
-                    text = "Proof",
+                    text = stringResource(R.string.detail_proof_chip),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )

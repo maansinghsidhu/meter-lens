@@ -1,0 +1,27 @@
+Registra contadores de electricidad, gas, agua, calefacción y energía solar 100 % sin conexión, sin anuncios ni cuentas. Captura fotos con sello temporal, prevé facturas, escanea diales LCD de 7 segmentos o tambores con OCR local y detecta fugas de agua ocultas a tiempo.
+
+Diseñado como un libro técnico de precisión suiza, MedidorLens convierte cada lectura manual o escaneada en tasas diarias claras, pruebas verificadas y previsiones de coste privadas en tu dispositivo.
+
+NÚCLEO GRATUITO SIN CONEXIÓN (CERO ANUNCIOS, CERO REGISTROS)
+• Contadores ilimitados: Controla electricidad, gas, agua, calefacción y autoconsumo solar con dígitos y decimales configurables.
+• Fotos con sello temporal y SHA-256: Adjunta una foto local a cada lectura con suma de verificación SHA-256 para reclamaciones.
+• Gráficos diarios y mensuales normalizados: Convierte intervalos irregulares en tasas diarias reales frente a tu línea base.
+• Previsión de facturas Fija y Doble Tarifa: Modela tarifas fijas, día/noche, término fijo diario y créditos solares.
+• Importación CSV ECAS y copias JSON/CSV: Importa registros existentes y exporta copias completas sin conexión.
+• Casa de ejemplo al instante: Carga contadores realistas con un toque para probar gráficos, previsiones y OCR.
+
+HERRAMIENTAS PRO (100 % EN EL DISPOSITIVO)
+• OCR de cámara sin conexión: Escanea pantallas LCD de 7 segmentos y contadores de tambor mecánico con linterna, compensación de reflejos y corrección por dígito.
+• Radar de fugas de agua y consumo en espera: La detección estacional y de línea base alerta sobre fugas nocturnas o picos de consumo antes de la factura.
+• Tarifas por tramos y franjas horarias (TOU): Configura periodos punta/valle y bloques progresivos.
+• Informe PDF de disputa con foto: Exporta dosieres PDF completos con diferencias de lectura, fechas y hashes SHA-256.
+
+HECHO PARA ANDROID
+• Widget de inicio Glance: Fija tu factura mensual estimada y tasa diaria con accesos directos a Escanear OCR y + Registrar.
+• Recordatorios el día 1 del mes: Notificaciones configurables con acciones rápidas inline.
+• Accesos directos y destino para compartir fotos: Comparte fotos de contadores desde la Galería directo al lector OCR.
+
+GARANTÍA DE PRIVACIDAD Y CÓDIGO ABIERTO
+• Cero anuncios, cero analíticas, cero rastreadores y sin muro de registro.
+• Código abierto bajo Licencia Apache 2.0.
+• Las compilaciones FOSS eliminan por completo INTERNET y ACCESS_NETWORK_STATE: tus lecturas y fotos nunca salen del teléfono.

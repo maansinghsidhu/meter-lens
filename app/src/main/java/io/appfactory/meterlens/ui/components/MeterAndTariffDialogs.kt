@@ -29,10 +29,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.model.MeterDisplayStyle
 import io.appfactory.meterlens.domain.model.MeterRegisterMode
 import io.appfactory.meterlens.domain.model.MeterUnit
@@ -91,7 +93,9 @@ fun MeterEditorDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
-                    text = if (initialMeter == null) "Add Utility Meter" else "Edit Meter",
+                    text = stringResource(
+                        if (initialMeter == null) R.string.dialog_add_meter_title else R.string.dialog_edit_meter_title,
+                    ),
                     style = MaterialTheme.typography.titleLarge,
                 )
                 MeterBasicFields(form = form, isNew = initialMeter == null)
@@ -139,13 +143,13 @@ private fun MeterBasicFields(form: MeterFormState, isNew: Boolean) {
             form.name = it.take(80)
             form.nameError = false
         },
-        label = { Text("Meter Label (e.g. Main Electric)") },
+        label = { Text(stringResource(R.string.dialog_meter_label_hint)) },
         isError = form.nameError,
-        supportingText = if (form.nameError) ({ Text("Enter a meter name") }) else null,
+        supportingText = if (form.nameError) ({ Text(stringResource(R.string.dialog_meter_name_error)) }) else null,
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
-    Text("Utility Type", style = MaterialTheme.typography.labelLarge)
+    Text(stringResource(R.string.dialog_utility_type_label), style = MaterialTheme.typography.labelLarge)
     Row(
         modifier = Modifier.horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -161,11 +165,11 @@ private fun MeterBasicFields(form: MeterFormState, isNew: Boolean) {
                             if (type == UtilityType.SOLAR) MeterRegisterMode.SOLAR_NET else MeterRegisterMode.SINGLE
                     }
                 },
-                label = { Text(type.displayName) },
+                label = { Text(stringResource(type.displayNameRes)) },
             )
         }
     }
-    Text("Measurement Unit", style = MaterialTheme.typography.labelLarge)
+    Text(stringResource(R.string.dialog_measurement_unit_label), style = MaterialTheme.typography.labelLarge)
     Row(
         modifier = Modifier.horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -182,7 +186,7 @@ private fun MeterBasicFields(form: MeterFormState, isNew: Boolean) {
 
 @Composable
 private fun MeterHardwareConfigFields(form: MeterFormState, tariffs: List<UtilityTariff>) {
-    Text("Display Style & Register", style = MaterialTheme.typography.labelLarge)
+    Text(stringResource(R.string.dialog_display_style_label), style = MaterialTheme.typography.labelLarge)
     Row(
         modifier = Modifier.horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -191,7 +195,7 @@ private fun MeterHardwareConfigFields(form: MeterFormState, tariffs: List<Utilit
             FilterChip(
                 selected = form.displayStyle == style,
                 onClick = { form.displayStyle = style },
-                label = { Text(style.label) },
+                label = { Text(stringResource(style.labelRes)) },
             )
         }
     }
@@ -203,26 +207,26 @@ private fun MeterHardwareConfigFields(form: MeterFormState, tariffs: List<Utilit
             FilterChip(
                 selected = form.registerMode == mode,
                 onClick = { form.registerMode = mode },
-                label = { Text(mode.label) },
+                label = { Text(stringResource(mode.labelRes)) },
             )
         }
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         DialCounterChipGroup(
-            title = "Total Digits: ${form.dialDigits}",
+            title = stringResource(R.string.dialog_total_digits_format, form.dialDigits),
             onMinus = { form.dialDigits = (form.dialDigits - 1).coerceIn(3, 12) },
             onPlus = { form.dialDigits = (form.dialDigits + 1).coerceIn(3, 12) },
             modifier = Modifier.weight(1f),
         )
         DialCounterChipGroup(
-            title = "Decimals: ${form.decimalPlaces}",
+            title = stringResource(R.string.dialog_decimals_format, form.decimalPlaces),
             onMinus = { form.decimalPlaces = (form.decimalPlaces - 1).coerceIn(0, minOf(4, form.dialDigits - 1)) },
             onPlus = { form.decimalPlaces = (form.decimalPlaces + 1).coerceIn(0, minOf(4, form.dialDigits - 1)) },
             modifier = Modifier.weight(1f),
         )
     }
     if (tariffs.isNotEmpty()) {
-        Text("Linked Tariff Plan", style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.dialog_linked_tariff_label), style = MaterialTheme.typography.labelLarge)
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -230,7 +234,7 @@ private fun MeterHardwareConfigFields(form: MeterFormState, tariffs: List<Utilit
             FilterChip(
                 selected = form.selectedTariffId == null,
                 onClick = { form.selectedTariffId = null },
-                label = { Text("None") },
+                label = { Text(stringResource(R.string.dialog_linked_tariff_none)) },
             )
             tariffs.forEach { t ->
                 FilterChip(
@@ -246,13 +250,13 @@ private fun MeterHardwareConfigFields(form: MeterFormState, tariffs: List<Utilit
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Pin to Home Screen Widget", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.dialog_pin_widget_label), style = MaterialTheme.typography.bodyMedium)
         Switch(checked = form.pinnedToWidget, onCheckedChange = { form.pinnedToWidget = it })
     }
     OutlinedTextField(
         value = form.notes,
         onValueChange = { form.notes = it.take(500) },
-        label = { Text("Location / Physical Notes (Local Only)") },
+        label = { Text(stringResource(R.string.dialog_meter_notes_hint)) },
         maxLines = 2,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -261,9 +265,9 @@ private fun MeterHardwareConfigFields(form: MeterFormState, tariffs: List<Utilit
 @Composable
 private fun MeterDialogActions(onDismiss: () -> Unit, onSave: () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-        TextButton(onClick = onDismiss) { Text("Cancel") }
+        TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-        Button(onClick = onSave) { Text("Save Meter") }
+        Button(onClick = onSave) { Text(stringResource(R.string.dialog_save_meter_btn)) }
     }
 }
 
@@ -352,15 +356,21 @@ fun TariffEditorDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
-                    text = if (initialTariff == null) "Create Tariff Plan" else "Edit Tariff Plan",
+                    text = stringResource(
+                        if (initialTariff == null) {
+                            R.string.dialog_create_tariff_title
+                        } else {
+                            R.string.dialog_edit_tariff_title
+                        },
+                    ),
                     style = MaterialTheme.typography.titleLarge,
                 )
                 TariffSelectorFields(form = form, isProUnlocked = isProUnlocked, onRequirePro = onRequirePro)
                 TariffNumericFields(form = form, currencyCode = currencyCode)
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onDismiss) { Text("Cancel") }
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                     Button(onClick = { onSave(buildTariffFromForm(initialTariff, form, currencyCode)) }) {
-                        Text("Save Tariff")
+                        Text(stringResource(R.string.dialog_save_tariff_btn))
                     }
                 }
             }
@@ -373,7 +383,7 @@ private fun TariffSelectorFields(form: TariffFormState, isProUnlocked: Boolean, 
     OutlinedTextField(
         value = form.name,
         onValueChange = { form.name = it.take(80) },
-        label = { Text("Tariff Name (e.g. City Electric TOU)") },
+        label = { Text(stringResource(R.string.dialog_tariff_name_hint)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -385,7 +395,7 @@ private fun TariffSelectorFields(form: TariffFormState, isProUnlocked: Boolean, 
             FilterChip(
                 selected = form.utilityType == type,
                 onClick = { form.utilityType = type },
-                label = { Text(type.displayName) },
+                label = { Text(stringResource(type.displayNameRes)) },
             )
         }
     }
@@ -395,10 +405,13 @@ private fun TariffSelectorFields(form: TariffFormState, isProUnlocked: Boolean, 
     ) {
         TariffModelType.entries.forEach { m ->
             val locked = m == TariffModelType.MULTI_TIER_TOU && !isProUnlocked
+            val baseLabel = stringResource(m.labelRes)
             FilterChip(
                 selected = form.modelType == m,
                 onClick = { if (locked) onRequirePro() else form.modelType = m },
-                label = { Text(if (locked) "${m.label} (Pro)" else m.label) },
+                label = {
+                    Text(if (locked) stringResource(R.string.dialog_tariff_pro_option_format, baseLabel) else baseLabel)
+                },
             )
         }
     }
@@ -409,7 +422,15 @@ private fun TariffNumericFields(form: TariffFormState, currencyCode: String) {
     OutlinedTextField(
         value = form.rateText,
         onValueChange = { form.rateText = it },
-        label = { Text("Primary / Day Rate ($currencyCode per ${form.utilityType.defaultUnit.symbol})") },
+        label = {
+            Text(
+                stringResource(
+                    R.string.dialog_tariff_primary_rate_format,
+                    currencyCode,
+                    form.utilityType.defaultUnit.symbol,
+                ),
+            )
+        },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
@@ -418,42 +439,19 @@ private fun TariffNumericFields(form: TariffFormState, currencyCode: String) {
         OutlinedTextField(
             value = form.nightText,
             onValueChange = { form.nightText = it },
-            label = { Text("Night / Off-Peak Rate ($currencyCode)") },
+            label = { Text(stringResource(R.string.dialog_tariff_night_rate_format, currencyCode)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
     }
     if (form.modelType == TariffModelType.MULTI_TIER_TOU) {
-        OutlinedTextField(
-            value = form.tier1LimitText,
-            onValueChange = { form.tier1LimitText = it },
-            label = { Text("Tier 1 Allowance (${form.utilityType.defaultUnit.symbol}/mo)") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        OutlinedTextField(
-            value = form.tier2RateText,
-            onValueChange = { form.tier2RateText = it },
-            label = { Text("Tier 2+ Rate ($currencyCode)") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        OutlinedTextField(
-            value = form.peakRateText,
-            onValueChange = { form.peakRateText = it },
-            label = { Text("Peak TOU Rate ($currencyCode)") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        TariffMultiTierFields(form = form, currencyCode = currencyCode)
     }
     OutlinedTextField(
         value = form.standingText,
         onValueChange = { form.standingText = it },
-        label = { Text("Standing Charge ($currencyCode per day)") },
+        label = { Text(stringResource(R.string.dialog_tariff_standing_charge_format, currencyCode)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
@@ -462,16 +460,46 @@ private fun TariffNumericFields(form: TariffFormState, currencyCode: String) {
         OutlinedTextField(
             value = form.solarText,
             onValueChange = { form.solarText = it },
-            label = { Text("Solar Feed-In Credit ($currencyCode/kWh)") },
+            label = { Text(stringResource(R.string.dialog_tariff_solar_credit_format, currencyCode)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
     }
     DialCounterChipGroup(
-        title = "Billing Cycle Reset Day: ${form.cycleDay}",
+        title = stringResource(R.string.dialog_tariff_cycle_day_format, form.cycleDay),
         onMinus = { form.cycleDay = (form.cycleDay - 1).coerceIn(1, 28) },
         onPlus = { form.cycleDay = (form.cycleDay + 1).coerceIn(1, 28) },
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun TariffMultiTierFields(form: TariffFormState, currencyCode: String) {
+    OutlinedTextField(
+        value = form.tier1LimitText,
+        onValueChange = { form.tier1LimitText = it },
+        label = {
+            Text(stringResource(R.string.dialog_tariff_tier1_allowance_format, form.utilityType.defaultUnit.symbol))
+        },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = form.tier2RateText,
+        onValueChange = { form.tier2RateText = it },
+        label = { Text(stringResource(R.string.dialog_tariff_tier2_rate_format, currencyCode)) },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = form.peakRateText,
+        onValueChange = { form.peakRateText = it },
+        label = { Text(stringResource(R.string.dialog_tariff_peak_rate_format, currencyCode)) },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
 }

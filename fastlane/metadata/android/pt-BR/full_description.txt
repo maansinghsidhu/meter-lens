@@ -1,0 +1,27 @@
+Acompanhe medidores de energia elétrica, gás, água, aquecimento e energia solar 100% offline, sem anúncios ou contas obrigatórias. Capture fotos com carimbo de data/hora, preveja faturas, escaneie mostradores LCD de 7 segmentos ou tambores giratórios com OCR no aparelho e detecte vazamentos de água ocultos cedo.
+
+Projetado como um livro técnico de precisão suíça, o MedidorLens transforma leituras manuais em consumo diário limpo, evidências verificadas e previsões de custo privadas no seu celular.
+
+NÚCLEO GRATUITO OFFLINE (ZERO ANÚNCIOS, ZERO CADASTRO)
+• Medidores ilimitados: Controle eletricidade, gás, água, aquecimento e energia solar com dígitos e decimais configuráveis.
+• Provas fotográficas com SHA-256: Anexe uma foto local a cada leitura com soma de verificação SHA-256 para contestações.
+• Gráficos diários e mensais normalizados: Converta intervalos irregulares em consumo diário real comparado à sua linha de base.
+• Previsão de faturas Fixa e Dupla: Modele tarifas fixas, dia/noite, taxa diária e créditos de energia solar.
+• Importação CSV ECAS e backup JSON/CSV: Importe históricos existentes e exporte cópias completas offline.
+• Casa de exemplo instantânea: Carregue medidores realistas em um toque para testar gráficos, previsões e OCR.
+
+FERRAMENTAS PRO (100% NO APARELHO)
+• OCR de câmera offline: Leia visores LCD de 7 segmentos e tambores mecânicos com lanterna, compensação de reflexo e correção dígito a dígito.
+• Radar de vazamento de água e standby: Detecção por linha de base móvel e sazonalidade alerta sobre vazamentos noturnos antes da conta chegar.
+• Tarifas por faixas e horários (TOU): Configure horários ponta/fora de ponta e blocos progressivos.
+• Relatório PDF de contestação com foto: Exporte dossiês PDF com diferenças de leitura, carimbos de data e checksums SHA-256.
+
+FEITO PARA ANDROID
+• Widget Glance na tela inicial: Fixe sua estimativa mensal e taxa diária com atalhos de 1 toque para Escanear OCR e + Registrar.
+• Lembretes no dia 1º do mês: Notificações configuráveis com ações rápidas integradas.
+• Atalhos e compartilhamento de fotos: Encaminhe fotos da Galeria direto para o scanner OCR.
+
+PRIVACIDADE E CÓDIGO ABERTO
+• Zero anúncios, zero análises, zero rastreadores e sem login obrigatório.
+• Código aberto sob Licença Apache 2.0.
+• Compilações FOSS removem completamente INTERNET e ACCESS_NETWORK_STATE — seus dados e fotos nunca saem do aparelho.

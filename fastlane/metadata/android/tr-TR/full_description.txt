@@ -1,0 +1,27 @@
+Elektrik, doğalgaz, su, ısıtma ve güneş enerjisi sayaçlarını reklamsız ve hesapsız %100 çevrimdışı takip edin. Zaman damgalı fotoğraf kanıtı yakalayın, faturaları tahmin edin, 7-segment LCD ve mekanik tamburlu kadranları çevrimdışı kamera OCR ile okuyun ve gizli su kaçaklarını erkenden yakalayın.
+
+İsviçre hassasiyetinde bir ölçüm defteri gibi tasarlanan SayaçLens, manuel sayaç kontrollerini net günlük tüketim hızlarına, doğrulanmış fatura kanıtlarına ve doğru maliyet tahminlerine dönüştürür—tümü cihazınızda gizli kalır.
+
+ÜCRETSİZ ÇEVRİMDIŞI ÇEKİRDEK (REKLAMSIZ, KAYITSIZ)
+• Sınırsız Sayaç: Elektrik, Doğalgaz, Su, Isıtma ve Güneş Net sayaçlarını ayarlanabilir hane ve ondalıkla takip edin.
+• Zaman Damgalı Fotoğraf & SHA-256 Bütünlüğü: Fatura itirazları için her okumaya SHA-256 özetli yerel fotoğraf ekleyin.
+• Normalize Günlük ve Aylık Grafikler: Düzensiz okuma aralıklarını taban çizginize göre gerçek günlük tüketim hızına çevirir.
+• Sabit ve Çift Tarife Fatura Tahmini: Sabit fiyat, gündüz/gece tarifesi, günlük sabit ücret ve güneş kredilerini modelleyin.
+• ECAS CSV İçe Aktarma & JSON/CSV Yedekleme: Mevcut sayaç kayıtlarını içe aktarın ve dilediğiniz zaman tam çevrimdışı yedek alın.
+• Anında Örnek Ev Laboratuvarı: Grafikleri, tahminleri ve OCR\'ı hemen test etmek için tek dokunuşla gerçekçi sayaçlar yükleyin.
+
+PRO ARAÇLAR (100% CİHAZDA)
+• Çevrimdışı Kamera Sayaç OCR: Flaş kontrolü, parlama giderme ve basamak güven vurgusu ile 7-segment LCD ve mekanik tamburları okuyun.
+• Gizli Su Kaçağı ve Bekleme Radarı: Hareketli taban ve mevsimsel analiz ile beklenmeyen gece akışını fatura gelmeden yakalayın.
+• Çok Kademeli ve Zamanlı (TOU) Tarifeler: Puant/düşük zaman dilimlerini ve kademeli blokları yapılandırın.
+• Fotoğraf Kanıtlı PDF İtiraz Raporu: Tüketim farkları, zaman damgaları ve SHA-256 özetleriyle biçimli PDF paketleri dışa aktarın.
+
+ANDROID İÇİN TASARLANDI
+• Glance Ana Ekran Widget\'ı: Aylık tahmini fatura ve günlük tüketimi tek dokunuşla OCR ve + Okuma aksiyonlarıyla sabitleyin.
+• Ayın 1\'i Okuma Hatırlatıcıları: Satır içi hızlı aksiyonlarla özelleştirilebilir aylık bildirimler.
+• Uygulama Kısayolları & Fotoğraf Paylaşımı: Galeriden sayaç fotoğrafını doğrudan OCR tarayıcıya gönderin.
+
+GİZLİLİK VE AÇIK KAYNAK GARANTİSİ
+• Sıfır reklam, sıfır analitik, sıfır izleyici SDK ve zorunlu hesap duvarı yok.
+• Apache License 2.0 altında açık kaynak.
+• FOSS sürümleri INTERNET ve ACCESS_NETWORK_STATE izinlerini tamamen kaldırır—verileriniz telefonunuzdan asla çıkmaz.

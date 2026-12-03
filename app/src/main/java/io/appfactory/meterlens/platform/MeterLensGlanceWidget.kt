@@ -30,6 +30,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.meterlens.MainActivity
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.data.local.MeterLensDatabase
 import io.appfactory.meterlens.data.local.MeterLensMapper
 import io.appfactory.meterlens.data.preferences.UserPreferencesRepository
@@ -53,9 +54,10 @@ class MeterLensWidgetReceiver : GlanceAppWidgetReceiver() {
 
 class MeterLensGlanceWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val model = loadWidgetModel(context)
+        val localized = AppLocaleManager.wrapContext(context)
+        val model = loadWidgetModel(localized)
         provideContent {
-            MeterLensWidgetContent(context = context, model = model)
+            MeterLensWidgetContent(context = localized, model = model)
         }
     }
 
@@ -81,8 +83,8 @@ class MeterLensGlanceWidget : GlanceAppWidget() {
                     )
                 val cost = snap.monthlyForecast?.totalCents ?: 0L
                 totalCents += cost
-                val burnText =
-                    String.format(Locale.US, "%.1f %s/d", snap.currentDailyBurnRate, meter.unit.symbol)
+                val rateFormatted = String.format(Locale.US, "%.1f", snap.currentDailyBurnRate)
+                val burnText = context.getString(R.string.widget_burn_rate_format, rateFormatted, meter.unit.symbol)
                 val costText =
                     if (tariff != null) {
                         TariffCalculator.formatCurrencyCents(cost, settings.currencyCode)
@@ -141,17 +143,17 @@ private fun MeterLensWidgetContent(context: Context, model: WidgetUiModel) {
             verticalAlignment = Alignment.Vertical.CenterVertically,
         ) {
             Text(
-                text = "METERLENS",
+                text = context.getString(R.string.widget_header_brand),
                 style = TextStyle(color = cobalt, fontSize = 11.sp, fontWeight = FontWeight.Bold),
             )
             Spacer(modifier = GlanceModifier.defaultWeight())
             Text(
-                text = "${model.totalMonthlyBill} / mo est.",
+                text = context.getString(R.string.widget_monthly_est_format, model.totalMonthlyBill),
                 style = TextStyle(color = emerald, fontSize = 12.sp, fontWeight = FontWeight.Bold),
             )
         }
         Spacer(modifier = GlanceModifier.height(8.dp))
-        WidgetMeterRowsSection(model = model, card = card, ink = ink, muted = muted, amber = amber)
+        WidgetMeterRowsSection(context = context, model = model, card = card, ink = ink, muted = muted, amber = amber)
         Spacer(modifier = GlanceModifier.height(6.dp))
         WidgetBottomActions(context = context, card = card, ink = ink, cobalt = cobalt)
     }
@@ -159,6 +161,7 @@ private fun MeterLensWidgetContent(context: Context, model: WidgetUiModel) {
 
 @Composable
 private fun WidgetMeterRowsSection(
+    context: Context,
     model: WidgetUiModel,
     card: ColorProvider,
     ink: ColorProvider,
@@ -175,7 +178,7 @@ private fun WidgetMeterRowsSection(
                 .padding(10.dp),
         ) {
             Text(
-                text = "Pin a utility meter to track monthly est. bill & daily burn.",
+                text = context.getString(R.string.widget_empty_hint),
                 style = TextStyle(color = muted, fontSize = 11.sp),
             )
         }
@@ -237,7 +240,7 @@ private fun WidgetBottomActions(context: Context, card: ColorProvider, ink: Colo
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {
             Text(
-                text = "Scan OCR",
+                text = context.getString(R.string.widget_scan_ocr_btn),
                 style = TextStyle(color = darkText, fontSize = 12.sp, fontWeight = FontWeight.Bold),
             )
         }
@@ -254,7 +257,7 @@ private fun WidgetBottomActions(context: Context, card: ColorProvider, ink: Colo
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {
             Text(
-                text = "+ Log Reading",
+                text = context.getString(R.string.widget_log_reading_btn),
                 style = TextStyle(color = ink, fontSize = 12.sp, fontWeight = FontWeight.Medium),
             )
         }

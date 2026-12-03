@@ -63,8 +63,10 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.model.MeterDisplayStyle
 import io.appfactory.meterlens.domain.model.OcrCaptureResult
 import io.appfactory.meterlens.domain.model.UtilityMeter
@@ -269,10 +271,10 @@ private fun OcrHeaderBar(statusNote: String, glareRiskScore: Float, onBack: () -
         }
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text("On-Device Meter OCR", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.ocr_title), style = MaterialTheme.typography.titleLarge)
             Text(text = statusNote, style = MaterialTheme.typography.bodySmall, color = glareColor)
         }
     }
@@ -311,7 +313,7 @@ private fun OcrSelectorChips(
                 FilterChip(
                     selected = selectedStyle == style,
                     onClick = { onSetDisplayStyle(style) },
-                    label = { Text(style.label) },
+                    label = { Text(stringResource(style.labelRes)) },
                 )
             }
         }
@@ -340,12 +342,17 @@ private fun OcrResultVerificationCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Detected: ${result.formattedValue} ${activeMeter?.unit?.symbol.orEmpty()}",
+                    text =
+                    stringResource(
+                        R.string.ocr_detected_format,
+                        result.formattedValue,
+                        activeMeter?.unit?.symbol.orEmpty(),
+                    ),
                     style = MaterialTheme.typography.titleMedium.merge(TabularReadoutStyle),
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 Text(
-                    text = "${(result.overallConfidence * 100).toInt()}% conf",
+                    text = stringResource(R.string.ocr_confidence_format, (result.overallConfidence * 100).toInt()),
                     style = MaterialTheme.typography.labelMedium.merge(TabularReadoutStyle),
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -358,7 +365,9 @@ private fun OcrResultVerificationCard(
                 onStepDigit = { idx, delta -> onStepDigit(idx, delta, decimals) },
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onResetScan, modifier = Modifier.weight(1f)) { Text("Rescan") }
+                OutlinedButton(onClick = onResetScan, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.ocr_rescan_btn))
+                }
                 Button(
                     onClick = {
                         val targetId = activeMeter?.id ?: return@Button
@@ -371,7 +380,7 @@ private fun OcrResultVerificationCard(
                 ) {
                     Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Save + Proof")
+                    Text(stringResource(R.string.ocr_save_proof_btn))
                 }
             }
         }
@@ -418,12 +427,12 @@ private fun OcrViewportCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Add a meter first to save scanned readings.",
+                        text = stringResource(R.string.ocr_add_meter_first_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.weight(1f).padding(end = 8.dp),
                     )
-                    OutlinedButton(onClick = onAddMeterFirst) { Text("Add Meter") }
+                    OutlinedButton(onClick = onAddMeterFirst) { Text(stringResource(R.string.meters_add_btn)) }
                 }
             }
         }
@@ -452,7 +461,7 @@ private fun OcrCameraBox(
             ocrState.isFrozen && frozenBmp != null ->
                 Image(
                     bitmap = frozenBmp.asImageBitmap(),
-                    contentDescription = "Frozen meter dial capture",
+                    contentDescription = stringResource(R.string.ocr_frozen_capture_cd),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 190.dp, max = 260.dp),
                     contentScale = ContentScale.Fit,
                 )
@@ -478,16 +487,18 @@ private fun OcrCameraBox(
                     )
                     Text(
                         text =
-                        if (!hasCameraPermission) {
-                            "Grant camera permission for live scanning, or test with sample dials below"
-                        } else {
-                            "Camera unavailable — use Photo Picker or Sample Dial Test"
-                        },
+                        stringResource(
+                            if (!hasCameraPermission) {
+                                R.string.ocr_grant_camera_hint
+                            } else {
+                                R.string.ocr_camera_unavailable_hint
+                            },
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MeterLensPalette.PhosphorChalk,
                     )
                     if (!hasCameraPermission && !ocrState.cameraUnavailable) {
-                        Button(onClick = onRequestCamera) { Text("Grant Camera") }
+                        Button(onClick = onRequestCamera) { Text(stringResource(R.string.ocr_grant_camera_btn)) }
                     }
                 }
         }
@@ -527,7 +538,7 @@ private fun OcrViewportActionButtons(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Torch")
+            Text(stringResource(R.string.ocr_torch_btn))
         }
         OutlinedButton(
             onClick = onToggleFreeze,
@@ -539,7 +550,7 @@ private fun OcrViewportActionButtons(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(4.dp))
-            Text(if (isFrozen) "Live" else "Freeze")
+            Text(stringResource(if (isFrozen) R.string.ocr_live_btn else R.string.ocr_freeze_btn))
         }
         OutlinedButton(
             onClick = onPickPhoto,
@@ -547,7 +558,7 @@ private fun OcrViewportActionButtons(
         ) {
             Icon(Icons.Default.PhotoLibrary, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Photo")
+            Text(stringResource(R.string.ocr_photo_btn))
         }
     }
     FlowRow(
@@ -555,8 +566,12 @@ private fun OcrViewportActionButtons(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        OutlinedButton(onClick = onSampleSevenSeg, modifier = Modifier.weight(1f)) { Text("Test 7-Seg LCD") }
-        OutlinedButton(onClick = onSampleGlareDrum, modifier = Modifier.weight(1f)) { Text("Test Drum + Glare") }
+        OutlinedButton(onClick = onSampleSevenSeg, modifier = Modifier.weight(1f)) {
+            Text(stringResource(R.string.ocr_test_seven_seg_btn))
+        }
+        OutlinedButton(onClick = onSampleGlareDrum, modifier = Modifier.weight(1f)) {
+            Text(stringResource(R.string.ocr_test_drum_glare_btn))
+        }
     }
 }
 
@@ -569,7 +584,7 @@ private fun OcrProGateView(
 ) {
     Column(modifier = modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
         }
         SwissHairlineCard(accentStripeColor = MaterialTheme.colorScheme.primary) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -589,22 +604,20 @@ private fun OcrProGateView(
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(16.dp),
                         )
-                        Text("METERLENS PRO TOOL", style = MaterialTheme.typography.labelMedium)
+                        Text(stringResource(R.string.ocr_pro_badge), style = MaterialTheme.typography.labelMedium)
                     }
                 }
-                Text("On-Device 7-Segment & Rolling Drum OCR", style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.ocr_pro_headline), style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    text =
-                    "Scan digital LCDs and mechanical utility dials offline with torch control, " +
-                        "adaptive glare compensation, per-digit confidence bars, and 1-tap digit correction.",
+                    text = stringResource(R.string.ocr_pro_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Button(onClick = onEnableProPreview, modifier = Modifier.fillMaxWidth()) {
-                    Text("Enable Pro Preview Now")
+                    Text(stringResource(R.string.ocr_enable_pro_now_btn))
                 }
                 OutlinedButton(onClick = onSwitchToManual, modifier = Modifier.fillMaxWidth()) {
-                    Text("Log Reading Manually (Free)")
+                    Text(stringResource(R.string.ocr_switch_manual_btn))
                 }
             }
         }

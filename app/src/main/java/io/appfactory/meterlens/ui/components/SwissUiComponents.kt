@@ -47,10 +47,12 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.data.media.BitmapLumaExtractor
 import io.appfactory.meterlens.domain.model.AnomalySeverity
 import io.appfactory.meterlens.domain.model.UtilityType
@@ -122,7 +124,7 @@ fun UtilityTypeBadge(utilityType: UtilityType, modifier: Modifier = Modifier) {
                 modifier = Modifier.size(14.dp),
             )
             Text(
-                text = utilityType.displayName.uppercase(Locale.US),
+                text = stringResource(utilityType.displayNameRes).uppercase(Locale.getDefault()),
                 style = MaterialTheme.typography.labelSmall,
                 color = accentFg,
                 fontWeight = FontWeight.Bold,
@@ -196,7 +198,7 @@ fun ProFeatureGateDialog(
                 tint = MaterialTheme.colorScheme.primary,
             )
         },
-        title = { Text(text = "$featureTitle (MeterLens Pro)") },
+        title = { Text(text = stringResource(R.string.pro_gate_title_format, featureTitle)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
@@ -204,10 +206,7 @@ fun ProFeatureGateDialog(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
-                    text =
-                    "Billing is currently in local preview mode. Enable Pro Preview now " +
-                        "to test Camera OCR, Leak Anomaly Radar, Multi-Tier TOU tariffs, and " +
-                        "Photo-Proof PDF Dispute exports free on-device.",
+                    text = stringResource(R.string.pro_gate_preview_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -215,12 +214,12 @@ fun ProFeatureGateDialog(
         },
         confirmButton = {
             Button(onClick = onEnableProPreview) {
-                Text("Enable Pro Preview")
+                Text(stringResource(R.string.pro_gate_enable_btn))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Stay on Free")
+                Text(stringResource(R.string.pro_gate_stay_free_btn))
             }
         },
     )
@@ -312,10 +311,10 @@ private fun PhotoProofViewerContent(
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(18.dp),
                 )
-                Text(text = "Photo Proof Evidence", style = MaterialTheme.typography.titleMedium)
+                Text(text = stringResource(R.string.proof_dialog_title), style = MaterialTheme.typography.titleMedium)
             }
             IconButton(onClick = onDismiss) {
-                Icon(Icons.Default.Close, contentDescription = "Close photo proof")
+                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.proof_dialog_close_cd))
             }
         }
         when (loadState) {
@@ -330,23 +329,26 @@ private fun PhotoProofViewerContent(
             is ProofLoadState.Loaded -> {
                 Image(
                     bitmap = loadState.bitmap,
-                    contentDescription = "Timestamped meter photo proof for $readingLabel",
+                    contentDescription = stringResource(R.string.proof_dialog_image_cd_format, readingLabel),
                     modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).clip(MaterialTheme.shapes.medium),
                     contentScale = ContentScale.Fit,
                 )
             }
             ProofLoadState.Missing -> {
                 Text(
-                    text = "Photo file is no longer present on local storage.",
+                    text = stringResource(R.string.proof_dialog_missing),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
             }
         }
-        Text(text = "Reading: $readingLabel · Captured: $timestamp", style = MaterialTheme.typography.labelMedium)
+        Text(
+            text = stringResource(R.string.proof_dialog_reading_meta_format, readingLabel, timestamp),
+            style = MaterialTheme.typography.labelMedium,
+        )
         if (!sha256.isNullOrBlank()) {
             Text(
-                text = "SHA-256: $sha256",
+                text = stringResource(R.string.proof_dialog_sha_format, sha256),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

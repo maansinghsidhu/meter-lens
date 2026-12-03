@@ -1,5 +1,6 @@
 package io.appfactory.meterlens
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -10,12 +11,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.appfactory.meterlens.platform.AppLocaleManager
 import io.appfactory.meterlens.ui.AppNavDestination
 import io.appfactory.meterlens.ui.AppRoot
 
 class MainActivity : ComponentActivity() {
     private var launchDest by mutableStateOf(AppNavDestination.METERS)
     private var sharedUri by mutableStateOf<Uri?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

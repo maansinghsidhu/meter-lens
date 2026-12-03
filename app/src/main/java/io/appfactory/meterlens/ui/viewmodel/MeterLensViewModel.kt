@@ -4,11 +4,13 @@ import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.meterlens.AppContainer
 import io.appfactory.meterlens.BuildConfig
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.data.preferences.MeterLensSettings
 import io.appfactory.meterlens.data.preferences.ThemeMode
 import io.appfactory.meterlens.domain.engine.ConsumptionAnalyticsEngine
@@ -20,6 +22,7 @@ import io.appfactory.meterlens.domain.model.UtilityMeter
 import io.appfactory.meterlens.domain.model.UtilityTariff
 import io.appfactory.meterlens.domain.model.UtilityType
 import io.appfactory.meterlens.platform.AccountState
+import io.appfactory.meterlens.platform.AppLocaleManager
 import io.appfactory.meterlens.platform.AppTier
 import io.appfactory.meterlens.platform.EntitlementSource
 import io.appfactory.meterlens.platform.MonthlyReminderWorker
@@ -189,6 +192,9 @@ class MeterLensViewModel(private val appContext: Context, private val container:
         overlays.update { it.copy(proGatePrompt = null) }
     }
 
+    private fun str(@StringRes resId: Int, vararg args: Any): String =
+        AppLocaleManager.wrapContext(appContext).getString(resId, *args)
+
     fun setPreviewTier(tier: AppTier) {
         viewModelScope.launch {
             runSafeSuspend { container.entitlementRepository.setPreviewTier(tier) }
@@ -197,15 +203,11 @@ class MeterLensViewModel(private val appContext: Context, private val container:
                         it.copy(
                             proGatePrompt = null,
                             statusMessage =
-                            if (tier == AppTier.PRO) {
-                                "Pro Preview enabled: OCR, Leak Radar, TOU Tariffs & PDF Disputes unlocked."
-                            } else {
-                                "Switched to Free tier."
-                            },
+                            str(if (tier == AppTier.PRO) R.string.msg_pro_enabled else R.string.msg_free_switched),
                         )
                     }
                 }.onFailure { err ->
-                    showMessage("Failed updating tier: ${err.message}")
+                    showMessage(str(R.string.msg_tier_update_failed_format, err.message.orEmpty()))
                 }
         }
     }
@@ -213,32 +215,32 @@ class MeterLensViewModel(private val appContext: Context, private val container:
     fun saveMeter(meter: UtilityMeter) {
         viewModelScope.launch {
             runSafeSuspend { container.repository.saveMeter(meter) }
-                .onSuccess { showMessage("Saved ${meter.name}") }
-                .onFailure { err -> showMessage("Failed saving meter: ${err.message}") }
+                .onSuccess { showMessage(str(R.string.msg_meter_saved_format, meter.name)) }
+                .onFailure { err -> showMessage(str(R.string.msg_meter_save_failed_format, err.message.orEmpty())) }
         }
     }
 
     fun deleteMeter(meterId: String) {
         viewModelScope.launch {
             runSafeSuspend { container.repository.deleteMeter(meterId) }
-                .onSuccess { showMessage("Meter deleted") }
-                .onFailure { err -> showMessage("Failed deleting meter: ${err.message}") }
+                .onSuccess { showMessage(str(R.string.msg_meter_deleted)) }
+                .onFailure { err -> showMessage(str(R.string.msg_meter_delete_failed_format, err.message.orEmpty())) }
         }
     }
 
     fun saveTariff(tariff: UtilityTariff) {
         viewModelScope.launch {
             runSafeSuspend { container.repository.saveTariff(tariff) }
-                .onSuccess { showMessage("Saved tariff ${tariff.name}") }
-                .onFailure { err -> showMessage("Failed saving tariff: ${err.message}") }
+                .onSuccess { showMessage(str(R.string.msg_tariff_saved_format, tariff.name)) }
+                .onFailure { err -> showMessage(str(R.string.msg_tariff_save_failed_format, err.message.orEmpty())) }
         }
     }
 
     fun deleteTariff(tariffId: String) {
         viewModelScope.launch {
             runSafeSuspend { container.repository.deleteTariff(tariffId) }
-                .onSuccess { showMessage("Tariff removed") }
-                .onFailure { err -> showMessage("Failed deleting tariff: ${err.message}") }
+                .onSuccess { showMessage(str(R.string.msg_tariff_removed)) }
+                .onFailure { err -> showMessage(str(R.string.msg_tariff_delete_failed_format, err.message.orEmpty())) }
         }
     }
 
@@ -270,8 +272,8 @@ class MeterLensViewModel(private val appContext: Context, private val container:
                     else -> null
                 }
             if (hasPhoto && proofResult?.isFailure == true) {
-                val msg = proofResult.exceptionOrNull()?.message ?: "Unable to save photo proof"
-                showMessage("Photo proof attachment failed: $msg")
+                val msg = proofResult.exceptionOrNull()?.message ?: str(R.string.msg_photo_proof_unavailable)
+                showMessage(str(R.string.msg_photo_proof_failed_format, msg))
             } else {
                 val savedProof = proofResult?.getOrNull()
                 val reading =
@@ -293,11 +295,18 @@ class MeterLensViewModel(private val appContext: Context, private val container:
                     )
                 runSafeSuspend { container.repository.saveReading(reading) }
                     .onSuccess {
-                        val suffix = if (savedProof != null) " with timestamped photo proof" else ""
-                        showMessage("Reading logged$suffix")
+                        showMessage(
+                            str(
+                                if (savedProof != null) {
+                                    R.string.msg_reading_logged_with_proof
+                                } else {
+                                    R.string.msg_reading_logged
+                                },
+                            ),
+                        )
                         onSaved()
                     }.onFailure { err ->
-                        showMessage("Failed saving reading: ${err.message}")
+                        showMessage(str(R.string.msg_reading_save_failed_format, err.message.orEmpty()))
                     }
             }
         }
@@ -306,16 +315,16 @@ class MeterLensViewModel(private val appContext: Context, private val container:
     fun deleteReading(reading: MeterReading) {
         viewModelScope.launch {
             runSafeSuspend { container.repository.deleteReading(reading) }
-                .onSuccess { showMessage("Reading deleted") }
-                .onFailure { err -> showMessage("Failed deleting reading: ${err.message}") }
+                .onSuccess { showMessage(str(R.string.msg_reading_deleted)) }
+                .onFailure { err -> showMessage(str(R.string.msg_reading_delete_failed_format, err.message.orEmpty())) }
         }
     }
 
     fun loadSampleHome() {
         viewModelScope.launch {
             runSafeSuspend { container.repository.loadSampleHomeDataset() }
-                .onSuccess { showMessage("Loaded 4 sample home meters with leak anomaly demo") }
-                .onFailure { err -> showMessage("Failed loading sample home: ${err.message}") }
+                .onSuccess { showMessage(str(R.string.msg_sample_home_loaded)) }
+                .onFailure { err -> showMessage(str(R.string.msg_sample_home_failed_format, err.message.orEmpty())) }
         }
     }
 
@@ -337,9 +346,9 @@ class MeterLensViewModel(private val appContext: Context, private val container:
             MonthlyReminderWorker.schedulePeriodicReminder(appContext, enabled)
             showMessage(
                 if (enabled) {
-                    "Monthly reminder set for day $dayOfMonth"
+                    str(R.string.msg_reminder_set_format, dayOfMonth)
                 } else {
-                    "Monthly reminders paused"
+                    str(R.string.msg_reminder_paused)
                 },
             )
         }
@@ -347,26 +356,30 @@ class MeterLensViewModel(private val appContext: Context, private val container:
 
     fun sendTestReminder() {
         MonthlyReminderWorker.triggerTestReminder(appContext)
-        showMessage("Scheduled test reminder notification")
+        showMessage(str(R.string.msg_test_reminder_scheduled))
     }
 
     fun importCsvFromUri(uri: Uri) {
         viewModelScope.launch {
             readBoundedTextFromUri(uri)
                 .onFailure { err ->
-                    showMessage(err.message ?: "Unable to read selected CSV file")
+                    showMessage(err.message ?: str(R.string.msg_csv_read_error))
                 }.onSuccess { content ->
                     if (content.isBlank()) {
-                        showMessage("Selected CSV file is empty")
+                        showMessage(str(R.string.msg_csv_empty))
                     } else {
                         runSafeSuspend { container.portabilityService.importEcasCsv(content) }
                             .onSuccess { report ->
                                 showMessage(
-                                    "Imported ${report.importedReadings.size} reading(s) across " +
-                                        "${report.newMeters.size} new meter(s) (skipped ${report.skippedRows})",
+                                    str(
+                                        R.string.msg_csv_imported_format,
+                                        report.importedReadings.size,
+                                        report.newMeters.size,
+                                        report.skippedRows,
+                                    ),
                                 )
                             }.onFailure { err ->
-                                showMessage("CSV import failed: ${err.message}")
+                                showMessage(str(R.string.msg_csv_import_failed_format, err.message.orEmpty()))
                             }
                     }
                 }
@@ -379,9 +392,9 @@ class MeterLensViewModel(private val appContext: Context, private val container:
                 val csv = container.portabilityService.exportAllCsv()
                 writeTextToUri(uri, csv)
             }.onSuccess { ok ->
-                showMessage(if (ok) "Exported CSV ledger" else "Failed exporting CSV")
+                showMessage(str(if (ok) R.string.msg_csv_exported else R.string.msg_csv_export_failed))
             }.onFailure { err ->
-                showMessage("Failed exporting CSV: ${err.message}")
+                showMessage(str(R.string.msg_csv_export_error_format, err.message.orEmpty()))
             }
         }
     }
@@ -392,9 +405,9 @@ class MeterLensViewModel(private val appContext: Context, private val container:
                 val json = container.portabilityService.exportJsonBackup()
                 writeTextToUri(uri, json)
             }.onSuccess { ok ->
-                showMessage(if (ok) "Saved JSON backup snapshot" else "Failed saving JSON backup")
+                showMessage(str(if (ok) R.string.msg_json_saved else R.string.msg_json_save_failed))
             }.onFailure { err ->
-                showMessage("Failed saving JSON backup: ${err.message}")
+                showMessage(str(R.string.msg_json_save_error_format, err.message.orEmpty()))
             }
         }
     }
@@ -403,15 +416,15 @@ class MeterLensViewModel(private val appContext: Context, private val container:
         viewModelScope.launch {
             readBoundedTextFromUri(uri)
                 .onFailure { err ->
-                    showMessage(err.message ?: "Could not read JSON backup file")
+                    showMessage(err.message ?: str(R.string.msg_json_read_error))
                 }.onSuccess { raw ->
                     if (raw.isBlank()) {
-                        showMessage("Selected JSON backup file is empty")
+                        showMessage(str(R.string.msg_json_empty))
                     } else {
                         container.portabilityService
                             .restoreJsonBackup(raw)
                             .onSuccess { showMessage(it) }
-                            .onFailure { showMessage("Invalid backup file: ${it.message}") }
+                            .onFailure { showMessage(str(R.string.msg_json_invalid_format, it.message.orEmpty())) }
                     }
                 }
         }
@@ -428,10 +441,10 @@ class MeterLensViewModel(private val appContext: Context, private val container:
                     tariff = tariff,
                     currencyCode = uiState.value.settings.currencyCode,
                 ).onSuccess { file ->
-                    showMessage("Generated PDF Dispute Report (${file.name})")
+                    showMessage(str(R.string.msg_pdf_generated_format, file.name))
                     onPdfReady(file)
                 }.onFailure { err ->
-                    showMessage("PDF export failed: ${err.message}")
+                    showMessage(str(R.string.msg_pdf_failed_format, err.message.orEmpty()))
                 }
         }
     }
@@ -440,9 +453,9 @@ class MeterLensViewModel(private val appContext: Context, private val container:
         viewModelScope.launch {
             container.authRepository.signIn(activity)
                 .onSuccess { signedIn ->
-                    showMessage("Signed in as ${signedIn.displayName} (${signedIn.provider})")
+                    showMessage(str(R.string.msg_signed_in_format, signedIn.displayName, signedIn.provider))
                 }.onFailure { err ->
-                    showMessage("Sign-in cancelled or unavailable: ${err.message}")
+                    showMessage(str(R.string.msg_sign_in_failed_format, err.message.orEmpty()))
                 }
         }
     }
@@ -450,7 +463,7 @@ class MeterLensViewModel(private val appContext: Context, private val container:
     fun signOut() {
         viewModelScope.launch {
             container.authRepository.signOut()
-            showMessage("Signed out")
+            showMessage(str(R.string.msg_signed_out))
         }
     }
 
@@ -470,7 +483,12 @@ class MeterLensViewModel(private val appContext: Context, private val container:
                 }
                 overlays.update { it.copy(isSyncing = false, statusMessage = outcome.summary) }
             }.onFailure { err ->
-                overlays.update { it.copy(isSyncing = false, statusMessage = "Sync failed: ${err.message}") }
+                overlays.update {
+                    it.copy(
+                        isSyncing = false,
+                        statusMessage = str(R.string.msg_sync_failed_format, err.message.orEmpty()),
+                    )
+                }
             }
         }
     }

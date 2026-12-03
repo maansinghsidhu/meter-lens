@@ -27,10 +27,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.engine.TariffCalculator
 import io.appfactory.meterlens.domain.model.AnomalySeverity
 import io.appfactory.meterlens.domain.model.ChartBarPoint
@@ -40,6 +41,7 @@ import io.appfactory.meterlens.ui.components.AnomalyStatusPill
 import io.appfactory.meterlens.ui.components.SwissHairlineCard
 import io.appfactory.meterlens.ui.components.UtilityConsumptionChartCanvas
 import io.appfactory.meterlens.ui.components.UtilityTypeBadge
+import io.appfactory.meterlens.ui.components.localizedAnomalyHeadline
 import io.appfactory.meterlens.ui.theme.TabularReadoutStyle
 import io.appfactory.meterlens.ui.viewmodel.MeterLensUiState
 import java.util.Locale
@@ -55,7 +57,20 @@ fun AnalyticsScreen(
     modifier: Modifier = Modifier,
 ) {
     val currency = state.settings.currencyCode
-    val costPoints = remember(state.snapshots, currency, state.tier) { buildCostPoints(state, currency) }
+    val costPoints =
+        state.snapshots.map { snap ->
+            val est = snap.monthlyForecast?.totalCents ?: 0L
+            ChartBarPoint(
+                label = snap.meter.name.take(8),
+                value = est / 100.0,
+                secondaryLabel =
+                stringResource(
+                    R.string.analytics_cost_secondary_format,
+                    TariffCalculator.formatCurrencyCents(est, currency),
+                ),
+                isAnomaly = state.tier == AppTier.PRO && snap.anomaly.severity != AnomalySeverity.NORMAL,
+            )
+        }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -75,14 +90,14 @@ fun AnalyticsScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
-                            text = "No tariffs configured yet. Create a Flat, Dual Day/Night, or Multi-Tier TOU plan.",
+                            text = stringResource(R.string.analytics_no_tariffs_hint),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         OutlinedButton(onClick = onCreateTariff) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Create Tariff")
+                            Text(stringResource(R.string.analytics_create_tariff_btn))
                         }
                     }
                 }
@@ -100,22 +115,11 @@ fun AnalyticsScreen(
     }
 }
 
-private fun buildCostPoints(state: MeterLensUiState, currency: String): List<ChartBarPoint> =
-    state.snapshots.map { snap ->
-        val est = snap.monthlyForecast?.totalCents ?: 0L
-        ChartBarPoint(
-            label = snap.meter.name.take(8),
-            value = est / 100.0,
-            secondaryLabel = TariffCalculator.formatCurrencyCents(est, currency) + "/mo",
-            isAnomaly = state.tier == AppTier.PRO && snap.anomaly.severity != AnomalySeverity.NORMAL,
-        )
-    }
-
 @Composable
 private fun CostDistributionCard(costPoints: List<ChartBarPoint>, currency: String) {
     SwissHairlineCard {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Monthly Bill Distribution by Meter", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.analytics_cost_dist_title), style = MaterialTheme.typography.titleMedium)
             UtilityConsumptionChartCanvas(
                 points = costPoints,
                 baselineValue = null,
@@ -134,14 +138,14 @@ private fun TariffStudioHeader(tariffCount: Int, onCreateTariff: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Tariff Studio ($tariffCount)",
+            text = stringResource(R.string.analytics_tariff_studio_format, tariffCount),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
         OutlinedButton(onClick = onCreateTariff) {
             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text("New Tariff")
+            Text(stringResource(R.string.analytics_new_tariff_btn))
         }
     }
 }
@@ -157,23 +161,21 @@ private fun AnomalyRadarSection(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Water Leak & Standby Anomaly Radar", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.analytics_anomaly_radar_title), style = MaterialTheme.typography.titleMedium)
             if (state.tier != AppTier.PRO) {
                 Text(
-                    text =
-                    "Pro rolling-baseline & seasonal MAD anomaly detector catches silent toilet leaks, " +
-                        "stuck heaters, and runaway standby loads automatically.",
+                    text = stringResource(R.string.analytics_anomaly_pro_pitch),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Button(onClick = onUnlockProPreview) {
                     Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Enable Pro Preview to Scan")
+                    Text(stringResource(R.string.analytics_enable_pro_scan_btn))
                 }
             } else if (state.snapshots.isEmpty()) {
                 Text(
-                    text = "Add meters or load Sample Home to monitor baseline vs burn anomalies.",
+                    text = stringResource(R.string.analytics_anomaly_empty_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -225,19 +227,13 @@ private fun AnomalyRadarCardItem(
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
-                AnomalyStatusPill(anomaly.severity, anomaly.severity.label)
+                AnomalyStatusPill(anomaly.severity, stringResource(anomaly.severity.labelRes))
             }
-            Text(anomaly.headline, style = MaterialTheme.typography.labelMedium)
+            Text(localizedAnomalyHeadline(anomaly), style = MaterialTheme.typography.labelMedium)
+            val curRate = String.format(Locale.US, "%.2f", anomaly.currentDailyRate)
+            val baseRate = String.format(Locale.US, "%.2f", anomaly.baselineDailyRate)
             Text(
-                text =
-                String.format(
-                    Locale.US,
-                    "Now: %.2f %s/d · Baseline: %.2f %s/d",
-                    anomaly.currentDailyRate,
-                    anomaly.unit.symbol,
-                    anomaly.baselineDailyRate,
-                    anomaly.unit.symbol,
-                ),
+                text = stringResource(R.string.analytics_anomaly_rate_format, curRate, anomaly.unit.symbol, baseRate),
                 style = MaterialTheme.typography.labelSmall.merge(TabularReadoutStyle),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -257,7 +253,7 @@ private fun TariffPlanCard(tariff: UtilityTariff, currencyCode: String, onEdit: 
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     UtilityTypeBadge(tariff.utilityType)
                     Text(
-                        text = tariff.modelType.label,
+                        text = stringResource(tariff.modelType.labelRes),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -266,16 +262,21 @@ private fun TariffPlanCard(tariff: UtilityTariff, currencyCode: String, onEdit: 
                 val standingLabel =
                     TariffCalculator.formatUnitRateCents(tariff.standingChargePerDayCents, currencyCode)
                 Text(
-                    text = "Base $rateLabel/${tariff.unit.symbol} · Standing $standingLabel/day",
+                    text = stringResource(
+                        R.string.analytics_tariff_rate_format,
+                        rateLabel,
+                        tariff.unit.symbol,
+                        standingLabel,
+                    ),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             IconButton(onClick = onEdit) {
-                Icon(Icons.Default.Edit, contentDescription = "Edit tariff")
+                Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.analytics_edit_tariff_cd))
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, contentDescription = "Delete tariff")
+                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.analytics_delete_tariff_cd))
             }
         }
     }

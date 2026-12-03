@@ -1,0 +1,27 @@
+Monitora contatori di elettricità, gas, acqua, riscaldamento e fotovoltaico al 100% offline, senza pubblicità né account. Acquisisci prove fotografiche con timestamp, stima le bollette, scansiona display LCD a 7 segmenti o rulli meccanici con OCR locale e individua subito eventuali perdite d’acqua nascoste.
+
+Progettato come un registro di precisione svizzera, ContatoreLens trasforma le letture manuali in consumi giornalieri chiari, prove verificabili e previsioni di spesa private sul tuo dispositivo.
+
+NUCLEO GRATUITO OFFLINE (ZERO PUBBLICITÀ, ZERO REGISTRAZIONE)
+• Contatori illimitati: Elettricità, gas, acqua, riscaldamento e solare netto con cifre e decimali configurabili.
+• Prove fotografiche con timestamp e SHA-256: Allega una foto locale a ogni lettura con checksum SHA-256 per eventuali contestazioni.
+• Grafici giornalieri e mensili normalizzati: Converte intervalli irregolari in consumi quotidiani reali rispetto alla tua linea base.
+• Stima bollette Fissa e Bioraria: Modella tariffe fisse, giorno/notte, quote fisse giornaliere e crediti solari.
+• Importazione CSV ECAS e backup JSON/CSV: Importa storici esistenti ed esporta backup completi offline.
+• Casa esempio istantanea: Carica contatori realistici con un tocco per testare grafici, previsioni e OCR.
+
+STRUMENTI PRO (100% SUL DISPOSITIVO)
+• OCR fotocamera offline: Scansiona LCD a 7 segmenti e rulli meccanici con torcia, compensazione riflessi e correzione cifra per cifra.
+• Radar perdite d’acqua e standby: L’analisi stagionale e di baseline segnala perdite notturne o picchi anomali prima della bolletta.
+• Tariffe a scaglioni e fasce orarie (TOU): Configura fasce di punta/fuori punta e blocchi progressivi.
+• Report PDF di contestazione con foto: Esporta fascicoli PDF con delta di lettura, date e impronte SHA-256.
+
+PROGETTATO PER ANDROID
+• Widget Glance su schermata Home: Fissa stima mensile e consumo giornaliero con azioni rapide Scansiona OCR e + Registra.
+• Promemoria il 1º del mese: Notifiche personalizzabili con azioni inline.
+• Scorciatoie e condivisione foto: Invia una foto dalla Galleria direttamente nello scanner OCR.
+
+GARANZIA PRIVACY E OPEN SOURCE
+• Zero pubblicità, zero analisi, zero tracker e nessun obbligo di accesso.
+• Open source con licenza Apache 2.0.
+• Le build FOSS rimuovono completamente INTERNET e ACCESS_NETWORK_STATE: i tuoi dati restano sempre sul telefono.

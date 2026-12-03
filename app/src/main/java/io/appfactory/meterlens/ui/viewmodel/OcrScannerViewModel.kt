@@ -3,16 +3,19 @@ package io.appfactory.meterlens.ui.viewmodel
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.meterlens.AppContainer
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.data.media.BitmapLumaExtractor
 import io.appfactory.meterlens.domain.engine.SevenSegmentAndDrumClassifier
 import io.appfactory.meterlens.domain.model.MeterDisplayStyle
 import io.appfactory.meterlens.domain.model.NormalizedRect
 import io.appfactory.meterlens.domain.model.OcrCaptureResult
 import io.appfactory.meterlens.domain.model.UtilityMeter
+import io.appfactory.meterlens.platform.AppLocaleManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,8 +44,11 @@ data class OcrScannerUiState(
     val statusNote: String = "Align meter digits inside the reticle band",
 )
 
+private fun Context.locStr(@StringRes resId: Int, vararg args: Any): String =
+    AppLocaleManager.wrapContext(this).getString(resId, *args)
+
 class OcrScannerViewModel(private val appContext: Context, private val container: AppContainer) : ViewModel() {
-    private val _state = MutableStateFlow(OcrScannerUiState())
+    private val _state = MutableStateFlow(OcrScannerUiState(statusNote = appContext.locStr(R.string.ocr_status_align)))
     val state: StateFlow<OcrScannerUiState> = _state.asStateFlow()
 
     fun setDisplayStyle(style: MeterDisplayStyle) {
@@ -61,7 +67,7 @@ class OcrScannerViewModel(private val appContext: Context, private val container
         _state.value =
             _state.value.copy(
                 cameraUnavailable = true,
-                statusNote = "Camera unavailable — pick a meter photo or run Sample Dial OCR",
+                statusNote = appContext.locStr(R.string.ocr_status_camera_unavailable),
             )
     }
 
@@ -104,7 +110,7 @@ class OcrScannerViewModel(private val appContext: Context, private val container
                 digits = updated,
                 decimalPlaces = decimalPlaces,
                 glareRiskScore = current.glareRiskScore,
-                engineLabel = "${current.engineLabel} (Verified)",
+                engineLabel = appContext.locStr(R.string.ocr_status_verified_suffix_format, current.engineLabel),
                 displayStyle = current.displayStyle,
             )
         _state.value = _state.value.copy(ocrResult = rebuilt)
@@ -117,10 +123,10 @@ class OcrScannerViewModel(private val appContext: Context, private val container
         val res = container.meterOcrEngine.recognizeBitmap(bitmap, _state.value.roiBand, dialDigits, decimals, style)
         val note =
             when {
-                res.glareRiskScore > 0.22f -> "Glare detected — tilt camera slightly or toggle torch"
+                res.glareRiskScore > 0.22f -> appContext.locStr(R.string.ocr_status_glare)
                 res.overallConfidence >= 0.85f ->
-                    "Strong lock (${(res.overallConfidence * 100).toInt()}%) — freeze to confirm"
-                else -> "Reading ${res.formattedValue} — tap Freeze or adjust framing"
+                    appContext.locStr(R.string.ocr_status_strong_lock_format, (res.overallConfidence * 100).toInt())
+                else -> appContext.locStr(R.string.ocr_status_reading_format, res.formattedValue)
             }
         _state.value = _state.value.copy(capturedBitmap = bitmap, ocrResult = res, statusNote = note)
     }
@@ -133,7 +139,8 @@ class OcrScannerViewModel(private val appContext: Context, private val container
                 }
             val bmp = decodeResult.getOrNull()
             if (bmp == null) {
-                val errMsg = decodeResult.exceptionOrNull()?.message ?: "Could not decode selected image"
+                val errMsg = decodeResult.exceptionOrNull()?.message
+                    ?: appContext.locStr(R.string.ocr_status_decode_error)
                 _state.value = _state.value.copy(statusNote = errMsg)
                 return@launch
             }
@@ -148,11 +155,12 @@ class OcrScannerViewModel(private val appContext: Context, private val container
                 )
             }.onFailure { err ->
                 if (err is CancellationException) throw err
+                val reason = err.message ?: appContext.locStr(R.string.ocr_status_unexpected_error)
                 _state.value =
                     _state.value.copy(
                         isFrozen = true,
                         capturedBitmap = bmp,
-                        statusNote = "OCR failed: ${err.message ?: "Unexpected recognition error"}",
+                        statusNote = appContext.locStr(R.string.ocr_status_failed_format, reason),
                     )
             }.onSuccess { res ->
                 _state.value =
@@ -161,7 +169,7 @@ class OcrScannerViewModel(private val appContext: Context, private val container
                         displayStyle = style,
                         capturedBitmap = bmp,
                         ocrResult = res,
-                        statusNote = "Analyzed photo (${res.engineLabel}) — tap any digit to verify",
+                        statusNote = appContext.locStr(R.string.ocr_status_analyzed_format, res.engineLabel),
                     )
             }
         }
@@ -190,9 +198,13 @@ class OcrScannerViewModel(private val appContext: Context, private val container
                     ocrResult = res,
                     statusNote =
                     if (addGlare) {
-                        "Glare-compensated sample (${res.formattedValue}) — tap uncertain digits if needed"
+                        appContext.locStr(R.string.ocr_status_sample_glare_format, res.formattedValue)
                     } else {
-                        "Sample dial decoded (${res.formattedValue}) via ${res.engineLabel}"
+                        appContext.locStr(
+                            R.string.ocr_status_sample_decoded_format,
+                            res.formattedValue,
+                            res.engineLabel,
+                        )
                     },
                 )
         }
@@ -205,7 +217,7 @@ class OcrScannerViewModel(private val appContext: Context, private val container
                 capturedBitmap = null,
                 ocrResult = null,
                 selectedDigitIndex = 0,
-                statusNote = "Align meter digits inside the reticle band",
+                statusNote = appContext.locStr(R.string.ocr_status_align),
             )
     }
 

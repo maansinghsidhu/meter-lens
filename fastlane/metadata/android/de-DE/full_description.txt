@@ -1,0 +1,27 @@
+Erfasse Strom-, Gas-, Wasser-, Wärme- und Solarzähler zu 100 % offline – ganz ohne Werbung oder Kontozwang. Sichere Fotobelege mit Zeitstempel, prognostiziere deine Strom- und Heizkosten, scanne 7-Segment-LCDs sowie Rollenzählwerke per Offline-Kamera-OCR und erkenne versteckte Wasserlecks frühzeitig.
+
+Gestaltet wie ein Schweizer Präzisions-Messbuch verwandelt ZählerLens jede Ablesung in normierte Tagesverbräuche, gerichtsfeste Belege und belastbare Kostenprognosen – privat auf deinem Gerät.
+
+KOSTENLOSER OFFLINE-KERN (OHNE WERBUNG, OHNE LOGIN)
+• Unbegrenzte Zähler: Verwalte Strom, Gas, Wasser, Wärme und Solar-Netto mit frei wählbaren Vorkomma- und Nachkommastellen.
+• Fotobeleg mit Zeitstempel & SHA-256: Hänge jedem Zählerstand ein lokales Foto mit SHA-256-Prüfsumme für Abrechnungsstreitigkeiten an.
+• Normierte Tages- & Monatsdiagramme: Rechnet unregelmäßige Ableseintervalle in exakte Tagesverbräuche gegenüber deiner Basislinie um.
+• Einheits- & Tag/Nacht-Prognose: Modelliere Grundgebühren, HT/NT-Tarife und Solareinspeisevergütungen.
+• ECAS-CSV-Import & JSON/CSV-Backup: Importiere vorhandene Daten und sichere alles offline.
+• Beispielhaus auf Knopfdruck: Lade realistische Musterzähler zum sofortigen Testen.
+
+PRO-WERKZEUGE (100 % LOKAL AUF DEM GERÄT)
+• Offline-Kamera-OCR: Scanne 7-Segment-LCDs und mechanische Rollenzählwerke mit Licht, Blendschutz und Ziffern-Konfidenz.
+• Wasserleck- & Standby-Radar: Erkennt schleichende Lecks oder Ausreißer gegenüber der Saisonbasis frühzeitig.
+• Staffel- & Zeitfenstertarife (TOU): Konfiguriere Spitzen-/Nebenzeiten und Verbrauchsstaffeln.
+• PDF-Streitbericht mit Fotobeleg: Exportiere mehrseitige PDFs mit Zählerständen, Zeitstempeln und SHA-256-Hashes.
+
+FÜR ANDROID GEBAUT
+• Glance-Startbildschirm-Widget: Monatsprognose und Tagesverbrauch direkt auf dem Homescreen mit 1-Tap-OCR.
+• Monatliche Erinnerungen: Konfigurierbare Benachrichtigungen zum 1. des Monats mit Schnellaktionen.
+• App-Verknüpfungen & Foto-Teilen: Leite Zählerfotos direkt aus der Galerie in die OCR-Erkennung weiter.
+
+DATENSCHUTZ & OPEN SOURCE
+• Keine Werbung, keine Analyse-SDKs, keine Tracker, kein Kontozwang.
+• Open Source unter Apache License 2.0.
+• FOSS-Builds entfernen INTERNET und ACCESS_NETWORK_STATE vollständig.

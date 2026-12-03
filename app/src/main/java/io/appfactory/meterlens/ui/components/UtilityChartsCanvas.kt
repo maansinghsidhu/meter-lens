@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -32,9 +33,13 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.model.ChartBarPoint
 import io.appfactory.meterlens.ui.theme.LocalIsDarkTheme
 import io.appfactory.meterlens.ui.theme.MeterLensPalette
@@ -71,7 +76,7 @@ fun UtilityConsumptionChartCanvas(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Log 2+ readings to plot normalized burn curve",
+                    text = stringResource(R.string.chart_empty_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = baselineColor,
                 )
@@ -79,15 +84,17 @@ fun UtilityConsumptionChartCanvas(
         } else {
             val active = points.getOrNull(selectedIdx) ?: points.last()
             ChartHeaderSummary(active = active, unitLabel = unitLabel, accent = accentColor)
-            ChartBarsCanvas(
-                points = points,
-                selectedIdx = selectedIdx,
-                baselineValue = baselineValue,
-                unitLabel = unitLabel,
-                colors = ChartRenderColors(gridColor, accentColor, alertColor, baselineColor),
-                onSelect = { selectedIdx = it },
-            )
-            ChartAxisFooter(points = points, textColor = baselineColor)
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                ChartBarsCanvas(
+                    points = points,
+                    selectedIdx = selectedIdx,
+                    baselineValue = baselineValue,
+                    unitLabel = unitLabel,
+                    colors = ChartRenderColors(gridColor, accentColor, alertColor, baselineColor),
+                    onSelect = { selectedIdx = it },
+                )
+                ChartAxisFooter(points = points, textColor = baselineColor)
+            }
         }
     }
 }
@@ -101,8 +108,9 @@ private fun ChartHeaderSummary(active: ChartBarPoint, unitLabel: String, accent:
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val valueStr = String.format(Locale.US, "%.2f", active.value)
         Text(
-            text = "${active.label}: ${String.format(Locale.US, "%.2f", active.value)} $unitLabel",
+            text = stringResource(R.string.chart_header_value_format, active.label, valueStr, unitLabel),
             style = MaterialTheme.typography.labelMedium,
             color =
             if (active.isAnomaly) {
@@ -134,15 +142,16 @@ private fun ChartBarsCanvas(
     val active = points.getOrNull(selectedIdx) ?: points.last()
     val maxVal = max(points.maxOfOrNull { it.value } ?: 1.0, baselineValue ?: 0.0).coerceAtLeast(0.01)
 
+    val formatted = String.format(Locale.US, "%.2f", active.value)
+    val chartCd = stringResource(R.string.chart_canvas_cd_format, points.size, active.label, formatted, unitLabel)
+
     Canvas(
         modifier =
         Modifier
             .fillMaxWidth()
             .height(140.dp)
             .semantics {
-                val formatted = String.format(Locale.US, "%.2f", active.value)
-                contentDescription =
-                    "Consumption chart: ${points.size} intervals, ${active.label} $formatted $unitLabel"
+                contentDescription = chartCd
             }
             .pointerInput(points) {
                 detectTapGestures { tap ->

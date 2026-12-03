@@ -10,4 +10,338 @@
     <string name="shortcut_log_long">Log Utility Meter Reading</string>
     <string name="shortcut_forecast_short">Bill Forecast</string>
     <string name="shortcut_forecast_long">View Monthly Bill Forecast &amp; Anomalies</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_meters">Meters</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="fab_scan_ocr">Scan Meter OCR</string>
+    <string name="fab_log_reading">Log Reading</string>
+
+    <!-- Domain Enums -->
+    <string name="utility_electricity">Electric</string>
+    <string name="utility_gas">Gas</string>
+    <string name="utility_water">Water</string>
+    <string name="utility_heat">Heating</string>
+    <string name="utility_solar">Solar Net</string>
+    <string name="utility_other">Other</string>
+
+    <string name="register_single">Single Register</string>
+    <string name="register_dual_day_night">Dual Day / Night</string>
+    <string name="register_solar_net">Solar Import / Export</string>
+
+    <string name="display_seven_segment_lcd">7-Segment LCD</string>
+    <string name="display_mechanical_drum">Rolling Drum</string>
+
+    <string name="capture_ocr_camera">Camera OCR</string>
+    <string name="capture_manual">Manual</string>
+    <string name="capture_import">ECAS CSV</string>
+
+    <string name="tariff_model_flat">Flat Rate</string>
+    <string name="tariff_model_dual">Dual Day / Night</string>
+    <string name="tariff_model_multi_tier_tou">Multi-Tier &amp; TOU</string>
+
+    <string name="anomaly_severity_normal">Nominal</string>
+    <string name="anomaly_severity_watch">Elevated</string>
+    <string name="anomaly_severity_critical">Anomaly Alert</string>
+
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Pro Feature Gate Prompts & Dialog -->
+    <string name="pro_gate_title_format">%1$s (MeterLens Pro)</string>
+    <string name="pro_gate_preview_note">Billing is currently in local preview mode. Enable Pro Preview now to test Camera OCR, Leak Anomaly Radar, Multi-Tier TOU tariffs, and Photo-Proof PDF Dispute exports free on-device.</string>
+    <string name="pro_gate_enable_btn">Enable Pro Preview</string>
+    <string name="pro_gate_stay_free_btn">Stay on Free</string>
+    <string name="pro_ocr_title">Camera Meter OCR</string>
+    <string name="pro_ocr_summary">Decode 7-segment LCDs and rolling mechanical dials offline with torch control, glare compensation, and per-digit confidence correction.</string>
+    <string name="pro_pdf_title">Photo-Proof PDF Dispute Report</string>
+    <string name="pro_pdf_summary">Export a timestamped multi-page PDF packet combining reading logs, tariff breakdowns, anomaly evidence, and SHA-256 photo proofs.</string>
+    <string name="pro_tou_title">Multi-Tier &amp; TOU Tariff Engine</string>
+    <string name="pro_tou_summary">Model conservation block tiers, Peak/Mid/Off-Peak Time-of-Use schedules, and solar feed-in export credits.</string>
+    <string name="share_dispute_report_chooser">Share Billing Dispute Report</string>
+
+    <!-- Meters Screen -->
+    <string name="meters_hero_label">MONTHLY EST. UTILITY LEDGER</string>
+    <string name="meters_add_short">Meter</string>
+    <string name="meters_status_footer_format">%1$d active meter(s) · %2$s Tier</string>
+    <string name="meters_alerts_badge_format">%1$d Alert(s)</string>
+    <string name="meters_filter_all">All</string>
+    <string name="meters_filter_empty_format">No meters match %1$s</string>
+    <string name="meters_show_all_btn">Show All Meters</string>
+    <string name="meters_empty_title">Precision Utility Meter Ledger</string>
+    <string name="meters_empty_body">Track electricity, gas, water, heating, and solar net-metering offline. Attach timestamped photo proofs, forecast dual/TOU bills, and catch hidden water leaks.</string>
+    <string name="meters_add_btn">Add Meter</string>
+    <string name="meters_sample_home_btn">Sample Home</string>
+    <string name="meters_log_reading_btn">Log Reading</string>
+    <string name="meters_scan_ocr_btn">Scan OCR</string>
+    <string name="meters_ocr_pro_btn">OCR (Pro)</string>
+    <string name="meters_no_burn_rate">No burn rate yet</string>
+    <string name="meters_burn_rate_format">%1$s %2$s/day</string>
+    <string name="meters_est_bill_format">Est. %1$s/mo</string>
+    <string name="meters_no_tariff">No tariff linked</string>
+
+    <!-- Meter Detail Screen -->
+    <string name="detail_meter_not_found">Meter not found</string>
+    <string name="detail_back_to_ledger">Back to Ledger</string>
+    <string name="detail_delete_title_format">Delete %1$s?</string>
+    <string name="detail_delete_body_format">Removes this meter and all %1$d local reading(s) and photo proofs.</string>
+    <string name="detail_reading_ledger_format">READING LEDGER (%1$d)</string>
+    <string name="detail_edit_meter_cd">Edit Meter</string>
+    <string name="detail_delete_meter_cd">Delete Meter</string>
+    <string name="detail_current_register_format">CURRENT REGISTER (%1$s)</string>
+    <string name="detail_secondary_register_format">Secondary Register: %1$s %2$s</string>
+    <string name="detail_chart_title">Normalized Consumption</string>
+    <string name="detail_chart_daily">Daily</string>
+    <string name="detail_chart_monthly">Monthly</string>
+    <string name="detail_chart_unit_per_day_format">%1$s/d</string>
+    <string name="detail_chart_secondary_daily_format">+%1$s %2$s / %3$sd</string>
+    <string name="detail_chart_secondary_monthly_format">%1$s (%2$sd)</string>
+    <string name="detail_forecast_title">Bill Forecast &amp; Dispute Packet</string>
+    <string name="detail_pdf_report_btn">PDF Report</string>
+    <string name="detail_pdf_pro_btn">PDF (Pro)</string>
+    <string name="detail_link_tariff_hint">Link a tariff plan to this meter in Edit Meter or Analytics to forecast bills.</string>
+    <string name="detail_projected_cycle_format">Projected Month: %1$s · Current Cycle: %2$s</string>
+    <string name="detail_anomaly_card_title">Leak &amp; Standby Anomaly Radar</string>
+    <string name="detail_excess_waste_format">Est. excess waste: %1$s/mo</string>
+    <string name="detail_delete_reading_cd_format">Delete reading from %1$s</string>
+    <string name="detail_rollover_tag"> · Rollover</string>
+    <string name="detail_proof_chip">Proof</string>
+
+    <!-- Log Reading Screen -->
+    <string name="log_no_meters_title">Create a meter first before logging readings</string>
+    <string name="log_add_utility_meter_btn">Add Utility Meter</string>
+    <string name="log_screen_title">Log Meter Reading</string>
+    <string name="log_ocr_short_btn">OCR</string>
+    <string name="log_register_preview">REGISTER PREVIEW</string>
+    <string name="log_previous_logged_format">Previous logged: %1$s %2$s</string>
+    <string name="log_label_day_peak_format">Day / Peak Reading (%1$s)</string>
+    <string name="log_label_grid_import_format">Grid Import Reading (%1$s)</string>
+    <string name="log_label_counter_format">Counter Reading (%1$s)</string>
+    <string name="log_invalid_reading_error">Enter a valid non-negative reading</string>
+    <string name="log_label_solar_export_format">Solar Export Feed-In (%1$s)</string>
+    <string name="log_label_night_offpeak_format">Night / Off-Peak (%1$s)</string>
+    <string name="log_rollover_title">Meter Replaced / Rollover Reset</string>
+    <string name="log_rollover_subtitle">Use when a new meter started at zero</string>
+    <string name="log_photo_replace_btn">Photo Proof Attached (Tap to Replace)</string>
+    <string name="log_photo_attach_btn">Attach Timestamped Photo Proof</string>
+    <string name="log_notes_label">Notes (optional)</string>
+    <string name="log_save_reading_btn">Save Reading</string>
+
+    <!-- Analytics Screen -->
+    <string name="analytics_no_tariffs_hint">No tariffs configured yet. Create a Flat, Dual Day/Night, or Multi-Tier TOU plan.</string>
+    <string name="analytics_create_tariff_btn">Create Tariff</string>
+    <string name="analytics_cost_dist_title">Monthly Bill Distribution by Meter</string>
+    <string name="analytics_cost_secondary_format">%1$s/mo</string>
+    <string name="analytics_tariff_studio_format">Tariff Studio (%1$d)</string>
+    <string name="analytics_new_tariff_btn">New Tariff</string>
+    <string name="analytics_anomaly_radar_title">Water Leak &amp; Standby Anomaly Radar</string>
+    <string name="analytics_anomaly_pro_pitch">Pro rolling-baseline &amp; seasonal MAD anomaly detector catches silent toilet leaks, stuck heaters, and runaway standby loads automatically.</string>
+    <string name="analytics_enable_pro_scan_btn">Enable Pro Preview to Scan</string>
+    <string name="analytics_anomaly_empty_hint">Add meters or load Sample Home to monitor baseline vs burn anomalies.</string>
+    <string name="analytics_anomaly_rate_format">Now: %1$s %2$s/d · Baseline: %3$s %2$s/d</string>
+    <string name="analytics_tariff_rate_format">Base %1$s/%2$s · Standing %3$s/day</string>
+    <string name="analytics_edit_tariff_cd">Edit tariff</string>
+    <string name="analytics_delete_tariff_cd">Delete tariff</string>
+
+    <!-- OCR Scan Screen -->
+    <string name="ocr_title">On-Device Meter OCR</string>
+    <string name="ocr_detected_format">Detected: %1$s %2$s</string>
+    <string name="ocr_confidence_format">%1$d%% conf</string>
+    <string name="ocr_rescan_btn">Rescan</string>
+    <string name="ocr_save_proof_btn">Save + Proof</string>
+    <string name="ocr_add_meter_first_hint">Add a meter first to save scanned readings.</string>
+    <string name="ocr_frozen_capture_cd">Frozen meter dial capture</string>
+    <string name="ocr_grant_camera_hint">Grant camera permission for live scanning, or test with sample dials below</string>
+    <string name="ocr_camera_unavailable_hint">Camera unavailable — use Photo Picker or Sample Dial Test</string>
+    <string name="ocr_grant_camera_btn">Grant Camera</string>
+    <string name="ocr_torch_btn">Torch</string>
+    <string name="ocr_live_btn">Live</string>
+    <string name="ocr_freeze_btn">Freeze</string>
+    <string name="ocr_photo_btn">Photo</string>
+    <string name="ocr_test_seven_seg_btn">Test 7-Seg LCD</string>
+    <string name="ocr_test_drum_glare_btn">Test Drum + Glare</string>
+    <string name="ocr_pro_badge">METERLENS PRO TOOL</string>
+    <string name="ocr_pro_headline">On-Device 7-Segment &amp; Rolling Drum OCR</string>
+    <string name="ocr_pro_body">Scan digital LCDs and mechanical utility dials offline with torch control, adaptive glare compensation, per-digit confidence bars, and 1-tap digit correction.</string>
+    <string name="ocr_enable_pro_now_btn">Enable Pro Preview Now</string>
+    <string name="ocr_switch_manual_btn">Log Reading Manually (Free)</string>
+    <string name="ocr_captured_note">Captured via On-Device OCR</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_tier_title">Tier &amp; Billing Architecture</string>
+    <string name="settings_tier_status_format">Active Tier: %1$s · Source: %2$s · Live Play Billing: %3$s</string>
+    <string name="settings_tier_free_chip">Free Core</string>
+    <string name="settings_tier_pro_chip">Pro Preview</string>
+    <string name="settings_dist_title">Distribution &amp; Tenant Isolation</string>
+    <string name="settings_dist_channel_format">Channel: %1$s · Tenant ID: %2$s</string>
+    <string name="settings_dist_foss_note" formatted="false">100% Open-Source FOSS build: zero GMS, zero Firebase, zero trackers, and zero INTERNET permission. All readings, tariffs, and photo proofs stay strictly on-device.</string>
+    <string name="settings_dist_play_note">Optional Google OAuth sync under /tenants/%1$s/users/{uid}/... (never uploads photo proofs or PII).</string>
+    <string name="settings_sign_in_google_btn">Sign in with Google (Optional)</string>
+    <string name="settings_account_format">%1$s (%2$s)</string>
+    <string name="settings_syncing_btn">Syncing...</string>
+    <string name="settings_sync_tenant_btn">Sync Tenant Data</string>
+    <string name="settings_sign_out_btn">Sign Out</string>
+    <string name="settings_reminder_title">1st-of-Month Reading Reminder</string>
+    <string name="settings_reminder_subtitle">WorkManager notification with Scan OCR &amp; Quick Log actions</string>
+    <string name="settings_cycle_day_format">Cycle Day: %1$d</string>
+    <string name="settings_decrease_day_cd">Decrease reminder cycle day</string>
+    <string name="settings_increase_day_cd">Increase reminder cycle day</string>
+    <string name="settings_test_alert_btn">Test Alert</string>
+    <string name="settings_data_title">ECAS CSV &amp; Local Backup</string>
+    <string name="settings_import_csv_btn">Import ECAS CSV</string>
+    <string name="settings_export_csv_btn">Export CSV</string>
+    <string name="settings_backup_json_btn">Backup JSON</string>
+    <string name="settings_restore_json_btn">Restore JSON</string>
+    <string name="settings_load_sample_btn">Load / Refresh 4 Sample Home Meters</string>
+    <string name="settings_appearance_title">Drafting Theme &amp; Currency</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">Choose Language</string>
+    <string name="language_system_default">System Default</string>
+
+    <!-- Components & Charts -->
+    <string name="proof_dialog_title">Photo Proof Evidence</string>
+    <string name="proof_dialog_close_cd">Close photo proof</string>
+    <string name="proof_dialog_image_cd_format">Timestamped meter photo proof for %1$s</string>
+    <string name="proof_dialog_missing">Photo file is no longer present on local storage.</string>
+    <string name="proof_dialog_reading_meta_format">Reading: %1$s · Captured: %2$s</string>
+    <string name="proof_dialog_sha_format">SHA-256: %1$s</string>
+
+    <string name="ocr_digit_a11y_format">Digit %1$d is %2$s, confidence %3$d percent</string>
+    <string name="ocr_digit_slot_hint_format">Slot %1$d · Tap again to cycle or nudge</string>
+    <string name="ocr_digit_decrement_cd">Decrement selected digit</string>
+    <string name="ocr_digit_increment_cd">Increment selected digit</string>
+
+    <string name="chart_empty_hint">Log 2+ readings to plot normalized burn curve</string>
+    <string name="chart_header_value_format">%1$s: %2$s %3$s</string>
+    <string name="chart_canvas_cd_format">Consumption chart: %1$d intervals, %2$s %3$s %4$s</string>
+
+    <!-- Meter & Tariff Editor Dialogs -->
+    <string name="dialog_add_meter_title">Add Utility Meter</string>
+    <string name="dialog_edit_meter_title">Edit Meter</string>
+    <string name="dialog_meter_label_hint">Meter Label (e.g. Main Electric)</string>
+    <string name="dialog_meter_name_error">Enter a meter name</string>
+    <string name="dialog_utility_type_label">Utility Type</string>
+    <string name="dialog_measurement_unit_label">Measurement Unit</string>
+    <string name="dialog_display_style_label">Display Style &amp; Register</string>
+    <string name="dialog_total_digits_format">Total Digits: %1$d</string>
+    <string name="dialog_decimals_format">Decimals: %1$d</string>
+    <string name="dialog_linked_tariff_label">Linked Tariff Plan</string>
+    <string name="dialog_linked_tariff_none">None</string>
+    <string name="dialog_pin_widget_label">Pin to Home Screen Widget</string>
+    <string name="dialog_meter_notes_hint">Location / Physical Notes (Local Only)</string>
+    <string name="dialog_save_meter_btn">Save Meter</string>
+
+    <string name="dialog_create_tariff_title">Create Tariff Plan</string>
+    <string name="dialog_edit_tariff_title">Edit Tariff Plan</string>
+    <string name="dialog_save_tariff_btn">Save Tariff</string>
+    <string name="dialog_tariff_name_hint">Tariff Name (e.g. City Electric TOU)</string>
+    <string name="dialog_tariff_pro_option_format">%1$s (Pro)</string>
+    <string name="dialog_tariff_primary_rate_format">Primary / Day Rate (%1$s per %2$s)</string>
+    <string name="dialog_tariff_night_rate_format">Night / Off-Peak Rate (%1$s)</string>
+    <string name="dialog_tariff_tier1_allowance_format">Tier 1 Allowance (%1$s/mo)</string>
+    <string name="dialog_tariff_tier2_rate_format">Tier 2+ Rate (%1$s)</string>
+    <string name="dialog_tariff_peak_rate_format">Peak TOU Rate (%1$s)</string>
+    <string name="dialog_tariff_standing_charge_format">Standing Charge (%1$s per day)</string>
+    <string name="dialog_tariff_solar_credit_format">Solar Feed-In Credit (%1$s/kWh)</string>
+    <string name="dialog_tariff_cycle_day_format">Billing Cycle Reset Day: %1$d</string>
+
+    <!-- ViewModel & Service Status Messages -->
+    <string name="msg_pro_enabled">Pro Preview enabled: OCR, Leak Radar, TOU Tariffs &amp; PDF Disputes unlocked.</string>
+    <string name="msg_free_switched">Switched to Free tier.</string>
+    <string name="msg_tier_update_failed_format">Failed updating tier: %1$s</string>
+    <string name="msg_meter_saved_format">Saved %1$s</string>
+    <string name="msg_meter_save_failed_format">Failed saving meter: %1$s</string>
+    <string name="msg_meter_deleted">Meter deleted</string>
+    <string name="msg_meter_delete_failed_format">Failed deleting meter: %1$s</string>
+    <string name="msg_tariff_saved_format">Saved tariff %1$s</string>
+    <string name="msg_tariff_save_failed_format">Failed saving tariff: %1$s</string>
+    <string name="msg_tariff_removed">Tariff removed</string>
+    <string name="msg_tariff_delete_failed_format">Failed deleting tariff: %1$s</string>
+    <string name="msg_photo_proof_unavailable">Unable to save photo proof</string>
+    <string name="msg_photo_proof_failed_format">Photo proof attachment failed: %1$s</string>
+    <string name="msg_reading_logged">Reading logged</string>
+    <string name="msg_reading_logged_with_proof">Reading logged with timestamped photo proof</string>
+    <string name="msg_reading_save_failed_format">Failed saving reading: %1$s</string>
+    <string name="msg_reading_deleted">Reading deleted</string>
+    <string name="msg_reading_delete_failed_format">Failed deleting reading: %1$s</string>
+    <string name="msg_sample_home_loaded">Loaded 4 sample home meters with leak anomaly demo</string>
+    <string name="msg_sample_home_failed_format">Failed loading sample home: %1$s</string>
+    <string name="msg_reminder_set_format">Monthly reminder set for day %1$d</string>
+    <string name="msg_reminder_paused">Monthly reminders paused</string>
+    <string name="msg_test_reminder_scheduled">Scheduled test reminder notification</string>
+    <string name="msg_csv_read_error">Unable to read selected CSV file</string>
+    <string name="msg_csv_empty">Selected CSV file is empty</string>
+    <string name="msg_csv_imported_format">Imported %1$d reading(s) across %2$d new meter(s) (skipped %3$d)</string>
+    <string name="msg_csv_import_failed_format">CSV import failed: %1$s</string>
+    <string name="msg_csv_exported">Exported CSV ledger</string>
+    <string name="msg_csv_export_failed">Failed exporting CSV</string>
+    <string name="msg_csv_export_error_format">Failed exporting CSV: %1$s</string>
+    <string name="msg_json_saved">Saved JSON backup snapshot</string>
+    <string name="msg_json_save_failed">Failed saving JSON backup</string>
+    <string name="msg_json_save_error_format">Failed saving JSON backup: %1$s</string>
+    <string name="msg_json_read_error">Could not read JSON backup file</string>
+    <string name="msg_json_empty">Selected JSON backup file is empty</string>
+    <string name="msg_json_invalid_format">Invalid backup file: %1$s</string>
+    <string name="msg_pdf_generated_format">Generated PDF Dispute Report (%1$s)</string>
+    <string name="msg_pdf_failed_format">PDF export failed: %1$s</string>
+    <string name="msg_signed_in_format">Signed in as %1$s (%2$s)</string>
+    <string name="msg_sign_in_failed_format">Sign-in cancelled or unavailable: %1$s</string>
+    <string name="msg_signed_out">Signed out</string>
+    <string name="msg_sync_failed_format">Sync failed: %1$s</string>
+    <string name="msg_restored_backup_format">Restored %1$d meter(s), %2$d reading(s), and %3$d tariff(s).</string>
+
+    <!-- OCR Scanner ViewModel Status Notes -->
+    <string name="ocr_status_align">Align meter digits inside the reticle band</string>
+    <string name="ocr_status_camera_unavailable">Camera unavailable — pick a meter photo or run Sample Dial OCR</string>
+    <string name="ocr_status_verified_suffix_format">%1$s (Verified)</string>
+    <string name="ocr_status_glare">Glare detected — tilt camera slightly or toggle torch</string>
+    <string name="ocr_status_strong_lock_format">Strong lock (%1$d%%) — freeze to confirm</string>
+    <string name="ocr_status_reading_format">Reading %1$s — tap Freeze or adjust framing</string>
+    <string name="ocr_status_decode_error">Could not decode selected image</string>
+    <string name="ocr_status_unexpected_error">Unexpected recognition error</string>
+    <string name="ocr_status_failed_format">OCR failed: %1$s</string>
+    <string name="ocr_status_analyzed_format">Analyzed photo (%1$s) — tap any digit to verify</string>
+    <string name="ocr_status_sample_glare_format">Glare-compensated sample (%1$s) — tap uncertain digits if needed</string>
+    <string name="ocr_status_sample_decoded_format">Sample dial decoded (%1$s) via %2$s</string>
+
+    <!-- Widget & Reminder Worker -->
+    <string name="widget_header_brand">METERLENS</string>
+    <string name="widget_monthly_est_format">%1$s / mo est.</string>
+    <string name="widget_empty_hint">Pin a utility meter to track monthly est. bill &amp; daily burn.</string>
+    <string name="widget_burn_rate_format">%1$s %2$s/d</string>
+    <string name="widget_scan_ocr_btn">Scan OCR</string>
+    <string name="widget_log_reading_btn">+ Log Reading</string>
+    <string name="reminder_channel_name">Monthly Meter Reminders</string>
+    <string name="reminder_channel_desc">Scheduled reminders to log 1st-of-month utility meter readings.</string>
+    <string name="reminder_default_meters">your utility meters</string>
+    <string name="reminder_notif_title_format">Log %1$s Meter Readings</string>
+    <string name="reminder_notif_body_format">Monthly cycle checkpoint for %1$s. Capture a timestamped reading now.</string>
+    <string name="reminder_action_scan">Scan OCR</string>
+    <string name="reminder_action_quick_log">Quick Log</string>
+
+    <!-- Localized Anomaly & Tariff UI Strings -->
+    <string name="anomaly_baseline_building_title">Baseline building</string>
+    <string name="anomaly_baseline_building_body">Log at least 3 readings across separate days to unlock leak &amp; standby baselines.</string>
+    <string name="anomaly_water_leak_title">Possible Water Leak Detected</string>
+    <string name="anomaly_thermal_surge_title">Abnormal Thermal / Pilot Surge</string>
+    <string name="anomaly_standby_load_title">High Standby / Runaway Load</string>
+    <string name="anomaly_critical_water_body_format">Burn jumped %1$s above seasonal baseline (%2$s vs %3$s %4$s/day). Check toilet flappers, outdoor spigots, and pipe pressure relief valves.</string>
+    <string name="anomaly_critical_other_body_format">Burn jumped %1$s above seasonal baseline (%2$s vs %3$s %4$s/day). Inspect space heaters, HVAC heat strips, or continuously running appliances.</string>
+    <string name="anomaly_watch_title_format">Elevated Baseline Drift (+%1$s)</string>
+    <string name="anomaly_watch_body_format">Current burn (%1$s %2$s/day) exceeds normal %3$s %2$s/day baseline. Log another check in 24h to confirm.</string>
+    <string name="anomaly_normal_title">Within Expected Baseline</string>
+    <string name="anomaly_normal_body_format">Current %1$s %2$s/day tracks steady against %3$s %2$s/day baseline.</string>
+
+    <string name="tariff_line_standard_rate">Standard Rate</string>
+    <string name="tariff_line_day_peak">Day / Peak</string>
+    <string name="tariff_line_night_offpeak">Night / Off-Peak</string>
+    <string name="tariff_line_solar_export">Solar Export Credit</string>
+    <string name="tariff_line_overflow_tier">Overflow Tier</string>
 </resources>

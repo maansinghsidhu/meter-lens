@@ -1,0 +1,27 @@
+Pantau meteran listrik, gas, air, pemanas, dan energi surya 100% luring tanpa iklan atau akun. Ambil foto bukti berstempel waktu, prediksi tagihan bulanan, pindai LCD 7-segmen maupun angka drum putar dengan kamera OCR luring, dan deteksi kebocoran air tersembunyi lebih awal.
+
+Dirancang layaknya buku besar instrumen presisi Swiss, MeterLens mengubah pencatatan meteran manual menjadi laju pemakaian harian yang rapi, bukti tagihan terverifikasi, dan perkiraan biaya pribadi—semua tersimpan aman di perangkat Anda.
+
+INTI GRATIS LURING (TANPA IKLAN, TANPA DAFTAR)
+• Meteran Utilitas Tak Terbatas: Pantau Listrik, Gas, Air, Pemanas, dan Surya Neto dengan jumlah digit dan desimal yang dapat diatur.
+• Bukti Foto Berstempel Waktu & Integritas SHA-256: Lampirkan foto lokal pada setiap angka dengan checksum SHA-256 untuk sengketa tagihan.
+• Grafik Harian & Bulanan Ternormalisasi: Ubah interval pencatatan yang tidak teratur menjadi laju pemakaian harian nyata dibanding basis normal.
+• Peramal Tagihan Tetap & Ganda: Modelkan tarif tetap, siang/malam, beban tetap harian, dan kredit ekspor surya.
+• Impor CSV ECAS & Cadangan JSON/CSV: Impor riwayat yang ada dan ekspor cadangan luring penuh kapan saja.
+• Lab Contoh Rumah Instan: Muat contoh meteran realistis dengan satu ketukan untuk mencoba grafik, prediksi, dan OCR.
+
+ALAT PRO (100% DI PERANGKAT)
+• Kamera Meteran OCR Luring: Pindai LCD 7-segmen dan register drum mekanis secara luring dengan senter, kompensasi silau, dan koreksi 1-ketuk per digit.
+• Radar Kebocoran Air & Anomali Siaga: Deteksi basis bergerak dan lonjakan musiman menandai aliran air malam tak wajar sebelum tagihan datang.
+• Tarif Bertingkat & Waktu Pemakaian (TOU): Atur jadwal puncak/luar puncak serta blok konsumsi bertingkat.
+• Laporan Sengketa PDF Bukti Foto: Ekspor paket PDF rapi berisi selisih register, stempel waktu, dan checksum foto.
+
+DIBUAT UNTUK ANDROID
+• Widget Layar Utama Glance: Sematkan perkiraan tagihan bulanan dan laju harian dengan aksi cepat Pindai OCR dan + Catat.
+• Pengingat Tanggal 1 Bulanan: Notifikasi pengingat yang dapat disesuaikan beserta tombol aksi langsung.
+• Pintasan Aplikasi & Target Berbagi Foto: Kirim foto meteran langsung dari Galeri ke OCR.
+
+JAMINAN PRIVASI & SUMBER TERBUKA
+• Nol iklan, nol analitik, nol SDK pelacak, dan tanpa kewajiban masuk.
+• Sumber terbuka di bawah Lisensi Apache 2.0.
+• Build FOSS menghapus izin INTERNET dan ACCESS_NETWORK_STATE sepenuhnya—data Anda tidak pernah keluar dari ponsel.

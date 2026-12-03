@@ -1,0 +1,7 @@
+SayaçLens v1.0.0 — İlk Sürüm:
+• Çevrimdışı sınırsız Elektrik, Gaz, Su, Isıtma ve Güneş sayaçları
+• SHA-256 özetli zaman damgalı fotoğraf kanıtı ekleme
+• Parlama gidermeli cihaz içi 7-segment LCD ve tambur kamera OCR
+• Gizli su kaçağı ve bekleme gücü anormallik uyarıları
+• Sabit, Gündüz/Gece ve TOU fatura tahmini + PDF itiraz raporu
+• ECAS CSV içe aktarma, JSON/CSV yedekleme, Glance widget ve aylık hatırlatıcılar

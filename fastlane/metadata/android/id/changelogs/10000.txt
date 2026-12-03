@@ -1,0 +1,7 @@
+MeterLens v1.0.0 — Rilis Awal:
+• Meteran luring tak terbatas: Listrik, Gas, Air, Pemanas & Surya
+• Lampiran bukti foto berstempel waktu dengan checksum SHA-256
+• Kamera OCR 7-segmen LCD & drum putar di perangkat dengan anti-silau
+• Peringatan kebocoran air tersembunyi & anomali beban siaga
+• Peramal tagihan Tetap, Siang/Malam & TOU + ekspor laporan PDF
+• Impor CSV ECAS & cadangan JSON/CSV, widget Glance & pengingat bulanan

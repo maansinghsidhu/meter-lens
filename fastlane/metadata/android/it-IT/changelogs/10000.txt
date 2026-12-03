@@ -1,0 +1,7 @@
+ContatoreLens v1.0.0 — Rilascio iniziale:
+• Contatori offline illimitati: luce, gas, acqua, riscaldamento e solare
+• Prove fotografiche con timestamp e checksum SHA-256
+• OCR locale per LCD 7 segmenti e rulli con antiriflesso
+• Avvisi per perdite d’acqua e consumi in standby
+• Previsione bolletta (Fissa, Bioraria, TOU) ed export PDF
+• Importazione CSV ECAS, backup JSON/CSV, widget Glance e promemoria

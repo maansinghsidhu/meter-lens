@@ -1,0 +1,7 @@
+MedidorLens v1.0.0 — Lanzamiento inicial:
+• Contadores ilimitados sin conexión: luz, gas, agua, calefacción y solar
+• Pruebas fotográficas con sello temporal y hash SHA-256
+• OCR local para LCD de 7 segmentos y tambores con antireflejo
+• Alertas de fugas de agua y picos de consumo en espera
+• Previsión de facturas (Fija, Día/Noche, TOU) y exportación PDF
+• Importación CSV ECAS, respaldo JSON/CSV, widget Glance y recordatorios

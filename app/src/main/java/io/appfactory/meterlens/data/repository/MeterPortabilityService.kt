@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.room.withTransaction
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.data.local.MeterLensDatabase
 import io.appfactory.meterlens.data.local.MeterLensMapper
 import io.appfactory.meterlens.data.media.PhotoProofStore
@@ -19,6 +20,7 @@ import io.appfactory.meterlens.domain.model.TariffBlock
 import io.appfactory.meterlens.domain.model.TouWindow
 import io.appfactory.meterlens.domain.model.UtilityMeter
 import io.appfactory.meterlens.domain.model.UtilityTariff
+import io.appfactory.meterlens.platform.AppLocaleManager
 import io.appfactory.meterlens.platform.MeterLensGlanceWidget
 import io.appfactory.meterlens.platform.TenantSyncBundle
 import kotlinx.coroutines.Dispatchers
@@ -84,7 +86,9 @@ class MeterPortabilityService(
                 restoredTariffs = sanitized.tariffs.size
             }
             MeterLensGlanceWidget.refreshAll(context)
-            "Restored $restoredMeters meter(s), $restoredReadings reading(s), and $restoredTariffs tariff(s)."
+            AppLocaleManager
+                .wrapContext(context)
+                .getString(R.string.msg_restored_backup_format, restoredMeters, restoredReadings, restoredTariffs)
         }
     }
 

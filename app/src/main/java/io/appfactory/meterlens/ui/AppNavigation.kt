@@ -1,10 +1,12 @@
 package io.appfactory.meterlens.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.ElectricMeter
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
+import io.appfactory.meterlens.R
 
 enum class AppNavDestination {
     METERS,
@@ -15,11 +17,11 @@ enum class AppNavDestination {
     OCR_SCAN,
 }
 
-data class TopTabSpec(val dest: AppNavDestination, val label: String, val icon: ImageVector)
+data class TopTabSpec(val dest: AppNavDestination, @StringRes val labelRes: Int, val icon: ImageVector)
 
 val TOP_LEVEL_TABS =
     listOf(
-        TopTabSpec(AppNavDestination.METERS, "Meters", Icons.Default.ElectricMeter),
-        TopTabSpec(AppNavDestination.ANALYTICS, "Analytics", Icons.Default.Analytics),
-        TopTabSpec(AppNavDestination.SETTINGS, "Settings", Icons.Default.Settings),
+        TopTabSpec(AppNavDestination.METERS, R.string.nav_meters, Icons.Default.ElectricMeter),
+        TopTabSpec(AppNavDestination.ANALYTICS, R.string.nav_analytics, Icons.Default.Analytics),
+        TopTabSpec(AppNavDestination.SETTINGS, R.string.nav_settings, Icons.Default.Settings),
     )

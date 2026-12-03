@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ميتر لنس</string>
+    <string name="share_meter_photo">مسح صورة العداد عبر ميتر لنس</string>
+    <string name="widget_label">ميتر لنس الاستهلاك والفاتورة</string>
+    <string name="widget_description">الفاتورة الشهرية التقديرية ومعدل الاستهلاك اليومي للعدادات المثبتة.</string>
+    <string name="shortcut_scan_short">مسح OCR</string>
+    <string name="shortcut_scan_long">مسح العداد بكاميرا OCR</string>
+    <string name="shortcut_log_short">تسجيل قراءة</string>
+    <string name="shortcut_log_long">تسجيل قراءة عداد المرافق</string>
+    <string name="shortcut_forecast_short">توقع الفاتورة</string>
+    <string name="shortcut_forecast_long">عرض توقع الفاتورة الشهرية والتنبيهات</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_meters">العدادات</string>
+    <string name="nav_analytics">التحليلات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="fab_scan_ocr">مسح العداد بالكاميرا</string>
+    <string name="fab_log_reading">تسجيل قراءة</string>
+
+    <!-- Domain Enums -->
+    <string name="utility_electricity">كهرباء</string>
+    <string name="utility_gas">غاز</string>
+    <string name="utility_water">مياه</string>
+    <string name="utility_heat">تدفئة</string>
+    <string name="utility_solar">طاقة شمسية</string>
+    <string name="utility_other">أخرى</string>
+
+    <string name="register_single">سجل أحادي</string>
+    <string name="register_dual_day_night">مزدوج نهار / ليل</string>
+    <string name="register_solar_net">استيراد / تصدير شمسي</string>
+
+    <string name="display_seven_segment_lcd">شاشة LCD بـ 7 مقاطع</string>
+    <string name="display_mechanical_drum">أسطوانة ميكانيكية</string>
+
+    <string name="capture_ocr_camera">كاميرا OCR</string>
+    <string name="capture_manual">يدوي</string>
+    <string name="capture_import">ملف ECAS CSV</string>
+
+    <string name="tariff_model_flat">تعرفة ثابتة</string>
+    <string name="tariff_model_dual">مزدوج نهار / ليل</string>
+    <string name="tariff_model_multi_tier_tou">شرائح وأوقات الاستخدام TOU</string>
+
+    <string name="anomaly_severity_normal">طبيعي</string>
+    <string name="anomaly_severity_watch">مرتفع</string>
+    <string name="anomaly_severity_critical">تنبيه شذوذ</string>
+
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+
+    <!-- Pro Feature Gate Prompts & Dialog -->
+    <string name="pro_gate_title_format">%1$s (ميتر لنس Pro)</string>
+    <string name="pro_gate_preview_note">الفوترة في وضع المعاينة المحلية حالياً. فعّل معاينة Pro الآن لتجربة المسح بالكاميرا OCR، رادار تسرب المياه، شرائح TOU، وتقارير PDF المصورة مجاناً على جهازك.</string>
+    <string name="pro_gate_enable_btn">تفعيل معاينة Pro</string>
+    <string name="pro_gate_stay_free_btn">البقاء على المجاني</string>
+    <string name="pro_ocr_title">مسح العداد بالكاميرا OCR</string>
+    <string name="pro_ocr_summary">قراءة شاشات LCD ذات 7 مقاطع والعدادات الميكانيكية دون اتصال مع التحكم بالكشاف، تقليل الوهج، وتصحيح كل رقم بدقة.</string>
+    <string name="pro_pdf_title">تقرير اعتراض PDF بالصور الموثقة</string>
+    <string name="pro_pdf_summary">تصدير ملف PDF متعدد الصفحات مختوم بالوقت يجمع سجل القراءات، تفاصيل التعرفة، أدلة الشذوذ، وبصمة SHA-256 للصور.</string>
+    <string name="pro_tou_title">محرك الشرائح وتعرفة أوقات الاستخدام</string>
+    <string name="pro_tou_summary">نمذجة شرائح الترشيد، فترات الذروة وخارج الذروة، ورصيد تصدير الطاقة الشمسية.</string>
+    <string name="share_dispute_report_chooser">مشاركة تقرير الاعتراض على الفاتورة</string>
+
+    <!-- Meters Screen -->
+    <string name="meters_hero_label">التقدير الشهري لدفتر المرافق</string>
+    <string name="meters_add_short">عداد</string>
+    <string name="meters_status_footer_format">%1$d عداد نشط · فئة %2$s</string>
+    <string name="meters_alerts_badge_format">%1$d تنبيه</string>
+    <string name="meters_filter_all">الكل</string>
+    <string name="meters_filter_empty_format">لا توجد عدادات لـ %1$s</string>
+    <string name="meters_show_all_btn">عرض كل العدادات</string>
+    <string name="meters_empty_title">دفتر عدادات المرافق الدقيق</string>
+    <string name="meters_empty_body">تتبع الكهرباء والغاز والمياه والتدفئة والطاقة الشمسية دون إنترنت. أرفق صوراً موثقة بالوقت، توقع الفواتير المزدوجة، واكتشف تسربات المياه الخفية.</string>
+    <string name="meters_add_btn">إضافة عداد</string>
+    <string name="meters_sample_home_btn">منزل تجريبي</string>
+    <string name="meters_log_reading_btn">تسجيل قراءة</string>
+    <string name="meters_scan_ocr_btn">مسح OCR</string>
+    <string name="meters_ocr_pro_btn">OCR (Pro)</string>
+    <string name="meters_no_burn_rate">لا يوجد معدل يومي بعد</string>
+    <string name="meters_burn_rate_format">%1$s %2$s/يوم</string>
+    <string name="meters_est_bill_format">تقدير %1$s/شهر</string>
+    <string name="meters_no_tariff">لا توجد تعرفة مرتبطة</string>
+
+    <!-- Meter Detail Screen -->
+    <string name="detail_meter_not_found">العداد غير موجود</string>
+    <string name="detail_back_to_ledger">العودة إلى الدفتر</string>
+    <string name="detail_delete_title_format">حذف %1$s؟</string>
+    <string name="detail_delete_body_format">يزيل هذا العداد وجميع القراءات المحلية البالغ عددها %1$d مع الصور المرفقة.</string>
+    <string name="detail_reading_ledger_format">سجل القراءات (%1$d)</string>
+    <string name="detail_edit_meter_cd">تعديل العداد</string>
+    <string name="detail_delete_meter_cd">حذف العداد</string>
+    <string name="detail_current_register_format">العداد الحالي (%1$s)</string>
+    <string name="detail_secondary_register_format">السجل الثانوي: %1$s %2$s</string>
+    <string name="detail_chart_title">الاستهلاك المُعاير</string>
+    <string name="detail_chart_daily">يومي</string>
+    <string name="detail_chart_monthly">شهري</string>
+    <string name="detail_chart_unit_per_day_format">%1$s/ي</string>
+    <string name="detail_chart_secondary_daily_format">+%1$s %2$s / %3$sي</string>
+    <string name="detail_chart_secondary_monthly_format">%1$s (%2$sي)</string>
+    <string name="detail_forecast_title">توقع الفاتورة وملف الاعتراض</string>
+    <string name="detail_pdf_report_btn">تقرير PDF</string>
+    <string name="detail_pdf_pro_btn">PDF (Pro)</string>
+    <string name="detail_link_tariff_hint">اربط خطة تعرفة بهذا العداد من تعديل العداد أو التحليلات لتوقع الفواتير.</string>
+    <string name="detail_projected_cycle_format">الشهر المتوقع: %1$s · الدورة الحالية: %2$s</string>
+    <string name="detail_anomaly_card_title">رادار التسرب وحمل الاستعداد</string>
+    <string name="detail_excess_waste_format">الهدر الزائد المقدر: %1$s/شهر</string>
+    <string name="detail_delete_reading_cd_format">حذف قراءة %1$s</string>
+    <string name="detail_rollover_tag"> · تصفير</string>
+    <string name="detail_proof_chip">إثبات</string>
+
+    <!-- Log Reading Screen -->
+    <string name="log_no_meters_title">أنشئ عداداً أولاً قبل تسجيل القراءات</string>
+    <string name="log_add_utility_meter_btn">إضافة عداد مرافق</string>
+    <string name="log_screen_title">تسجيل قراءة العداد</string>
+    <string name="log_ocr_short_btn">OCR</string>
+    <string name="log_register_preview">معاينة العداد</string>
+    <string name="log_previous_logged_format">القراءة السابقة: %1$s %2$s</string>
+    <string name="log_label_day_peak_format">قراءة النهار / الذروة (%1$s)</string>
+    <string name="log_label_grid_import_format">قراءة الاستيراد من الشبكة (%1$s)</string>
+    <string name="log_label_counter_format">قراءة العداد (%1$s)</string>
+    <string name="log_invalid_reading_error">أدخل قراءة صالحة غير سالبة</string>
+    <string name="log_label_solar_export_format">تصدير الطاقة الشمسية (%1$s)</string>
+    <string name="log_label_night_offpeak_format">الليل / خارج الذروة (%1$s)</string>
+    <string name="log_rollover_title">تبديل العداد / إعادة التصفير</string>
+    <string name="log_rollover_subtitle">فعّله إذا بدأ عداد جديد من الصفر</string>
+    <string name="log_photo_replace_btn">تم إرفاق صورة إثبات (انقر للاستبدال)</string>
+    <string name="log_photo_attach_btn">إرفاق صورة إثبات مختومة بالوقت</string>
+    <string name="log_notes_label">ملاحظات (اختياري)</string>
+    <string name="log_save_reading_btn">حفظ القراءة</string>
+
+    <!-- Analytics Screen -->
+    <string name="analytics_no_tariffs_hint">لا توجد تعرفات مهيأة بعد. أنشئ خطة ثابتة أو نهار/ليل أو شرائح TOU.</string>
+    <string name="analytics_create_tariff_btn">إنشاء تعرفة</string>
+    <string name="analytics_cost_dist_title">توزيع الفاتورة الشهرية حسب العداد</string>
+    <string name="analytics_cost_secondary_format">%1$s/شهر</string>
+    <string name="analytics_tariff_studio_format">استوديو التعرفات (%1$d)</string>
+    <string name="analytics_new_tariff_btn">تعرفة جديدة</string>
+    <string name="analytics_anomaly_radar_title">رادار تسرب المياه وحمل الاستعداد</string>
+    <string name="analytics_anomaly_pro_pitch">يكتشف كاشف Pro المعتمد على خط الأساس المتحرك والانحراف الموسمي تسربات المراحيض الصامتة والسخانات العالقة والأحمال المستمرة تلقائياً.</string>
+    <string name="analytics_enable_pro_scan_btn">تفعيل معاينة Pro للفحص</string>
+    <string name="analytics_anomaly_empty_hint">أضف عدادات أو حمّل المنزل التجريبي لمراقبة الانحرافات.</string>
+    <string name="analytics_anomaly_rate_format">الآن: %1$s %2$s/ي · الأساس: %3$s %2$s/ي</string>
+    <string name="analytics_tariff_rate_format">الأساسي %1$s/%2$s · الثابت %3$s/يوم</string>
+    <string name="analytics_edit_tariff_cd">تعديل التعرفة</string>
+    <string name="analytics_delete_tariff_cd">حذف التعرفة</string>
+
+    <!-- OCR Scan Screen -->
+    <string name="ocr_title">OCR العداد على الجهاز</string>
+    <string name="ocr_detected_format">تم التقاط: %1$s %2$s</string>
+    <string name="ocr_confidence_format">ثقة %1$d%%</string>
+    <string name="ocr_rescan_btn">إعادة المسح</string>
+    <string name="ocr_save_proof_btn">حفظ + إثبات</string>
+    <string name="ocr_add_meter_first_hint">أضف عداداً أولاً لحفظ القراءات الممسوحة.</string>
+    <string name="ocr_frozen_capture_cd">لقطة مجمدة لمؤشر العداد</string>
+    <string name="ocr_grant_camera_hint">امنح إذن الكاميرا للمسح المباشر، أو جرّب الأرقام التجريبية أدناه</string>
+    <string name="ocr_camera_unavailable_hint">الكاميرا غير متاحة — استخدم منتقي الصور أو اختبار القرص التجريبي</string>
+    <string name="ocr_grant_camera_btn">منح إذن الكاميرا</string>
+    <string name="ocr_torch_btn">الكشاف</string>
+    <string name="ocr_live_btn">مباشر</string>
+    <string name="ocr_freeze_btn">تجميد</string>
+    <string name="ocr_photo_btn">صورة</string>
+    <string name="ocr_test_seven_seg_btn">تجربة LCD 7-Seg</string>
+    <string name="ocr_test_drum_glare_btn">تجربة أسطوانة + وهج</string>
+    <string name="ocr_pro_badge">أداة ميتر لنس PRO</string>
+    <string name="ocr_pro_headline">OCR محلي لشاشات 7 مقاطع والأسطوانات</string>
+    <string name="ocr_pro_body">امسح الشاشات الرقمية والعدادات الميكانيكية دون اتصال مع الكشاف، معالجة الوهج، مؤشرات الثقة، والتصحيح بنقرة واحدة.</string>
+    <string name="ocr_enable_pro_now_btn">تفعيل معاينة Pro الآن</string>
+    <string name="ocr_switch_manual_btn">تسجيل القراءة يدوياً (مجاني)</string>
+    <string name="ocr_captured_note">تم الالتقاط عبر OCR على الجهاز</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_tier_title">الفئة وبنية الفوترة</string>
+    <string name="settings_tier_status_format">الفئة النشطة: %1$s · المصدر: %2$s · فوترة Play مفعّلة: %3$s</string>
+    <string name="settings_tier_free_chip">الأساسية المجانية</string>
+    <string name="settings_tier_pro_chip">معاينة Pro</string>
+    <string name="settings_dist_title">التوزيع وعزل المستأجر</string>
+    <string name="settings_dist_channel_format">القناة: %1$s · معرّف المستأجر: %2$s</string>
+    <string name="settings_dist_foss_note" formatted="false">إصدار FOSS مفتوح المصدر 100%: بدون خدمات Google، بدون Firebase، بدون متتبعات، وبدون إذن INTERNET. تبقى جميع القراءات والصور على جهازك فقط.</string>
+    <string name="settings_dist_play_note">مزامنة Google OAuth اختيارية ضمن /tenants/%1$s/users/{uid}/... (لا ترفع صور الإثبات أو البيانات الشخصية أبداً).</string>
+    <string name="settings_sign_in_google_btn">تسجيل الدخول بحساب Google (اختياري)</string>
+    <string name="settings_account_format">%1$s (%2$s)</string>
+    <string name="settings_syncing_btn">جارٍ المزامنة...</string>
+    <string name="settings_sync_tenant_btn">مزامنة البيانات</string>
+    <string name="settings_sign_out_btn">تسجيل الخروج</string>
+    <string name="settings_reminder_title">تذكير القراءة يوم 1 من الشهر</string>
+    <string name="settings_reminder_subtitle">إشعار WorkManager مع إجراءات مسح OCR والتسجيل السريع</string>
+    <string name="settings_cycle_day_format">يوم الدورة: %1$d</string>
+    <string name="settings_decrease_day_cd">إنقاص يوم التذكير</string>
+    <string name="settings_increase_day_cd">زيادة يوم التذكير</string>
+    <string name="settings_test_alert_btn">تجربة التنبيه</string>
+    <string name="settings_data_title">ECAS CSV والنسخ الاحتياطي المحلي</string>
+    <string name="settings_import_csv_btn">استيراد ECAS CSV</string>
+    <string name="settings_export_csv_btn">تصدير CSV</string>
+    <string name="settings_backup_json_btn">نسخ JSON</string>
+    <string name="settings_restore_json_btn">استعادة JSON</string>
+    <string name="settings_load_sample_btn">تحميل / تحديث 4 عدادات منزلية تجريبية</string>
+    <string name="settings_appearance_title">السمة الهندسية والعملة</string>
+    <string name="settings_dynamic_color">ألوان Material You الديناميكية</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+    <string name="language_system_default">افتراضي النظام</string>
+
+    <!-- Components & Charts -->
+    <string name="proof_dialog_title">إثبات الصورة الموثق</string>
+    <string name="proof_dialog_close_cd">إغلاق إثبات الصورة</string>
+    <string name="proof_dialog_image_cd_format">صورة عداد مختومة بالوقت لـ %1$s</string>
+    <string name="proof_dialog_missing">ملف الصورة لم يعد موجوداً في التخزين المحلي.</string>
+    <string name="proof_dialog_reading_meta_format">القراءة: %1$s · الالتقاط: %2$s</string>
+    <string name="proof_dialog_sha_format">SHA-256: %1$s</string>
+
+    <string name="ocr_digit_a11y_format">الرقم %1$d هو %2$s، بنسبة ثقة %3$d في المئة</string>
+    <string name="ocr_digit_slot_hint_format">الخانة %1$d · انقر مجدداً للتبديل أو التعديل</string>
+    <string name="ocr_digit_decrement_cd">إنقاص الرقم المحدد</string>
+    <string name="ocr_digit_increment_cd">زيادة الرقم المحدد</string>
+
+    <string name="chart_empty_hint">سجّل قراءتين أو أكثر لرسم منحنى الاستهلاك</string>
+    <string name="chart_header_value_format">%1$s: %2$s %3$s</string>
+    <string name="chart_canvas_cd_format">مخطط الاستهلاك: %1$d فترات، %2$s %3$s %4$s</string>
+
+    <!-- Meter & Tariff Editor Dialogs -->
+    <string name="dialog_add_meter_title">إضافة عداد مرافق</string>
+    <string name="dialog_edit_meter_title">تعديل العداد</string>
+    <string name="dialog_meter_label_hint">اسم العداد (مثل الكهرباء الرئيسي)</string>
+    <string name="dialog_meter_name_error">أدخل اسم العداد</string>
+    <string name="dialog_utility_type_label">نوع المرفق</string>
+    <string name="dialog_measurement_unit_label">وحدة القياس</string>
+    <string name="dialog_display_style_label">نمط الشاشة والسجل</string>
+    <string name="dialog_total_digits_format">إجمالي الخانات: %1$d</string>
+    <string name="dialog_decimals_format">الكسور العشرية: %1$d</string>
+    <string name="dialog_linked_tariff_label">خطة التعرفة المرتبطة</string>
+    <string name="dialog_linked_tariff_none">بدون</string>
+    <string name="dialog_pin_widget_label">تثبيت في أداة الشاشة الرئيسية</string>
+    <string name="dialog_meter_notes_hint">الموقع / ملاحظات فعلية (محلي فقط)</string>
+    <string name="dialog_save_meter_btn">حفظ العداد</string>
+
+    <string name="dialog_create_tariff_title">إنشاء خطة تعرفة</string>
+    <string name="dialog_edit_tariff_title">تعديل خطة التعرفة</string>
+    <string name="dialog_save_tariff_btn">حفظ التعرفة</string>
+    <string name="dialog_tariff_name_hint">اسم التعرفة (مثل كهرباء المدينة TOU)</string>
+    <string name="dialog_tariff_pro_option_format">%1$s (Pro)</string>
+    <string name="dialog_tariff_primary_rate_format">السعر الأساسي / النهار (%1$s لكل %2$s)</string>
+    <string name="dialog_tariff_night_rate_format">سعر الليل / خارج الذروة (%1$s)</string>
+    <string name="dialog_tariff_tier1_allowance_format">حد الشريحة 1 (%1$s/شهر)</string>
+    <string name="dialog_tariff_tier2_rate_format">سعر الشريحة 2+ (%1$s)</string>
+    <string name="dialog_tariff_peak_rate_format">سعر ذروة TOU (%1$s)</string>
+    <string name="dialog_tariff_standing_charge_format">الرسوم الثابتة (%1$s يومياً)</string>
+    <string name="dialog_tariff_solar_credit_format">رصيد التصدير الشمسي (%1$s/kWh)</string>
+    <string name="dialog_tariff_cycle_day_format">يوم تصفير دورة الفوترة: %1$d</string>
+
+    <!-- ViewModel & Service Status Messages -->
+    <string name="msg_pro_enabled">تم تفعيل معاينة Pro: فُتح OCR، رادار التسرب، تعرفات TOU، وتقارير PDF.</string>
+    <string name="msg_free_switched">تم التبديل إلى الفئة المجانية.</string>
+    <string name="msg_tier_update_failed_format">فشل تحديث الفئة: %1$s</string>
+    <string name="msg_meter_saved_format">تم حفظ %1$s</string>
+    <string name="msg_meter_save_failed_format">فشل حفظ العداد: %1$s</string>
+    <string name="msg_meter_deleted">تم حذف العداد</string>
+    <string name="msg_meter_delete_failed_format">فشل حذف العداد: %1$s</string>
+    <string name="msg_tariff_saved_format">تم حفظ التعرفة %1$s</string>
+    <string name="msg_tariff_save_failed_format">فشل حفظ التعرفة: %1$s</string>
+    <string name="msg_tariff_removed">تمت إزالة التعرفة</string>
+    <string name="msg_tariff_delete_failed_format">فشل حذف التعرفة: %1$s</string>
+    <string name="msg_photo_proof_unavailable">تعذر حفظ إثبات الصورة</string>
+    <string name="msg_photo_proof_failed_format">فشل إرفاق إثبات الصورة: %1$s</string>
+    <string name="msg_reading_logged">تم تسجيل القراءة</string>
+    <string name="msg_reading_logged_with_proof">تم تسجيل القراءة مع صورة إثبات مختومة بالوقت</string>
+    <string name="msg_reading_save_failed_format">فشل حفظ القراءة: %1$s</string>
+    <string name="msg_reading_deleted">تم حذف القراءة</string>
+    <string name="msg_reading_delete_failed_format">فشل حذف القراءة: %1$s</string>
+    <string name="msg_sample_home_loaded">تم تحميل 4 عدادات تجريبية مع محاكاة تسرب</string>
+    <string name="msg_sample_home_failed_format">فشل تحميل العدادات التجريبية: %1$s</string>
+    <string name="msg_reminder_set_format">تم ضبط التذكير الشهري ليوم %1$d</string>
+    <string name="msg_reminder_paused">تم إيقاف التذكيرات الشهرية</string>
+    <string name="msg_test_reminder_scheduled">تمت جدولة إشعار تذكير تجريبي</string>
+    <string name="msg_csv_read_error">تعذرت قراءة ملف CSV المحدد</string>
+    <string name="msg_csv_empty">ملف CSV المحدد فارغ</string>
+    <string name="msg_csv_imported_format">تم استيراد %1$d قراءة عبر %2$d عداد جديد (تخطي %3$d)</string>
+    <string name="msg_csv_import_failed_format">فشل استيراد CSV: %1$s</string>
+    <string name="msg_csv_exported">تم تصدير سجل CSV</string>
+    <string name="msg_csv_export_failed">فشل تصدير CSV</string>
+    <string name="msg_csv_export_error_format">فشل تصدير CSV: %1$s</string>
+    <string name="msg_json_saved">تم حفظ نسخة JSON الاحتياطية</string>
+    <string name="msg_json_save_failed">فشل حفظ نسخة JSON</string>
+    <string name="msg_json_save_error_format">فشل حفظ نسخة JSON: %1$s</string>
+    <string name="msg_json_read_error">تعذرت قراءة ملف النسخ الاحتياطي JSON</string>
+    <string name="msg_json_empty">ملف النسخ الاحتياطي JSON فارغ</string>
+    <string name="msg_json_invalid_format">ملف نسخ احتياطي غير صالح: %1$s</string>
+    <string name="msg_pdf_generated_format">تم إنشاء تقرير PDF للاعتراض (%1$s)</string>
+    <string name="msg_pdf_failed_format">فشل تصدير PDF: %1$s</string>
+    <string name="msg_signed_in_format">تم تسجيل الدخول باسم %1$s (%2$s)</string>
+    <string name="msg_sign_in_failed_format">تم إلغاء تسجيل الدخول أو تعذر: %1$s</string>
+    <string name="msg_signed_out">تم تسجيل الخروج</string>
+    <string name="msg_sync_failed_format">فشلت المزامنة: %1$s</string>
+    <string name="msg_restored_backup_format">تمت استعادة %1$d عداد، %2$d قراءة، و%3$d تعرفة.</string>
+
+    <!-- OCR Scanner ViewModel Status Notes -->
+    <string name="ocr_status_align">قم بمحاذاة أرقام العداد داخل إطار التصويب</string>
+    <string name="ocr_status_camera_unavailable">الكاميرا غير متاحة — اختر صورة أو شغّل اختبار العداد التجريبي</string>
+    <string name="ocr_status_verified_suffix_format">%1$s (موثق)</string>
+    <string name="ocr_status_glare">تم رصد وهج — أمِل الكاميرا قليلاً أو بدّل الكشاف</string>
+    <string name="ocr_status_strong_lock_format">التقاط قوي (%1$d%%) — جمّد الصورة للتأكيد</string>
+    <string name="ocr_status_reading_format">قراءة %1$s — انقر تجميد أو عدّل الإطار</string>
+    <string name="ocr_status_decode_error">تعذر فك ترميز الصورة المحددة</string>
+    <string name="ocr_status_unexpected_error">خطأ غير متوقع في التعرف</string>
+    <string name="ocr_status_failed_format">فشل OCR: %1$s</string>
+    <string name="ocr_status_analyzed_format">تم تحليل الصورة (%1$s) — انقر أي رقم للتحقق</string>
+    <string name="ocr_status_sample_glare_format">عينة معالجة الوهج (%1$s) — صحح الأرقام عند الحاجة</string>
+    <string name="ocr_status_sample_decoded_format">تمت قراءة العينة (%1$s) عبر %2$s</string>
+
+    <!-- Widget & Reminder Worker -->
+    <string name="widget_header_brand">ميتر لنس</string>
+    <string name="widget_monthly_est_format">%1$s / شهر تقديراً</string>
+    <string name="widget_empty_hint">ثبّت عداداً لتتبع الفاتورة الشهرية التقديرية والاستهلاك اليومي.</string>
+    <string name="widget_burn_rate_format">%1$s %2$s/ي</string>
+    <string name="widget_scan_ocr_btn">مسح OCR</string>
+    <string name="widget_log_reading_btn">+ تسجيل قراءة</string>
+    <string name="reminder_channel_name">تذكيرات العداد الشهرية</string>
+    <string name="reminder_channel_desc">تذكيرات مجدولة لتسجيل قراءات عدادات المرافق في يوم 1 من كل شهر.</string>
+    <string name="reminder_default_meters">عدادات المرافق الخاصة بك</string>
+    <string name="reminder_notif_title_format">تسجيل قراءات %1$s</string>
+    <string name="reminder_notif_body_format">فحص الدورة الشهرية لـ %1$s. سجّل قراءة مختومة بالوقت الآن.</string>
+    <string name="reminder_action_scan">مسح OCR</string>
+    <string name="reminder_action_quick_log">تسجيل سريع</string>
+
+    <!-- Localized Anomaly & Tariff UI Strings -->
+    <string name="anomaly_baseline_building_title">جارٍ بناء خط الأساس</string>
+    <string name="anomaly_baseline_building_body">سجّل 3 قراءات على الأقل في أيام منفصلة لتفعيل كشف التسرب وأحمال الاستعداد.</string>
+    <string name="anomaly_water_leak_title">تم رصد تسرب مياه محتمل</string>
+    <string name="anomaly_thermal_surge_title">ارتفاع حراري أو تدفئة غير طبيعي</string>
+    <string name="anomaly_standby_load_title">حمل استعداد أو تشغيل مرتفع</string>
+    <string name="anomaly_critical_water_body_format">قفز الاستهلاك بنسبة %1$s فوق الأساس الموسمي (%2$s مقابل %3$s %4$s/يوم). افحص صناديق الطرد والحنفيات الخارجية وصمامات الأنابيب.</string>
+    <string name="anomaly_critical_other_body_format">قفز الاستهلاك بنسبة %1$s فوق الأساس الموسمي (%2$s مقابل %3$s %4$s/يوم). افحص السخانات أو التكييف أو الأجهزة العاملة باستمرار.</string>
+    <string name="anomaly_watch_title_format">انحراف مرتفع عن الأساس (+%1$s)</string>
+    <string name="anomaly_watch_body_format">الاستهلاك الحالي (%1$s %2$s/يوم) يتجاوز الأساس المعتاد %3$s %2$s/يوم. سجّل فحصاً آخر خلال 24 ساعة للتأكد.</string>
+    <string name="anomaly_normal_title">ضمن خط الأساس المتوقع</string>
+    <string name="anomaly_normal_body_format">المعدل الحالي %1$s %2$s/يوم مستقر مقارنةً بخط الأساس %3$s %2$s/يوم.</string>
+
+    <string name="tariff_line_standard_rate">التعرفة القياسية</string>
+    <string name="tariff_line_day_peak">النهار / الذروة</string>
+    <string name="tariff_line_night_offpeak">الليل / خارج الذروة</string>
+    <string name="tariff_line_solar_export">رصيد التصدير الشمسي</string>
+    <string name="tariff_line_overflow_tier">شريحة الفائض</string>
+</resources>

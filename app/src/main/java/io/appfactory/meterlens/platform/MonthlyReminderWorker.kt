@@ -25,6 +25,8 @@ import io.appfactory.meterlens.data.preferences.UserPreferencesRepository
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.format.TextStyle
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /**
@@ -47,15 +49,23 @@ class MonthlyReminderWorker(appContext: Context, params: WorkerParameters) : Cor
         val loggedRecently = System.currentTimeMillis() - latestReadingMs < 36 * 3_600_000L
 
         if (forceTest || (isDueDay && !loggedRecently)) {
-            val meterNames = meters.take(3).joinToString(", ") { it.name }.ifEmpty { "your utility meters" }
+            val localized = AppLocaleManager.wrapContext(applicationContext)
+            val meterNames =
+                meters
+                    .take(3)
+                    .joinToString(", ") { it.name }
+                    .ifEmpty { localized.getString(R.string.reminder_default_meters) }
             val monthTag =
-                Instant.now().atZone(ZoneId.systemDefault()).month.name
-                    .lowercase()
+                Instant
+                    .now()
+                    .atZone(ZoneId.systemDefault())
+                    .month
+                    .getDisplayName(TextStyle.FULL, Locale.getDefault())
                     .replaceFirstChar { it.uppercase() }
             postReadingReminder(
-                context = applicationContext,
-                title = "Log $monthTag Meter Readings",
-                body = "Monthly cycle checkpoint for $meterNames. Capture a timestamped reading now.",
+                context = localized,
+                title = localized.getString(R.string.reminder_notif_title_format, monthTag),
+                body = localized.getString(R.string.reminder_notif_body_format, meterNames),
             )
         }
         Result.success()
@@ -111,39 +121,41 @@ class MonthlyReminderWorker(appContext: Context, params: WorkerParameters) : Cor
         }
 
         fun ensureChannel(context: Context) {
-            val mgr = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+            val localized = AppLocaleManager.wrapContext(context)
+            val mgr = localized.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
             if (mgr.getNotificationChannel(CHANNEL_ID) == null) {
                 val channel =
                     NotificationChannel(
                         CHANNEL_ID,
-                        "Monthly Meter Reminders",
+                        localized.getString(R.string.reminder_channel_name),
                         NotificationManager.IMPORTANCE_DEFAULT,
                     ).apply {
-                        description = "Scheduled reminders to log 1st-of-month utility meter readings."
+                        description = localized.getString(R.string.reminder_channel_desc)
                     }
                 mgr.createNotificationChannel(channel)
             }
         }
 
         fun postReadingReminder(context: Context, title: String, body: String) {
-            if (!canPostNotifications(context)) return
-            ensureChannel(context)
+            val localized = AppLocaleManager.wrapContext(context)
+            if (!canPostNotifications(localized)) return
+            ensureChannel(localized)
 
-            val contentPi = buildActionPendingIntent(context, MainActivity.ACTION_LOG_READING, 1410)
-            val scanPi = buildActionPendingIntent(context, MainActivity.ACTION_SCAN_OCR, 1411)
-            val logPi = buildActionPendingIntent(context, MainActivity.ACTION_LOG_READING, 1412)
+            val contentPi = buildActionPendingIntent(localized, MainActivity.ACTION_LOG_READING, 1410)
+            val scanPi = buildActionPendingIntent(localized, MainActivity.ACTION_SCAN_OCR, 1411)
+            val logPi = buildActionPendingIntent(localized, MainActivity.ACTION_LOG_READING, 1412)
 
             val notification =
                 NotificationCompat
-                    .Builder(context, CHANNEL_ID)
+                    .Builder(localized, CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_meterlens_notif)
                     .setContentTitle(title)
                     .setContentText(body)
                     .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                     .setContentIntent(contentPi)
                     .setAutoCancel(true)
-                    .addAction(0, "Scan OCR", scanPi)
-                    .addAction(0, "Quick Log", logPi)
+                    .addAction(0, localized.getString(R.string.reminder_action_scan), scanPi)
+                    .addAction(0, localized.getString(R.string.reminder_action_quick_log), logPi)
                     .build()
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&

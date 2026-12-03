@@ -1,0 +1,27 @@
+Suivez vos compteurs d’électricité, de gaz, d’eau, de chauffage et de production solaire 100 % hors ligne, sans publicité ni création de compte. Prenez des photos horodatées certifiées, anticipez vos factures, scannez les écrans LCD 7 segments ou rouleaux mécaniques par OCR local et détectez les fuites d’eau cachées.
+
+Conçu comme un registre d’horlogerie suisse, CompteurLens transforme vos relevés en courbes journalières nettes, en preuves vérifiables et en estimations budgétaires privées sur votre téléphone.
+
+CŒUR GRATUIT HORS LIGNE (ZÉRO PUB, ZÉRO INSCRIPTION)
+• Compteurs illimités : Électricité, gaz, eau, chauffage et solaire net avec nombre de chiffres et décimales réglables.
+• Preuves photo horodatées & SHA-256 : Joignez une photo locale à chaque relevé avec empreinte SHA-256 pour vos litiges.
+• Graphiques journaliers et mensuels normalisés : Convertit les intervalles irréguliers en consommation quotidienne réelle par rapport à votre référence.
+• Prévision tarif fixe & Heures Pleines/Creuses : Modélisez abonnements journaliers, tarifs HP/HC et revente solaire.
+• Import CSV ECAS & sauvegarde JSON/CSV : Importez vos relevés existants et exportez des sauvegardes complètes hors ligne.
+• Maison exemple instantanée : Chargez des compteurs réalistes en un geste pour tester graphiques, prévisions et OCR.
+
+OUTILS PRO (100 % SUR L’APPAREIL)
+• OCR caméra hors ligne : Scannez afficheurs LCD 7 segments et rouleaux mécaniques avec torche, anti-reflets et correction chiffre par chiffre.
+• Radar de fuites d’eau & veille : Détecte les fuites nocturnes ou surconsommations saisonnières avant l’arrivée de la facture.
+• Tarifs par paliers & plages horaires (TOU) : Configurez tranches progressives et heures de pointe/creuses.
+• Dossier PDF de litige avec photo : Exportez des rapports PDF complets avec écarts d’index, horodatages et sommes SHA-256.
+
+CONÇU POUR ANDROID
+• Widget Glance sur l’écran d’accueil : Suivez votre facture mensuelle estimée et votre consommation quotidienne avec accès direct Scanner OCR et + Relever.
+• Rappels le 1er du mois : Notifications personnalisables avec actions rapides intégrées.
+• Raccourcis et partage photo : Envoyez une photo de compteur depuis la Galerie directement dans l’OCR.
+
+GARANTIE VIE PRIVÉE & OPEN SOURCE
+• Zéro pub, zéro télémétrie, zéro traceur et aucun compte requis.
+• Open source sous licence Apache 2.0.
+• Les builds FOSS suppriment totalement INTERNET et ACCESS_NETWORK_STATE : vos relevés et photos ne quittent jamais votre téléphone.

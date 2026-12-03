@@ -1,5 +1,7 @@
 package io.appfactory.meterlens.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.meterlens.R
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -11,6 +13,18 @@ enum class UtilityType(val firestoreValue: String, val displayName: String, val 
     SOLAR("solar", "Solar Net", MeterUnit.KWH),
     OTHER("other", "Other", MeterUnit.KWH),
     ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                ELECTRICITY -> R.string.utility_electricity
+                GAS -> R.string.utility_gas
+                WATER -> R.string.utility_water
+                HEAT -> R.string.utility_heat
+                SOLAR -> R.string.utility_solar
+                OTHER -> R.string.utility_other
+            }
 
     companion object {
         fun fromFirestore(value: String?): UtilityType = entries.firstOrNull {
@@ -48,12 +62,31 @@ enum class MeterRegisterMode(val label: String) {
     SINGLE("Single Register"),
     DUAL_DAY_NIGHT("Dual Day / Night"),
     SOLAR_NET("Solar Import / Export"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SINGLE -> R.string.register_single
+                DUAL_DAY_NIGHT -> R.string.register_dual_day_night
+                SOLAR_NET -> R.string.register_solar_net
+            }
 }
 
 @Serializable
 enum class MeterDisplayStyle(val label: String) {
     SEVEN_SEGMENT_LCD("7-Segment LCD"),
     MECHANICAL_DRUM("Rolling Drum"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SEVEN_SEGMENT_LCD -> R.string.display_seven_segment_lcd
+                MECHANICAL_DRUM -> R.string.display_mechanical_drum
+            }
 }
 
 @Serializable
@@ -62,6 +95,15 @@ enum class CaptureMethod(val firestoreValue: String, val displayName: String) {
     MANUAL("manual", "Manual"),
     IMPORT("import", "ECAS CSV"),
     ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                OCR_CAMERA -> R.string.capture_ocr_camera
+                MANUAL -> R.string.capture_manual
+                IMPORT -> R.string.capture_import
+            }
 
     companion object {
         fun fromFirestore(value: String?): CaptureMethod = entries.firstOrNull {
@@ -113,6 +155,16 @@ enum class TariffModelType(val label: String) {
     FLAT("Flat Rate"),
     DUAL_DAY_NIGHT("Dual Day / Night"),
     MULTI_TIER_TOU("Multi-Tier & TOU"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                FLAT -> R.string.tariff_model_flat
+                DUAL_DAY_NIGHT -> R.string.tariff_model_dual
+                MULTI_TIER_TOU -> R.string.tariff_model_multi_tier_tou
+            }
 }
 
 @Serializable

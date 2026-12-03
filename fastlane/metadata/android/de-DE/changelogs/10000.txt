@@ -1,0 +1,7 @@
+ZählerLens v1.0.0 — Erstveröffentlichung:
+• Unbegrenzte Offline-Zähler: Strom, Gas, Wasser, Wärme & Solar
+• Fotobelege mit Zeitstempel und SHA-256-Prüfsumme
+• Lokale 7-Segment-LCD- & Rollen-OCR mit Blendschutz
+• Wasserleck- und Standby-Anomaliewarnungen
+• Einheits-, HT/NT- & TOU-Kostenprognose + PDF-Belegexport
+• ECAS-CSV-Import & JSON/CSV-Backup, Glance-Widget & Monatserinnerung

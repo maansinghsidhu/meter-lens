@@ -1,0 +1,7 @@
+CompteurLens v1.0.0 — Version initiale :
+• Compteurs hors ligne illimités (électricité, gaz, eau, chauffage, solaire)
+• Preuves photo horodatées avec empreinte SHA-256
+• OCR caméra local pour LCD 7 segments & rouleaux avec anti-reflets
+• Alertes de fuite d’eau et de veille excessive
+• Prévision de facture (Fixe, HP/HC, TOU) & export dossier PDF
+• Import CSV ECAS, sauvegarde JSON/CSV, widget Glance & rappels mensuels

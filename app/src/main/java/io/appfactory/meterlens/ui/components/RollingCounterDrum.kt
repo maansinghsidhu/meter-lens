@@ -34,19 +34,24 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.model.RecognizedDigit
 import io.appfactory.meterlens.ui.theme.LocalIsDarkTheme
 import io.appfactory.meterlens.ui.theme.MeterLensPalette
@@ -68,46 +73,49 @@ fun RollingCounterDrum(
     val cellWidth = if (compact) 23.dp else 30.dp
     val textSize = if (compact) 17.sp else 22.sp
 
-    Row(
-        modifier =
-        modifier
-            .horizontalScroll(rememberScrollState())
-            .semantics(mergeDescendants = true) {
-                contentDescription = "$formattedValue $unitLabel"
-            },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
-    ) {
-        formattedValue.forEachIndexed { idx, ch ->
-            if (ch == '.') {
-                Text(
-                    text = ".",
-                    style = TabularReadoutStyle.copy(
-                        fontSize = textSize,
-                        fontWeight = FontWeight.Bold,
-                        color = accentColor,
-                    ),
-                    modifier = Modifier.padding(horizontal = 1.dp),
-                )
-            } else {
-                val isDecimal = dotIndex in 0 until idx
-                DrumDigitCell(
-                    digit = ch,
-                    cellWidth = cellWidth,
-                    cellHeight = cellHeight,
-                    textSize = textSize,
-                    cellBg = if (isDecimal) decimalBg else drumBg,
-                    cellBorder = if (isDecimal) accentColor.copy(alpha = 0.65f) else MaterialTheme.colorScheme.outline,
-                    textColor = if (isDecimal) accentColor else MaterialTheme.colorScheme.onSurface,
-                )
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            modifier =
+            modifier
+                .horizontalScroll(rememberScrollState())
+                .semantics(mergeDescendants = true) {
+                    contentDescription = "$formattedValue $unitLabel"
+                },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            formattedValue.forEachIndexed { idx, ch ->
+                if (ch == '.') {
+                    Text(
+                        text = ".",
+                        style = TabularReadoutStyle.copy(
+                            fontSize = textSize,
+                            fontWeight = FontWeight.Bold,
+                            color = accentColor,
+                        ),
+                        modifier = Modifier.padding(horizontal = 1.dp),
+                    )
+                } else {
+                    val isDecimal = dotIndex in 0 until idx
+                    DrumDigitCell(
+                        digit = ch,
+                        cellWidth = cellWidth,
+                        cellHeight = cellHeight,
+                        textSize = textSize,
+                        cellBg = if (isDecimal) decimalBg else drumBg,
+                        cellBorder =
+                        if (isDecimal) accentColor.copy(alpha = 0.65f) else MaterialTheme.colorScheme.outline,
+                        textColor = if (isDecimal) accentColor else MaterialTheme.colorScheme.onSurface,
+                    )
+                }
             }
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = unitLabel,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
-        Spacer(modifier = Modifier.width(6.dp))
-        Text(
-            text = unitLabel,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
@@ -168,32 +176,34 @@ fun OcrDigitCorrectionStrip(
     val decimalStart = digits.indexOfFirst { it.isDecimal }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            digits.forEachIndexed { idx, rec ->
-                if (idx == decimalStart && decimalStart > 0) {
-                    Text(
-                        text = ".",
-                        style = TabularReadoutStyle.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                digits.forEachIndexed { idx, rec ->
+                    if (idx == decimalStart && decimalStart > 0) {
+                        Text(
+                            text = ".",
+                            style = TabularReadoutStyle.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    val confColor =
+                        when {
+                            rec.confidence >= 0.85f -> emerald
+                            rec.confidence >= 0.60f -> amber
+                            else -> crimson
+                        }
+                    ConfidenceDigitCell(
+                        index = idx,
+                        rec = rec,
+                        isSelected = idx == selectedIndex,
+                        confColor = confColor,
+                        onTap = { if (idx == selectedIndex) onCycleDigit(idx) else onSelectIndex(idx) },
                     )
                 }
-                val confColor =
-                    when {
-                        rec.confidence >= 0.85f -> emerald
-                        rec.confidence >= 0.60f -> amber
-                        else -> crimson
-                    }
-                ConfidenceDigitCell(
-                    index = idx,
-                    rec = rec,
-                    isSelected = idx == selectedIndex,
-                    confColor = confColor,
-                    onTap = { if (idx == selectedIndex) onCycleDigit(idx) else onSelectIndex(idx) },
-                )
             }
         }
         digits.getOrNull(selectedIndex)?.let { active ->
@@ -217,7 +227,7 @@ private fun ConfidenceDigitCell(
 ) {
     val haptic = LocalHapticFeedback.current
     val pct = (rec.confidence * 100).toInt()
-    val a11yLabel = "Digit ${index + 1} is ${rec.digit}, confidence $pct percent"
+    val a11yLabel = stringResource(R.string.ocr_digit_a11y_format, index + 1, rec.digit.toString(), pct)
     Surface(
         modifier =
         Modifier
@@ -279,7 +289,7 @@ private fun SelectedDigitStepperRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Slot ${selectedIndex + 1} · Tap again to cycle or nudge",
+            text = stringResource(R.string.ocr_digit_slot_hint_format, selectedIndex + 1),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -290,7 +300,10 @@ private fun SelectedDigitStepperRow(
                     onDecrement()
                 },
             ) {
-                Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Decrement selected digit")
+                Icon(
+                    Icons.Default.KeyboardArrowDown,
+                    contentDescription = stringResource(R.string.ocr_digit_decrement_cd),
+                )
             }
             Text(
                 text = activeDigit.toString(),
@@ -303,7 +316,10 @@ private fun SelectedDigitStepperRow(
                     onIncrement()
                 },
             ) {
-                Icon(Icons.Default.KeyboardArrowUp, contentDescription = "Increment selected digit")
+                Icon(
+                    Icons.Default.KeyboardArrowUp,
+                    contentDescription = stringResource(R.string.ocr_digit_increment_cd),
+                )
             }
         }
     }
