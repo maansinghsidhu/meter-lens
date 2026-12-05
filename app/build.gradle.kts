@@ -44,6 +44,7 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            applicationId = "com.meterlens"
             val authTenantProp =
                 project.findProperty("FIREBASE_AUTH_TENANT_ID")
                     ?: project.findProperty("FIREBASE_TENANT_ID")
