@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.appfactory.meterlens.BuildConfig
 import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.engine.TariffCalculator
 import io.appfactory.meterlens.domain.model.AnomalySeverity
@@ -168,10 +169,12 @@ private fun AnomalyRadarSection(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Button(onClick = onUnlockProPreview) {
-                    Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.analytics_enable_pro_scan_btn))
+                if (BuildConfig.DEBUG) {
+                    Button(onClick = onUnlockProPreview) {
+                        Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(stringResource(R.string.analytics_enable_pro_scan_btn))
+                    }
                 }
             } else if (state.snapshots.isEmpty()) {
                 Text(

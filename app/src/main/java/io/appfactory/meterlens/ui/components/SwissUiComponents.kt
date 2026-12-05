@@ -52,6 +52,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import io.appfactory.meterlens.BuildConfig
 import io.appfactory.meterlens.R
 import io.appfactory.meterlens.data.media.BitmapLumaExtractor
 import io.appfactory.meterlens.domain.model.AnomalySeverity
@@ -213,8 +214,10 @@ fun ProFeatureGateDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onEnableProPreview) {
-                Text(stringResource(R.string.pro_gate_enable_btn))
+            if (BuildConfig.DEBUG) {
+                Button(onClick = onEnableProPreview) {
+                    Text(stringResource(R.string.pro_gate_enable_btn))
+                }
             }
         },
         dismissButton = {

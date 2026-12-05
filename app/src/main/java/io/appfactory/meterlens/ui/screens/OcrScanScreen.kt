@@ -67,6 +67,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import io.appfactory.meterlens.BuildConfig
 import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.model.MeterDisplayStyle
 import io.appfactory.meterlens.domain.model.OcrCaptureResult
@@ -622,8 +623,10 @@ private fun OcrProGateView(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Button(onClick = onEnableProPreview, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.ocr_enable_pro_now_btn))
+                if (BuildConfig.DEBUG) {
+                    Button(onClick = onEnableProPreview, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.ocr_enable_pro_now_btn))
+                    }
                 }
                 OutlinedButton(onClick = onSwitchToManual, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.ocr_switch_manual_btn))
