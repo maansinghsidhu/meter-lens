@@ -1,9 +1,8 @@
 package io.appfactory.meterlens.data.local
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -14,7 +13,7 @@ interface MeterDao {
     @Query("SELECT * FROM utility_meters ORDER BY pinnedToWidget DESC, createdAtMs ASC")
     suspend fun getMetersSync(): List<UtilityMeterEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertMeters(meters: List<UtilityMeterEntity>)
 
     @Query("DELETE FROM utility_meters WHERE id = :id")
@@ -35,7 +34,7 @@ interface ReadingDao {
     @Query("SELECT * FROM meter_readings ORDER BY recordedAtMs DESC")
     suspend fun getReadingsSync(): List<MeterReadingEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertReadings(readings: List<MeterReadingEntity>)
 
     @Query("DELETE FROM meter_readings WHERE id = :id")
@@ -50,7 +49,7 @@ interface TariffDao {
     @Query("SELECT * FROM utility_tariffs ORDER BY createdAtMs ASC")
     suspend fun getTariffsSync(): List<UtilityTariffEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertTariffs(tariffs: List<UtilityTariffEntity>)
 
     @Query("DELETE FROM utility_tariffs WHERE id = :id")

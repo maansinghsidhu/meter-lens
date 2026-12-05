@@ -114,6 +114,41 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
         }
     }
 
+    override suspend fun deleteUserCloudData(uid: String): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            val previewFile =
+                File(File(context.filesDir, "tenant_preview"), "${TenantConfig.APP_TENANT_ID}-sync-preview.txt")
+            if (previewFile.exists()) {
+                previewFile.delete()
+            }
+            val trimmedUid = uid.trim()
+            if (!hasLiveFirebase() || trimmedUid.isEmpty() || trimmedUid.startsWith("preview-")) {
+                return@withContext Result.success(Unit)
+            }
+            val firestore = tenantFirestore()
+            val userRoot =
+                firestore
+                    .collection("tenants")
+                    .document(TenantConfig.APP_TENANT_ID)
+                    .collection("users")
+                    .document(trimmedUid)
+            for (sub in listOf("readings", "meters", "tariffs", "stats")) {
+                val docs = userRoot.collection(sub).get().await().documents
+                for (chunk in docs.chunked(400)) {
+                    val batch = firestore.batch()
+                    chunk.forEach { doc -> batch.delete(doc.reference) }
+                    batch.commit().await()
+                }
+            }
+            userRoot.delete().await()
+            Result.success(Unit)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     private suspend fun syncUserProfileDoc(userRoot: DocumentReference, uid: String, appVersion: String, nowMs: Long) {
         val existingCreatedAt =
             runCatching { userRoot.get().await().getTimestamp("createdAt") }.getOrNull()

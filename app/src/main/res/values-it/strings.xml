@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">Notte / Fuori punta</string>
     <string name="tariff_line_solar_export">Credito scambio solare</string>
     <string name="tariff_line_overflow_tier">Scaglione extra</string>
+
+    <!-- Privacy, eliminazione account e accessibilità -->
+    <string name="action_close">Chiudi</string>
+    <string name="settings_privacy_title">Privacy e dati account</string>
+    <string name="settings_privacy_subtitle">OCR offline da fotocamera, prove fotografiche locali e controlli sync Play</string>
+    <string name="settings_privacy_policy_btn">Informativa sulla privacy</string>
+    <string name="settings_privacy_dialog_title">Informativa sulla privacy di MeterLens</string>
+    <string name="settings_privacy_dialog_body">Letture, tariffe e prove fotografiche con marca temporale sono salvate localmente sul dispositivo. I fotogrammi della fotocamera per l\'OCR sono elaborati solo sul dispositivo e mai caricati. La versione FOSS non include permessi di rete, analisi o Firebase. Nella versione Play, l\'accesso opzionale con Google sincronizza solo i metadati di contatori, letture e tariffe nel tuo percorso privato (mai le foto).</string>
+    <string name="settings_privacy_open_web_btn">Apri informativa completa</string>
+    <string name="settings_delete_portal_btn">Portale eliminazione account</string>
+    <string name="settings_delete_account_btn">Elimina account</string>
+    <string name="settings_delete_account_dialog_title">Eliminare l\'account cloud?</string>
+    <string name="settings_delete_account_dialog_body">Questa azione elimina definitivamente contatori, letture e tariffe sincronizzati nel cloud sotto /tenants/%1$s/users/{uid} e rimuove il tuo account di autenticazione. Le letture locali su questo dispositivo restano salvo eliminazione separata.</string>
+    <string name="settings_delete_account_confirm_btn">Elimina account</string>
+    <string name="dialog_digits_decrease_cd">Riduci cifre totali</string>
+    <string name="dialog_digits_increase_cd">Aumenta cifre totali</string>
+    <string name="dialog_decimals_decrease_cd">Riduci cifre decimali</string>
+    <string name="dialog_decimals_increase_cd">Aumenta cifre decimali</string>
+    <string name="dialog_cycle_day_decrease_cd">Riduci giorno di reset del ciclo</string>
+    <string name="dialog_cycle_day_increase_cd">Aumenta giorno di reset del ciclo</string>
+    <string name="msg_account_deleted">Account cloud e dati sincronizzati eliminati.</string>
+    <string name="msg_account_delete_failed_format">Eliminazione account non riuscita: %1$s</string>
+    <string name="msg_sign_out_failed_format">Disconnessione non riuscita: %1$s</string>
+    <string name="msg_settings_update_failed_format">Aggiornamento impostazione non riuscito: %1$s</string>
+    <string name="msg_open_link_failed_format">Impossibile aprire il browser. Visita: %1$s</string>
+    <string name="msg_recent_login_required">Accesso recente richiesto. Esci e accedi di nuovo prima di riprovare.</string>
 </resources>

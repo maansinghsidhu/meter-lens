@@ -9,8 +9,10 @@ import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
 import com.google.firebase.auth.GoogleAuthProvider
 import io.appfactory.meterlens.BuildConfig
+import io.appfactory.meterlens.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -128,5 +130,36 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
             }
         }
         _accountState.value = AccountState.SignedOut
+    }
+
+    override suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): Result<Unit> {
+        val current = _accountState.value as? AccountState.SignedIn
+        if (isRobolectric || !isFirebaseConfigured || current?.isPreviewSession == true) {
+            if (current != null) {
+                beforeAuthDelete(current.uid).onFailure { return Result.failure(it) }
+            }
+            _accountState.value = AccountState.SignedOut
+            return Result.success(Unit)
+        }
+
+        return runCatching {
+            val auth = tenantAuth()
+            val user = auth.currentUser
+            val targetUid = user?.uid ?: current?.uid
+            if (targetUid != null) {
+                beforeAuthDelete(targetUid).getOrThrow()
+            }
+            user?.delete()?.await()
+            _accountState.value = AccountState.SignedOut
+        }.recoverCatching { err ->
+            if (err is CancellationException) throw err
+            if (err is FirebaseAuthRecentLoginRequiredException) {
+                throw IllegalStateException(
+                    AppLocaleManager.wrapContext(context).getString(R.string.msg_recent_login_required),
+                    err,
+                )
+            }
+            throw err
+        }
     }
 }

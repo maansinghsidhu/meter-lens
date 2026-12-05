@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">夜間 / オフピーク</string>
     <string name="tariff_line_solar_export">太陽光売電クレジット</string>
     <string name="tariff_line_overflow_tier">超過段階</string>
+
+    <!-- プライバシー・アカウント削除・アクセシビリティ -->
+    <string name="action_close">閉じる</string>
+    <string name="settings_privacy_title">プライバシーとアカウントデータ</string>
+    <string name="settings_privacy_subtitle">オフラインカメラOCR、ローカル写真証跡、任意のPlay同期設定</string>
+    <string name="settings_privacy_policy_btn">プライバシーポリシー</string>
+    <string name="settings_privacy_dialog_title">MeterLens プライバシーポリシー</string>
+    <string name="settings_privacy_dialog_body">検針値、料金プラン、タイムスタンプ付き写真証跡はお使いの端末にローカル保存されます。OCR用カメラ画像は端末内のみで処理され、外部にアップロードされません。FOSS版にはネットワーク権限、解析ツール、Firebaseは含まれません。Play版では任意のGoogleサインインにより、メーター・検針値・料金プランのメタデータのみが専用パスへ同期されます（写真は同期されません）。</string>
+    <string name="settings_privacy_open_web_btn">完全なプライバシーポリシーを開く</string>
+    <string name="settings_delete_portal_btn">アカウント削除ポータル</string>
+    <string name="settings_delete_account_btn">アカウントを削除</string>
+    <string name="settings_delete_account_dialog_title">クラウドアカウントを削除しますか？</string>
+    <string name="settings_delete_account_dialog_body">/tenants/%1$s/users/{uid} 配下に同期されたメーター、検針値、料金プランおよび認証アカウントを完全に削除します。この端末に保存されているローカル検針値は別途削除しない限り保持されます。</string>
+    <string name="settings_delete_account_confirm_btn">アカウントを削除</string>
+    <string name="dialog_digits_decrease_cd">合計桁数を減らす</string>
+    <string name="dialog_digits_increase_cd">合計桁数を増やす</string>
+    <string name="dialog_decimals_decrease_cd">小数桁数を減らす</string>
+    <string name="dialog_decimals_increase_cd">小数桁数を増やす</string>
+    <string name="dialog_cycle_day_decrease_cd">請求サイクル開始日を減らす</string>
+    <string name="dialog_cycle_day_increase_cd">請求サイクル開始日を増やす</string>
+    <string name="msg_account_deleted">クラウドアカウントと同期データを削除しました。</string>
+    <string name="msg_account_delete_failed_format">アカウント削除に失敗しました: %1$s</string>
+    <string name="msg_sign_out_failed_format">サインアウトに失敗しました: %1$s</string>
+    <string name="msg_settings_update_failed_format">設定の更新に失敗しました: %1$s</string>
+    <string name="msg_open_link_failed_format">ブラウザーを開けませんでした。アクセス先: %1$s</string>
+    <string name="msg_recent_login_required">最近のサインインが必要です。一度サインアウトして再サインインしてからお試しください。</string>
 </resources>

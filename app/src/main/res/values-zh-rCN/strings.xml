@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">夜间 / 谷时</string>
     <string name="tariff_line_solar_export">光伏上网补贴</string>
     <string name="tariff_line_overflow_tier">超额阶梯</string>
+
+    <!-- 隐私政策、账号删除与无障碍 -->
+    <string name="action_close">关闭</string>
+    <string name="settings_privacy_title">隐私与账号数据</string>
+    <string name="settings_privacy_subtitle">离线相机 OCR、本地照片凭证与可选 Play 同步控制</string>
+    <string name="settings_privacy_policy_btn">隐私政策</string>
+    <string name="settings_privacy_dialog_title">MeterLens 隐私政策</string>
+    <string name="settings_privacy_dialog_body">表计读数、电价方案和带时间戳的照片凭证均存储在您的本地设备上。用于 OCR 的相机画面仅在设备端处理，绝不上传。FOSS 版本不包含网络权限、统计分析或 Firebase。在 Play 版本中，可选的 Google 登录仅在您的私有租户路径下同步表计、读数和电价元数据（绝不同步照片）。</string>
+    <string name="settings_privacy_open_web_btn">打开完整隐私政策</string>
+    <string name="settings_delete_portal_btn">账号删除门户</string>
+    <string name="settings_delete_account_btn">删除账号</string>
+    <string name="settings_delete_account_dialog_title">删除云端账号？</string>
+    <string name="settings_delete_account_dialog_body">这将永久删除 /tenants/%1$s/users/{uid} 下已同步的云端表计、读数和电价方案，并移除您的认证账号。除非单独删除，否则保存在本设备上的本地读数仍会保留。</string>
+    <string name="settings_delete_account_confirm_btn">删除账号</string>
+    <string name="dialog_digits_decrease_cd">减少总位数</string>
+    <string name="dialog_digits_increase_cd">增加总位数</string>
+    <string name="dialog_decimals_decrease_cd">减少小数位数</string>
+    <string name="dialog_decimals_increase_cd">增加小数位数</string>
+    <string name="dialog_cycle_day_decrease_cd">减少账单周期重置日</string>
+    <string name="dialog_cycle_day_increase_cd">增加账单周期重置日</string>
+    <string name="msg_account_deleted">已删除云端账号及同步数据。</string>
+    <string name="msg_account_delete_failed_format">删除账号失败：%1$s</string>
+    <string name="msg_sign_out_failed_format">退出登录失败：%1$s</string>
+    <string name="msg_settings_update_failed_format">更新设置失败：%1$s</string>
+    <string name="msg_open_link_failed_format">无法打开浏览器。请访问：%1$s</string>
+    <string name="msg_recent_login_required">需要近期登录验证。请先退出并重新登录，然后再试一次。</string>
 </resources>

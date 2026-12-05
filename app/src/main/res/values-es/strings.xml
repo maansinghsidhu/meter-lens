@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">Noche / Valle</string>
     <string name="tariff_line_solar_export">Crédito de exportación solar</string>
     <string name="tariff_line_overflow_tier">Tramo excedente</string>
+
+    <!-- Privacidad, eliminación de cuenta y accesibilidad -->
+    <string name="action_close">Cerrar</string>
+    <string name="settings_privacy_title">Privacidad y datos de la cuenta</string>
+    <string name="settings_privacy_subtitle">OCR sin conexión, pruebas fotográficas locales y controles opcionales de sincronización</string>
+    <string name="settings_privacy_policy_btn">Política de privacidad</string>
+    <string name="settings_privacy_dialog_title">Política de privacidad de MedidorLens</string>
+    <string name="settings_privacy_dialog_body">Las lecturas, tarifas y fotos de comprobación se guardan localmente en tu dispositivo. Los fotogramas de cámara para OCR se procesan estrictamente en el dispositivo y nunca se suben. La versión FOSS no tiene permisos de red, analíticas ni Firebase. En la versión Play, el inicio de sesión opcional con Google sincroniza solo metadatos de contadores, lecturas y tarifas en tu ruta privada (nunca fotos).</string>
+    <string name="settings_privacy_open_web_btn">Abrir política de privacidad completa</string>
+    <string name="settings_delete_portal_btn">Portal de eliminación de cuenta</string>
+    <string name="settings_delete_account_btn">Eliminar cuenta</string>
+    <string name="settings_delete_account_dialog_title">¿Eliminar cuenta en la nube?</string>
+    <string name="settings_delete_account_dialog_body">Esto elimina permanentemente tus contadores, lecturas y tarifas sincronizados en /tenants/%1$s/users/{uid} y borra tu cuenta de autenticación. Las lecturas locales en este dispositivo permanecen salvo que las borres por separado.</string>
+    <string name="settings_delete_account_confirm_btn">Eliminar cuenta</string>
+    <string name="dialog_digits_decrease_cd">Reducir dígitos totales</string>
+    <string name="dialog_digits_increase_cd">Aumentar dígitos totales</string>
+    <string name="dialog_decimals_decrease_cd">Reducir decimales</string>
+    <string name="dialog_decimals_increase_cd">Aumentar decimales</string>
+    <string name="dialog_cycle_day_decrease_cd">Reducir día de reinicio del ciclo</string>
+    <string name="dialog_cycle_day_increase_cd">Aumentar día de reinicio del ciclo</string>
+    <string name="msg_account_deleted">Cuenta en la nube y datos sincronizados eliminados.</string>
+    <string name="msg_account_delete_failed_format">Error al eliminar la cuenta: %1$s</string>
+    <string name="msg_sign_out_failed_format">Error al cerrar sesión: %1$s</string>
+    <string name="msg_settings_update_failed_format">Error al actualizar ajuste: %1$s</string>
+    <string name="msg_open_link_failed_format">No se pudo abrir el navegador. Visita: %1$s</string>
+    <string name="msg_recent_login_required">Se requiere inicio de sesión reciente. Cierra sesión, vuelve a entrar e inténtalo de nuevo.</string>
 </resources>

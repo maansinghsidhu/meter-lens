@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">Gece / Düşük Tarife</string>
     <string name="tariff_line_solar_export">Güneş Veriş Kredisi</string>
     <string name="tariff_line_overflow_tier">Aşım Kademesi</string>
+
+    <!-- Gizlilik, Hesap Silme ve Erişilebilirlik -->
+    <string name="action_close">Kapat</string>
+    <string name="settings_privacy_title">Gizlilik ve Hesap Verileri</string>
+    <string name="settings_privacy_subtitle">Çevrimdışı kamera OCR, yerel fotoğraf kanıtları ve isteğe bağlı Play eşitleme</string>
+    <string name="settings_privacy_policy_btn">Gizlilik Politikası</string>
+    <string name="settings_privacy_dialog_title">MeterLens Gizlilik Politikası</string>
+    <string name="settings_privacy_dialog_body">Sayaç okumaları, tarifeler ve zaman damgalı fotoğraf kanıtları cihazınızda yerel olarak saklanır. OCR kamera kareleri yalnızca cihazda işlenir ve asla yüklenmez. FOSS derlemesi ağ izni, analiz veya Firebase içermez. Play derlemesinde isteğe bağlı Google oturumu, yalnızca özel kiracı yolunuz altında sayaç, okuma ve tarife üst verilerini eşitler (fotoğraflar asla yüklenmez).</string>
+    <string name="settings_privacy_open_web_btn">Tam Gizlilik Politikasını Aç</string>
+    <string name="settings_delete_portal_btn">Hesap Silme Portalı</string>
+    <string name="settings_delete_account_btn">Hesabı Sil</string>
+    <string name="settings_delete_account_dialog_title">Bulut Hesabı Silinsin mi?</string>
+    <string name="settings_delete_account_dialog_body">Bu işlem /tenants/%1$s/users/{uid} altında eşitlenen sayaçlarınızı, okumalarınızı ve tarifelerinizi kalıcı olarak siler ve kimlik doğrulama hesabınızı kaldırır. Bu cihazdaki yerel okumalar ayrıca silinmedikçe kalır.</string>
+    <string name="settings_delete_account_confirm_btn">Hesabı Sil</string>
+    <string name="dialog_digits_decrease_cd">Toplam basamak sayısını azalt</string>
+    <string name="dialog_digits_increase_cd">Toplam basamak sayısını artır</string>
+    <string name="dialog_decimals_decrease_cd">Ondalık basamak sayısını azalt</string>
+    <string name="dialog_decimals_increase_cd">Ondalık basamak sayısını artır</string>
+    <string name="dialog_cycle_day_decrease_cd">Fatura dönemi sıfırlama gününü azalt</string>
+    <string name="dialog_cycle_day_increase_cd">Fatura dönemi sıfırlama gününü artır</string>
+    <string name="msg_account_deleted">Bulut hesabı ve eşitlenen veriler silindi.</string>
+    <string name="msg_account_delete_failed_format">Hesap silinemedi: %1$s</string>
+    <string name="msg_sign_out_failed_format">Çıkış yapılamadı: %1$s</string>
+    <string name="msg_settings_update_failed_format">Ayar güncellenemedi: %1$s</string>
+    <string name="msg_open_link_failed_format">Tarayıcı açılamadı. Ziyaret edin: %1$s</string>
+    <string name="msg_recent_login_required">Yakın zamanda oturum açma gerekli. Çıkış yapıp yeniden giriş yaptıktan sonra tekrar deneyin.</string>
 </resources>

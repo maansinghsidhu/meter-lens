@@ -4,9 +4,11 @@ import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
@@ -27,15 +29,18 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +57,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -69,12 +75,18 @@ import io.appfactory.meterlens.platform.TenantConfig
 import io.appfactory.meterlens.ui.components.SwissHairlineCard
 import io.appfactory.meterlens.ui.viewmodel.MeterLensUiState
 
+private const val PRIVACY_POLICY_URL =
+    "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#meter-lens"
+private const val DELETE_ACCOUNT_PORTAL_URL =
+    "https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#meter-lens"
+
 @Composable
 fun SettingsScreen(
     state: MeterLensUiState,
     onSetTier: (AppTier) -> Unit,
     onSignIn: (Activity?) -> Unit,
     onSignOut: () -> Unit,
+    onDeleteAccount: () -> Unit,
     onSyncCloud: () -> Unit,
     onUpdateReminder: (Boolean, Int, Int) -> Unit,
     onSendTestReminder: () -> Unit,
@@ -86,68 +98,120 @@ fun SettingsScreen(
     onThemeChange: (ThemeMode) -> Unit,
     onDynamicColorChange: (Boolean) -> Unit,
     onCurrencyChange: (String) -> Unit,
+    onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val activity = context.findActivity()
     var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
+    var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
+    var showDeleteAccountDialog by rememberSaveable { mutableStateOf(false) }
 
-    val notifPermissionLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) onSendTestReminder()
-        }
-    val importCsvLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) onImportCsv(uri)
-        }
-    val exportCsvLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
-            if (uri != null) onExportCsv(uri)
-        }
-    val exportJsonLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-            if (uri != null) onExportJson(uri)
-        }
-    val restoreJsonLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) onRestoreJson(uri)
-        }
+    val launchers =
+        rememberSettingsLaunchers(
+            onSendTestReminder = onSendTestReminder,
+            onImportCsv = onImportCsv,
+            onExportCsv = onExportCsv,
+            onExportJson = onExportJson,
+            onRestoreJson = onRestoreJson,
+        )
 
+    SettingsBodyList(
+        state = state,
+        activity = activity,
+        context = context,
+        launchers = launchers,
+        onSetTier = onSetTier,
+        onSignIn = onSignIn,
+        onSignOut = onSignOut,
+        onSyncCloud = onSyncCloud,
+        onUpdateReminder = onUpdateReminder,
+        onSendTestReminder = onSendTestReminder,
+        onLoadSampleHome = onLoadSampleHome,
+        onThemeChange = onThemeChange,
+        onDynamicColorChange = onDynamicColorChange,
+        onCurrencyChange = onCurrencyChange,
+        onShowMessage = onShowMessage,
+        onOpenLanguagePicker = { showLanguageDialog = true },
+        onOpenPrivacyDialog = { showPrivacyDialog = true },
+        onRequestDeleteAccount = { showDeleteAccountDialog = true },
+        modifier = modifier,
+    )
+
+    SettingsDialogsHost(
+        showLanguageDialog = showLanguageDialog,
+        showPrivacyDialog = showPrivacyDialog,
+        showDeleteAccountDialog = showDeleteAccountDialog,
+        isCloudSyncSupported = state.isCloudSyncSupported,
+        onDismissLanguage = { showLanguageDialog = false },
+        onDismissPrivacy = { showPrivacyDialog = false },
+        onDismissDeleteAccount = { showDeleteAccountDialog = false },
+        onConfirmDeleteAccount = {
+            showDeleteAccountDialog = false
+            onDeleteAccount()
+        },
+        onOpenWebPolicy = { openExternalUrl(context, PRIVACY_POLICY_URL, onShowMessage) },
+        onOpenDeletePortal = { openExternalUrl(context, DELETE_ACCOUNT_PORTAL_URL, onShowMessage) },
+    )
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun SettingsBodyList(
+    state: MeterLensUiState,
+    activity: Activity?,
+    context: Context,
+    launchers: SettingsActivityLaunchers,
+    onSetTier: (AppTier) -> Unit,
+    onSignIn: (Activity?) -> Unit,
+    onSignOut: () -> Unit,
+    onSyncCloud: () -> Unit,
+    onUpdateReminder: (Boolean, Int, Int) -> Unit,
+    onSendTestReminder: () -> Unit,
+    onLoadSampleHome: () -> Unit,
+    onThemeChange: (ThemeMode) -> Unit,
+    onDynamicColorChange: (Boolean) -> Unit,
+    onCurrencyChange: (String) -> Unit,
+    onShowMessage: (String) -> Unit,
+    onOpenLanguagePicker: () -> Unit,
+    onOpenPrivacyDialog: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().testTag("settings_list"),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
             item { TierSwitcherCard(state = state, onSetTier = onSetTier) }
         }
-        item { AccountAndTenantCard(state, { onSignIn(activity) }, onSignOut, onSyncCloud) }
+        item {
+            AccountAndTenantCard(
+                state = state,
+                onSignIn = { onSignIn(activity) },
+                onSignOut = onSignOut,
+                onSyncCloud = onSyncCloud,
+                onRequestDeleteAccount = onRequestDeleteAccount,
+            )
+        }
         item {
             ReminderSettingsCard(
                 state = state,
                 onUpdateReminder = onUpdateReminder,
-                onTestReminder = {
-                    val hasPerm = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-                        PackageManager.PERMISSION_GRANTED
-                    if (hasPerm) {
-                        onSendTestReminder()
-                    } else {
-                        notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    }
-                },
+                onTestReminder = { triggerTestReminder(context, launchers, onSendTestReminder) },
             )
         }
         item {
             DataPortabilityCard(
-                onImportCsv = { importCsvLauncher.launch(arrayOf("text/*", "application/csv")) },
-                onExportCsv = { exportCsvLauncher.launch("meterlens-readings.csv") },
-                onExportJson = { exportJsonLauncher.launch("meterlens-backup.json") },
-                onRestoreJson = { restoreJsonLauncher.launch(arrayOf("application/json", "text/*")) },
+                onImportCsv = { launchers.importCsv.launch(arrayOf("text/*", "application/csv")) },
+                onExportCsv = { launchers.exportCsv.launch("meterlens-readings.csv") },
+                onExportJson = { launchers.exportJson.launch("meterlens-backup.json") },
+                onRestoreJson = { launchers.restoreJson.launch(arrayOf("application/json", "text/*")) },
                 onLoadSampleHome = onLoadSampleHome,
             )
         }
-        item { LanguageSettingsCard(onOpenLanguagePicker = { showLanguageDialog = true }) }
+        item { LanguageSettingsCard(onOpenLanguagePicker = onOpenLanguagePicker) }
         item {
             AppearanceSettingsCard(
                 state = state,
@@ -156,11 +220,102 @@ fun SettingsScreen(
                 onCurrencyChange = onCurrencyChange,
             )
         }
+        item {
+            PrivacyPolicyCard(
+                isCloudSyncSupported = state.isCloudSyncSupported,
+                onOpenPrivacyDialog = onOpenPrivacyDialog,
+                onOpenDeletePortal = { openExternalUrl(context, DELETE_ACCOUNT_PORTAL_URL, onShowMessage) },
+            )
+        }
     }
+}
 
+@Suppress("LongParameterList")
+@Composable
+private fun SettingsDialogsHost(
+    showLanguageDialog: Boolean,
+    showPrivacyDialog: Boolean,
+    showDeleteAccountDialog: Boolean,
+    isCloudSyncSupported: Boolean,
+    onDismissLanguage: () -> Unit,
+    onDismissPrivacy: () -> Unit,
+    onDismissDeleteAccount: () -> Unit,
+    onConfirmDeleteAccount: () -> Unit,
+    onOpenWebPolicy: () -> Unit,
+    onOpenDeletePortal: () -> Unit,
+) {
     if (showLanguageDialog) {
-        LanguagePickerDialog(onDismiss = { showLanguageDialog = false })
+        LanguagePickerDialog(onDismiss = onDismissLanguage)
     }
+    if (showPrivacyDialog) {
+        PrivacyPolicyDialog(
+            isCloudSyncSupported = isCloudSyncSupported,
+            onOpenWebPolicy = onOpenWebPolicy,
+            onOpenDeletePortal = onOpenDeletePortal,
+            onDismiss = onDismissPrivacy,
+        )
+    }
+    if (showDeleteAccountDialog) {
+        DeleteAccountConfirmationDialog(
+            onConfirmDelete = onConfirmDeleteAccount,
+            onOpenDeletePortal = onOpenDeletePortal,
+            onDismiss = onDismissDeleteAccount,
+        )
+    }
+}
+
+private fun triggerTestReminder(
+    context: Context,
+    launchers: SettingsActivityLaunchers,
+    onSendTestReminder: () -> Unit,
+) {
+    val hasPerm = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+        PackageManager.PERMISSION_GRANTED
+    if (hasPerm) {
+        onSendTestReminder()
+    } else {
+        launchers.notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+}
+
+private class SettingsActivityLaunchers(
+    val notifPermission: ManagedActivityResultLauncher<String, Boolean>,
+    val importCsv: ManagedActivityResultLauncher<Array<String>, Uri?>,
+    val exportCsv: ManagedActivityResultLauncher<String, Uri?>,
+    val exportJson: ManagedActivityResultLauncher<String, Uri?>,
+    val restoreJson: ManagedActivityResultLauncher<Array<String>, Uri?>,
+)
+
+@Composable
+private fun rememberSettingsLaunchers(
+    onSendTestReminder: () -> Unit,
+    onImportCsv: (Uri) -> Unit,
+    onExportCsv: (Uri) -> Unit,
+    onExportJson: (Uri) -> Unit,
+    onRestoreJson: (Uri) -> Unit,
+): SettingsActivityLaunchers {
+    val notif =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) onSendTestReminder()
+        }
+    val importCsv =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) onImportCsv(uri)
+        }
+    val exportCsv =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+            if (uri != null) onExportCsv(uri)
+        }
+    val exportJson =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            if (uri != null) onExportJson(uri)
+        }
+    val restoreJson =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) onRestoreJson(uri)
+        }
+    return SettingsActivityLaunchers(notif, importCsv, exportCsv, exportJson, restoreJson)
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -202,13 +357,13 @@ private fun TierSwitcherCard(state: MeterLensUiState, onSetTier: (AppTier) -> Un
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AccountAndTenantCard(
     state: MeterLensUiState,
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
     onSyncCloud: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
 ) {
     SwissHairlineCard {
         Column(
@@ -233,57 +388,13 @@ private fun AccountAndTenantCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                when (val acct = state.accountState) {
-                    is AccountState.SignedOut -> {
-                        Text(
-                            text = stringResource(R.string.settings_dist_play_note, TenantConfig.APP_TENANT_ID),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        OutlinedButton(onClick = onSignIn) {
-                            Text(stringResource(R.string.settings_sign_in_google_btn))
-                        }
-                    }
-                    is AccountState.SignedIn -> {
-                        Text(
-                            text = stringResource(R.string.settings_account_format, acct.displayName, acct.provider),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            Button(
-                                onClick = onSyncCloud,
-                                enabled = !state.isSyncing,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.CloudSync,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    stringResource(
-                                        if (state.isSyncing) {
-                                            R.string.settings_syncing_btn
-                                        } else {
-                                            R.string.settings_sync_tenant_btn
-                                        },
-                                    ),
-                                )
-                            }
-                            TextButton(onClick = onSignOut) { Text(stringResource(R.string.settings_sign_out_btn)) }
-                        }
-                    }
-                }
-                if (state.settings.lastCloudSyncSummary.isNotBlank()) {
-                    Text(
-                        text = state.settings.lastCloudSyncSummary,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
+                PlayAccountSection(
+                    state = state,
+                    onSignIn = onSignIn,
+                    onSignOut = onSignOut,
+                    onSyncCloud = onSyncCloud,
+                    onRequestDeleteAccount = onRequestDeleteAccount,
+                )
             }
         }
     }
@@ -291,25 +402,90 @@ private fun AccountAndTenantCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
+private fun PlayAccountSection(
+    state: MeterLensUiState,
+    onSignIn: () -> Unit,
+    onSignOut: () -> Unit,
+    onSyncCloud: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
+) {
+    when (val acct = state.accountState) {
+        is AccountState.SignedOut -> {
+            Text(
+                text = stringResource(R.string.settings_dist_play_note, TenantConfig.APP_TENANT_ID),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedButton(onClick = onSignIn) {
+                Text(stringResource(R.string.settings_sign_in_google_btn))
+            }
+        }
+        is AccountState.SignedIn -> {
+            Text(
+                text = stringResource(R.string.settings_account_format, acct.displayName, acct.provider),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Button(onClick = onSyncCloud, enabled = !state.isSyncing) {
+                    Icon(Icons.Default.CloudSync, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        stringResource(
+                            if (state.isSyncing) R.string.settings_syncing_btn else R.string.settings_sync_tenant_btn,
+                        ),
+                    )
+                }
+                TextButton(onClick = onSignOut, enabled = !state.isSyncing) {
+                    Text(stringResource(R.string.settings_sign_out_btn))
+                }
+                TextButton(
+                    onClick = onRequestDeleteAccount,
+                    enabled = !state.isSyncing,
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) {
+                    Text(stringResource(R.string.settings_delete_account_btn))
+                }
+            }
+        }
+    }
+    if (state.settings.lastCloudSyncSummary.isNotBlank()) {
+        Text(
+            text = state.settings.lastCloudSyncSummary,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.primary,
+        )
+    }
+}
+
+@Composable
 private fun ReminderSettingsCard(
     state: MeterLensUiState,
     onUpdateReminder: (Boolean, Int, Int) -> Unit,
     onTestReminder: () -> Unit,
 ) {
     val s = state.settings
-    val decreaseCd = stringResource(R.string.settings_decrease_day_cd)
-    val increaseCd = stringResource(R.string.settings_increase_day_cd)
     SwissHairlineCard {
         Column(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .toggleable(
+                        value = s.reminderEnabled,
+                        role = Role.Switch,
+                        onValueChange = { onUpdateReminder(it, s.reminderDayOfMonth, s.reminderHour) },
+                    ),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                     Text(stringResource(R.string.settings_reminder_title), style = MaterialTheme.typography.titleMedium)
                     Text(
                         text = stringResource(R.string.settings_reminder_subtitle),
@@ -317,59 +493,62 @@ private fun ReminderSettingsCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Switch(
-                    checked = s.reminderEnabled,
-                    onCheckedChange = { onUpdateReminder(it, s.reminderDayOfMonth, s.reminderHour) },
-                )
+                Switch(checked = s.reminderEnabled, onCheckedChange = null)
             }
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ReminderCycleDayRow(
+                reminderDayOfMonth = s.reminderDayOfMonth,
+                onStepDay = { delta ->
+                    onUpdateReminder(
+                        s.reminderEnabled,
+                        (s.reminderDayOfMonth + delta).coerceIn(1, 28),
+                        s.reminderHour,
+                    )
+                },
+                onTestReminder = onTestReminder,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ReminderCycleDayRow(reminderDayOfMonth: Int, onStepDay: (Int) -> Unit, onTestReminder: () -> Unit) {
+    val decreaseCd = stringResource(R.string.settings_decrease_day_cd)
+    val increaseCd = stringResource(R.string.settings_increase_day_cd)
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.settings_cycle_day_format, reminderDayOfMonth),
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.align(Alignment.CenterVertically),
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(
+                onClick = { onStepDay(-1) },
+                modifier =
+                Modifier
+                    .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                    .semantics { contentDescription = decreaseCd },
             ) {
-                Text(
-                    text = stringResource(R.string.settings_cycle_day_format, s.reminderDayOfMonth),
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.align(Alignment.CenterVertically),
-                )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(
-                        onClick = {
-                            onUpdateReminder(
-                                s.reminderEnabled,
-                                (s.reminderDayOfMonth - 1).coerceIn(1, 28),
-                                s.reminderHour,
-                            )
-                        },
-                        modifier =
-                        Modifier
-                            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                            .semantics { contentDescription = decreaseCd },
-                    ) {
-                        Text("-")
-                    }
-                    TextButton(
-                        onClick = {
-                            onUpdateReminder(
-                                s.reminderEnabled,
-                                (s.reminderDayOfMonth + 1).coerceIn(1, 28),
-                                s.reminderHour,
-                            )
-                        },
-                        modifier =
-                        Modifier
-                            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                            .semantics { contentDescription = increaseCd },
-                    ) {
-                        Text("+")
-                    }
-                }
-                OutlinedButton(onClick = onTestReminder) {
-                    Icon(Icons.Default.Notifications, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.settings_test_alert_btn))
-                }
+                Text("-")
             }
+            TextButton(
+                onClick = { onStepDay(1) },
+                modifier =
+                Modifier
+                    .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                    .semantics { contentDescription = increaseCd },
+            ) {
+                Text("+")
+            }
+        }
+        OutlinedButton(onClick = onTestReminder) {
+            Icon(Icons.Default.Notifications, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(stringResource(R.string.settings_test_alert_btn))
         }
     }
 }
@@ -531,12 +710,20 @@ private fun AppearanceSettingsCard(
                 }
             }
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .toggleable(
+                        value = state.settings.dynamicColor,
+                        role = Role.Switch,
+                        onValueChange = onDynamicColorChange,
+                    ),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
-                Switch(checked = state.settings.dynamicColor, onCheckedChange = onDynamicColorChange)
+                Switch(checked = state.settings.dynamicColor, onCheckedChange = null)
             }
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -551,6 +738,131 @@ private fun AppearanceSettingsCard(
                 }
             }
         }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PrivacyPolicyCard(
+    isCloudSyncSupported: Boolean,
+    onOpenPrivacyDialog: () -> Unit,
+    onOpenDeletePortal: () -> Unit,
+) {
+    SwissHairlineCard {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Default.PrivacyTip, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(stringResource(R.string.settings_privacy_title), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = stringResource(R.string.settings_privacy_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                OutlinedButton(onClick = onOpenPrivacyDialog) {
+                    Text(stringResource(R.string.settings_privacy_policy_btn))
+                }
+                if (isCloudSyncSupported) {
+                    TextButton(onClick = onOpenDeletePortal) {
+                        Text(stringResource(R.string.settings_delete_portal_btn))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PrivacyPolicyDialog(
+    isCloudSyncSupported: Boolean,
+    onOpenWebPolicy: () -> Unit,
+    onOpenDeletePortal: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_privacy_dialog_title)) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_privacy_dialog_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                OutlinedButton(onClick = onOpenWebPolicy, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.settings_privacy_open_web_btn))
+                }
+                if (isCloudSyncSupported) {
+                    TextButton(onClick = onOpenDeletePortal, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.settings_delete_portal_btn))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_close))
+            }
+        },
+    )
+}
+
+@Composable
+private fun DeleteAccountConfirmationDialog(
+    onConfirmDelete: () -> Unit,
+    onOpenDeletePortal: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_delete_account_dialog_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_delete_account_dialog_body, TenantConfig.APP_TENANT_ID),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                TextButton(onClick = onOpenDeletePortal) {
+                    Text(stringResource(R.string.settings_delete_portal_btn))
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirmDelete,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+            ) {
+                Text(stringResource(R.string.settings_delete_account_confirm_btn))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+private fun openExternalUrl(context: Context, url: String, onShowMessage: (String) -> Unit) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    runCatching {
+        context.startActivity(intent)
+    }.onFailure {
+        onShowMessage(context.getString(R.string.msg_open_link_failed_format, url))
     }
 }
 

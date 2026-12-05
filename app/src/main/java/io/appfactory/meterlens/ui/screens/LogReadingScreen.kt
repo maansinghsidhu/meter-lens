@@ -12,12 +12,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -46,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.appfactory.meterlens.R
@@ -126,11 +129,20 @@ private fun LogReadingFormContent(
     ) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var appliedInitialMeterId by rememberSaveable { mutableStateOf(initialMeterId) }
     var selectedMeterId by rememberSaveable {
         mutableStateOf(meters.firstOrNull { it.id == initialMeterId }?.id ?: meters.first().id)
     }
     LaunchedEffect(initialMeterId, meters) {
-        selectedMeterId = resolveLogMeterId(meters, initialMeterId, selectedMeterId)
+        if (initialMeterId != appliedInitialMeterId) {
+            appliedInitialMeterId = initialMeterId
+            if (initialMeterId != null && meters.any { it.id == initialMeterId }) {
+                selectedMeterId = initialMeterId
+            }
+        }
+        if (meters.none { it.id == selectedMeterId }) {
+            selectedMeterId = meters.firstOrNull { it.id == initialMeterId }?.id ?: meters.first().id
+        }
     }
 
     val activeMeter = meters.firstOrNull { it.id == selectedMeterId } ?: meters.first()
@@ -141,7 +153,9 @@ private fun LogReadingFormContent(
             if (uri != null) draft.attachedPhotoUriStr = uri.toString()
         }
     val haptic = LocalHapticFeedback.current
-    val accent = MeterLensPalette.utilityAccent(activeMeter.utilityType, LocalIsDarkTheme.current)
+    val isDark = LocalIsDarkTheme.current
+    val accent = MeterLensPalette.utilityAccent(activeMeter.utilityType, isDark)
+    val accentText = MeterLensPalette.utilityTextAccent(activeMeter.utilityType, isDark)
     val drumPreview =
         SevenSegmentAndDrumClassifier.formatValueForDisplay(
             value = parseValidReading(draft.valueText) ?: previousValue ?: 0.0,
@@ -156,6 +170,7 @@ private fun LogReadingFormContent(
             previousValue = previousValue,
             drumPreview = drumPreview,
             accent = accent,
+            accentText = accentText,
             draft = draft,
         ),
         actions = LogFormActions(
@@ -227,6 +242,7 @@ private data class LogFormViewBinding(
     val previousValue: Double?,
     val drumPreview: String,
     val accent: androidx.compose.ui.graphics.Color,
+    val accentText: androidx.compose.ui.graphics.Color,
     val draft: LogFormDraftState,
 )
 
@@ -248,7 +264,15 @@ private fun LogReadingBodyList(form: LogFormViewBinding, actions: LogFormActions
     ) {
         item { LogHeaderBar(onBack = actions.onBack, onOpenOcr = actions.onOpenOcrInstead) }
         item { LogMeterChipsRow(meters = form.meters, activeMeterId = form.activeMeter.id, actions.onSelectMeter) }
-        item { LogDrumPreviewCard(form.accent, form.drumPreview, form.activeMeter.unit.symbol, form.previousValue) }
+        item {
+            LogDrumPreviewCard(
+                accent = form.accent,
+                accentText = form.accentText,
+                drumPreview = form.drumPreview,
+                unitSymbol = form.activeMeter.unit.symbol,
+                previousValue = form.previousValue,
+            )
+        }
         item {
             LogInputFormCard(
                 activeMeter = form.activeMeter,
@@ -270,12 +294,6 @@ private fun LogReadingBodyList(form: LogFormViewBinding, actions: LogFormActions
             )
         }
     }
-}
-
-private fun resolveLogMeterId(meters: List<UtilityMeter>, initialMeterId: String?, currentId: String): String = when {
-    initialMeterId != null && meters.any { it.id == initialMeterId } -> initialMeterId
-    meters.any { it.id == currentId } -> currentId
-    else -> meters.first().id
 }
 
 private fun parseValidReading(raw: String): Double? =
@@ -334,6 +352,7 @@ private fun LogHeaderBar(onBack: () -> Unit, onOpenOcr: () -> Unit) {
 @Composable
 private fun LogDrumPreviewCard(
     accent: androidx.compose.ui.graphics.Color,
+    accentText: androidx.compose.ui.graphics.Color,
     drumPreview: String,
     unitSymbol: String,
     previousValue: Double?,
@@ -341,7 +360,7 @@ private fun LogDrumPreviewCard(
     SwissHairlineCard(accentStripeColor = accent) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.log_register_preview), style = MaterialTheme.typography.labelSmall)
-            RollingCounterDrum(formattedValue = drumPreview, accentColor = accent, unitLabel = unitSymbol)
+            RollingCounterDrum(formattedValue = drumPreview, accentColor = accentText, unitLabel = unitSymbol)
             if (previousValue != null) {
                 Text(
                     text = stringResource(R.string.log_previous_logged_format, previousValue.toString(), unitSymbol),
@@ -437,11 +456,19 @@ private fun LogInputFormCard(
 @Composable
 private fun LogRolloverToggleRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = onCheckedChange,
+            ),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
             Text(stringResource(R.string.log_rollover_title), style = MaterialTheme.typography.bodyMedium)
             Text(
                 text = stringResource(R.string.log_rollover_subtitle),
@@ -449,6 +476,6 @@ private fun LogRolloverToggleRow(checked: Boolean, onCheckedChange: (Boolean) ->
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(checked = checked, onCheckedChange = null)
     }
 }

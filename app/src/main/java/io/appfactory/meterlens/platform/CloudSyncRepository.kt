@@ -33,4 +33,6 @@ interface CloudSyncRepository {
         bundle: TenantSyncBundle,
         appVersion: String,
     ): Result<CloudSyncOutcome>
+
+    suspend fun deleteUserCloudData(uid: String): Result<Unit>
 }

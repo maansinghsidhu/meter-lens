@@ -27,4 +27,6 @@ interface AccountAuthRepository {
     suspend fun signIn(activity: Activity? = null): Result<AccountState.SignedIn>
 
     suspend fun signOut()
+
+    suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): Result<Unit>
 }

@@ -26,7 +26,20 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        parseIntent(intent)
+        if (savedInstanceState != null) {
+            savedInstanceState.getString(KEY_LAUNCH_DEST)?.let { name ->
+                runCatching { AppNavDestination.valueOf(name) }.getOrNull()?.let { launchDest = it }
+            }
+            sharedUri =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    savedInstanceState.getParcelable(KEY_SHARED_URI, Uri::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    savedInstanceState.getParcelable(KEY_SHARED_URI)
+                }
+        } else {
+            parseIntent(intent)
+        }
         setContent {
             AppRoot(
                 initialDestination = launchDest,
@@ -37,6 +50,12 @@ class MainActivity : ComponentActivity() {
                 },
             )
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_LAUNCH_DEST, launchDest.name)
+        outState.putParcelable(KEY_SHARED_URI, sharedUri)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -71,6 +90,8 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
+        private const val KEY_LAUNCH_DEST = "launch_dest"
+        private const val KEY_SHARED_URI = "shared_uri"
         const val ACTION_SCAN_OCR = "io.appfactory.meterlens.action.SCAN_OCR"
         const val ACTION_LOG_READING = "io.appfactory.meterlens.action.LOG_READING"
         const val ACTION_BILL_FORECAST = "io.appfactory.meterlens.action.BILL_FORECAST"

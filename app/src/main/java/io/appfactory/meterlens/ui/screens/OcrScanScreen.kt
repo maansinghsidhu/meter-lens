@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CameraAlt
@@ -107,14 +108,19 @@ fun OcrScanScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    var appliedInitialMeterId by rememberSaveable { mutableStateOf(initialMeterId) }
     var selectedMeterId by rememberSaveable {
         mutableStateOf(meters.firstOrNull { it.id == initialMeterId }?.id ?: meters.firstOrNull()?.id)
     }
     LaunchedEffect(initialMeterId, meters) {
-        if (initialMeterId != null && meters.any { it.id == initialMeterId }) {
-            selectedMeterId = initialMeterId
-        } else if (selectedMeterId == null || meters.none { it.id == selectedMeterId }) {
-            selectedMeterId = meters.firstOrNull()?.id
+        if (initialMeterId != appliedInitialMeterId) {
+            appliedInitialMeterId = initialMeterId
+            if (initialMeterId != null && meters.any { it.id == initialMeterId }) {
+                selectedMeterId = initialMeterId
+            }
+        }
+        if (selectedMeterId == null || meters.none { it.id == selectedMeterId }) {
+            selectedMeterId = meters.firstOrNull { it.id == initialMeterId }?.id ?: meters.firstOrNull()?.id
         }
     }
     val activeMeter = meters.firstOrNull { it.id == selectedMeterId } ?: meters.firstOrNull()
@@ -582,7 +588,10 @@ private fun OcrProGateView(
     onSwitchToManual: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
         IconButton(onClick = onBack) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
         }

@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">Nacht / NT</string>
     <string name="tariff_line_solar_export">Solareinspeisevergütung</string>
     <string name="tariff_line_overflow_tier">Überschreitungsstufe</string>
+
+    <!-- Datenschutz, Kontolöschung & Barrierefreiheit -->
+    <string name="action_close">Schließen</string>
+    <string name="settings_privacy_title">Datenschutz &amp; Kontodaten</string>
+    <string name="settings_privacy_subtitle">Offline-Kamera-OCR, lokale Fotonachweise und optionale Play-Sync-Steuerung</string>
+    <string name="settings_privacy_policy_btn">Datenschutzerklärung</string>
+    <string name="settings_privacy_dialog_title">MeterLens-Datenschutzerklärung</string>
+    <string name="settings_privacy_dialog_body">Zählerstände, Tarife und Fotonachweise mit Zeitstempel werden lokal auf Ihrem Gerät gespeichert. Kamerabilder für OCR werden ausschließlich lokal verarbeitet und nie hochgeladen. FOSS-Builds enthalten keine Netzwerkberechtigungen, Analysen oder Firebase. In Play-Builds synchronisiert die optionale Google-Anmeldung nur Zähler-, Ablesungs- und Tarif-Metadaten unter Ihrem privaten Mandantenpfad (niemals Fotos).</string>
+    <string name="settings_privacy_open_web_btn">Vollständige Datenschutzerklärung öffnen</string>
+    <string name="settings_delete_portal_btn">Portal zur Kontolöschung</string>
+    <string name="settings_delete_account_btn">Konto löschen</string>
+    <string name="settings_delete_account_dialog_title">Cloud-Konto löschen?</string>
+    <string name="settings_delete_account_dialog_body">Dadurch werden Ihre in der Cloud synchronisierten Zähler, Ablesungen und Tarife unter /tenants/%1$s/users/{uid} sowie Ihr Authentifizierungskonto dauerhaft gelöscht. Lokale Ablesungen auf diesem Gerät bleiben erhalten, sofern sie nicht separat gelöscht werden.</string>
+    <string name="settings_delete_account_confirm_btn">Konto löschen</string>
+    <string name="dialog_digits_decrease_cd">Gesamtstellen verringern</string>
+    <string name="dialog_digits_increase_cd">Gesamtstellen erhöhen</string>
+    <string name="dialog_decimals_decrease_cd">Nachkommastellen verringern</string>
+    <string name="dialog_decimals_increase_cd">Nachkommastellen erhöhen</string>
+    <string name="dialog_cycle_day_decrease_cd">Abrechnungs-Reset-Tag verringern</string>
+    <string name="dialog_cycle_day_increase_cd">Abrechnungs-Reset-Tag erhöhen</string>
+    <string name="msg_account_deleted">Cloud-Konto und synchronisierte Daten gelöscht.</string>
+    <string name="msg_account_delete_failed_format">Kontolöschung fehlgeschlagen: %1$s</string>
+    <string name="msg_sign_out_failed_format">Abmeldung fehlgeschlagen: %1$s</string>
+    <string name="msg_settings_update_failed_format">Einstellung konnte nicht aktualisiert werden: %1$s</string>
+    <string name="msg_open_link_failed_format">Browser konnte nicht geöffnet werden. Besuchen Sie: %1$s</string>
+    <string name="msg_recent_login_required">Erneute Anmeldung erforderlich. Melden Sie sich ab und wieder an und versuchen Sie es erneut.</string>
 </resources>

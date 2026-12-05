@@ -456,6 +456,7 @@ private fun AppScreenRouter(
                 onSetTier = mainVm::setPreviewTier,
                 onSignIn = mainVm::signIn,
                 onSignOut = mainVm::signOut,
+                onDeleteAccount = mainVm::deleteAccount,
                 onSyncCloud = mainVm::syncTenantCloud,
                 onUpdateReminder = mainVm::updateReminder,
                 onSendTestReminder = mainVm::sendTestReminder,
@@ -467,6 +468,7 @@ private fun AppScreenRouter(
                 onThemeChange = mainVm::updateThemeMode,
                 onDynamicColorChange = mainVm::updateDynamicColor,
                 onCurrencyChange = mainVm::updateCurrencyCode,
+                onShowMessage = mainVm::showMessage,
                 modifier = modifier,
             )
     }

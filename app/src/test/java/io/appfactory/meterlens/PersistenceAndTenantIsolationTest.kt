@@ -15,6 +15,7 @@ import io.appfactory.meterlens.data.local.MeterLensDatabase
 import io.appfactory.meterlens.data.local.MeterLensMapper
 import io.appfactory.meterlens.data.media.PhotoProofStore
 import io.appfactory.meterlens.data.preferences.UserPreferencesRepository
+import io.appfactory.meterlens.data.repository.MeterLensRepository
 import io.appfactory.meterlens.data.repository.MeterPortabilityService
 import io.appfactory.meterlens.domain.engine.ConsumptionAnalyticsEngine
 import io.appfactory.meterlens.domain.engine.JsonBackupCodec
@@ -85,6 +86,7 @@ class PersistenceAndTenantIsolationTest {
         val updatedMeter = meter.copy(name = "Updated Main Panel")
         meterDao.upsertMeters(listOf(MeterLensMapper.toEntity(updatedMeter)))
         assertEquals("Updated Main Panel", meterDao.getMetersSync().single().name)
+        assertEquals(meterReadings.size, readingDao.getReadingsForMeterSync(meter.id).size)
 
         meterDao.deleteMeterById(meter.id)
         assertTrue(meterDao.getMetersSync().isEmpty())
@@ -153,6 +155,98 @@ class PersistenceAndTenantIsolationTest {
 
         authRepo.signOut()
         assertEquals(AccountState.SignedOut, authRepo.accountState.value)
+
+        // Verify deleteAccount invokes cloud cleanup callback and transitions to SignedOut
+        authRepo.signIn(activity = null)
+        var cleanedUid: String? = null
+        val deleteResult =
+            authRepo.deleteAccount { uid ->
+                cleanedUid = uid
+                syncRepo.deleteUserCloudData(uid)
+            }
+        assertTrue(deleteResult.isSuccess)
+        assertTrue(!cleanedUid.isNullOrBlank())
+        assertEquals(AccountState.SignedOut, authRepo.accountState.value)
+    }
+
+    @Test
+    fun meterEditsDoubleSampleHomeAndPartialJsonRestorePreserveExistingReadings() = runTest {
+        val prefs = UserPreferencesRepository(context)
+        val proofStore = PhotoProofStore(context)
+        val repository = MeterLensRepository(context, database, prefs, proofStore)
+        val service = createPortabilityService(context, database)
+
+        repository.loadSampleHomeDataset()
+        val initialMeters = database.meterDao().getMetersSync()
+        val initialReadings = database.readingDao().getReadingsSync()
+        assertTrue(initialMeters.isNotEmpty() && initialReadings.isNotEmpty())
+
+        // Loading Sample Home a second time must not wipe readings via CASCADE
+        repository.loadSampleHomeDataset()
+        assertEquals(initialReadings.size, database.readingDao().getReadingsSync().size)
+
+        // Editing an existing meter via repository.saveMeter preserves all its readings
+        val targetMeter = MeterLensMapper.toDomain(initialMeters.first())
+        val targetReadingsCount = database.readingDao().getReadingsForMeterSync(targetMeter.id).size
+        assertTrue(targetReadingsCount > 0)
+        repository.saveMeter(targetMeter.copy(name = "Edited Main Panel"))
+        assertEquals(targetReadingsCount, database.readingDao().getReadingsForMeterSync(targetMeter.id).size)
+
+        // Restoring a partial JSON backup updating the meter without readings preserves existing readings
+        val partialJson = JsonBackupCodec.encode(
+            listOf(targetMeter.copy(name = "Restored Label")),
+            emptyList(),
+            emptyList(),
+        )
+        assertTrue(service.restoreJsonBackup(partialJson).isSuccess)
+        assertEquals("Restored Label", database.meterDao().getMetersSync().first { it.id == targetMeter.id }.name)
+        assertEquals(targetReadingsCount, database.readingDao().getReadingsForMeterSync(targetMeter.id).size)
+    }
+
+    @Test
+    fun restoreJsonBackup_clampsExtremeTimestampsAndClearsUntrustedProofPath() = runTest {
+        val dataset = SampleHomeGenerator.buildSampleDataset(nowMs = 1_777_000_000_000L)
+        val meter = dataset.meters.first()
+        val outsideFile = File(context.filesDir, "outside_secret.txt").apply { writeText("secret") }
+        try {
+            val craftedReading =
+                dataset.readings.first { it.meterId == meter.id }.copy(
+                    id = "r-crafted",
+                    recordedAtMs = Long.MAX_VALUE,
+                    createdAtMs = -9_999L,
+                    updatedAtMs = Long.MAX_VALUE,
+                    photoProofPath = outsideFile.absolutePath,
+                    photoCapturedAtMs = 1_777_000_000_000L,
+                    photoSha256 = "deadbeef",
+                )
+            val json = JsonBackupCodec.encode(listOf(meter), listOf(craftedReading), emptyList())
+            val service = createPortabilityService(context, database)
+            assertTrue(service.restoreJsonBackup(json).isSuccess)
+
+            val saved = database.readingDao().getReadingsSync().single { it.id == "r-crafted" }
+            assertEquals(4_102_444_800_000L, saved.recordedAtMs)
+            assertEquals(0L, saved.createdAtMs)
+            assertEquals(4_102_444_800_000L, saved.updatedAtMs)
+            assertEquals(null, saved.photoProofPath)
+            assertEquals(null, saved.photoCapturedAtMs)
+            assertEquals(null, saved.photoSha256)
+        } finally {
+            outsideFile.delete()
+        }
+    }
+
+    @Test
+    fun photoProofStore_blocksPathTraversalOutsideProofRoot() = runTest {
+        val store = PhotoProofStore(context)
+        val outsideFile = File(context.filesDir, "sandbox_keep.db").apply { writeText("important") }
+        val traversalPath = File(File(context.filesDir, "photo_proofs"), "../sandbox_keep.db").path
+        try {
+            store.deleteProof(outsideFile.absolutePath)
+            store.deleteProof(traversalPath)
+            assertTrue(outsideFile.exists())
+        } finally {
+            outsideFile.delete()
+        }
     }
 
     @Test

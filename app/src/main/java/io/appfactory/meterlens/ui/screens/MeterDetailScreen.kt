@@ -183,6 +183,7 @@ private fun MeterDetailBodyList(
     val meter = snapshot.meter
     val isDark = LocalIsDarkTheme.current
     val accent = MeterLensPalette.utilityAccent(meter.utilityType, isDark)
+    val accentText = MeterLensPalette.utilityTextAccent(meter.utilityType, isDark)
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -201,12 +202,13 @@ private fun MeterDetailBodyList(
             HeroMeterDrumCard(
                 snapshot = snapshot,
                 accent = accent,
+                accentText = accentText,
                 onLogReading = { onLogReading(meter.id) },
                 onScanOcr = { onScanOcr(meter.id) },
             )
         }
         item {
-            ConsumptionChartCard(snapshot, granularity, onGranularityChange, accent)
+            ConsumptionChartCard(snapshot, granularity, onGranularityChange, accentText)
         }
         item {
             ForecastAndDisputeCard(snapshot, currencyCode, tier) { onExportPdf(snapshot) }
@@ -259,6 +261,7 @@ private fun MeterDetailTopBar(meter: UtilityMeter, onBack: () -> Unit, onEdit: (
 private fun HeroMeterDrumCard(
     snapshot: MeterAnalyticsSnapshot,
     accent: androidx.compose.ui.graphics.Color,
+    accentText: androidx.compose.ui.graphics.Color,
     onLogReading: () -> Unit,
     onScanOcr: () -> Unit,
 ) {
@@ -283,7 +286,7 @@ private fun HeroMeterDrumCard(
             )
             RollingCounterDrum(
                 formattedValue = formatted,
-                accentColor = accent,
+                accentColor = accentText,
                 unitLabel = meter.unit.symbol,
             )
             snapshot.latestReading?.secondaryValue?.let { sec ->

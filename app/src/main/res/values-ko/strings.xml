@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">야간 / 경부하</string>
     <string name="tariff_line_solar_export">태양광 송전 크레딧</string>
     <string name="tariff_line_overflow_tier">초과 구간</string>
+
+    <!-- 개인정보 보호, 계정 삭제 및 접근성 -->
+    <string name="action_close">닫기</string>
+    <string name="settings_privacy_title">개인정보 및 계정 데이터</string>
+    <string name="settings_privacy_subtitle">오프라인 카메라 OCR, 로컬 사진 증빙 및 선택적 Play 동기화 제어</string>
+    <string name="settings_privacy_policy_btn">개인정보 처리방침</string>
+    <string name="settings_privacy_dialog_title">MeterLens 개인정보 처리방침</string>
+    <string name="settings_privacy_dialog_body">검침 값, 요금제 및 타임스탬프 사진 증빙은 기기에 로컬 저장됩니다. OCR용 카메라 프레임은 기기 내에서만 처리되며 업로드되지 않습니다. FOSS 빌드에는 네트워크 권한, 분석 도구 또는 Firebase가 포함되지 않습니다. Play 빌드에서 선택적 Google 로그인을 사용하면 계량기, 검침 및 요금제 메타데이터만 비공개 경로로 동기화됩니다(사진 제외).</string>
+    <string name="settings_privacy_open_web_btn">전체 개인정보 처리방침 열기</string>
+    <string name="settings_delete_portal_btn">계정 삭제 포털</string>
+    <string name="settings_delete_account_btn">계정 삭제</string>
+    <string name="settings_delete_account_dialog_title">클라우드 계정을 삭제할까요?</string>
+    <string name="settings_delete_account_dialog_body">/tenants/%1$s/users/{uid} 아래에 동기화된 계량기, 검침 기록, 요금제 및 인증 계정이 영구적으로 삭제됩니다. 이 기기에 저장된 로컬 기록은 별도로 삭제하지 않는 한 유지됩니다.</string>
+    <string name="settings_delete_account_confirm_btn">계정 삭제</string>
+    <string name="dialog_digits_decrease_cd">전체 자릿수 줄이기</string>
+    <string name="dialog_digits_increase_cd">전체 자릿수 늘리기</string>
+    <string name="dialog_decimals_decrease_cd">소수점 자릿수 줄이기</string>
+    <string name="dialog_decimals_increase_cd">소수점 자릿수 늘리기</string>
+    <string name="dialog_cycle_day_decrease_cd">청구 주기 초기화 일자 줄이기</string>
+    <string name="dialog_cycle_day_increase_cd">청구 주기 초기화 일자 늘리기</string>
+    <string name="msg_account_deleted">클라우드 계정과 동기화된 데이터를 삭제했습니다.</string>
+    <string name="msg_account_delete_failed_format">계정 삭제 실패: %1$s</string>
+    <string name="msg_sign_out_failed_format">로그아웃 실패: %1$s</string>
+    <string name="msg_settings_update_failed_format">설정 업데이트 실패: %1$s</string>
+    <string name="msg_open_link_failed_format">브라우저를 열 수 없습니다. 방문 주소: %1$s</string>
+    <string name="msg_recent_login_required">최근 로그인이 필요합니다. 로그아웃 후 다시 로그인한 다음 시도하세요.</string>
 </resources>

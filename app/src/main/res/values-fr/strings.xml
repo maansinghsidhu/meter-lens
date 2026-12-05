@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">Nuit / Heures Creuses</string>
     <string name="tariff_line_solar_export">Crédit d\'export solaire</string>
     <string name="tariff_line_overflow_tier">Tranche supérieure</string>
+
+    <!-- Confidentialité, suppression de compte et accessibilité -->
+    <string name="action_close">Fermer</string>
+    <string name="settings_privacy_title">Confidentialité et données du compte</string>
+    <string name="settings_privacy_subtitle">OCR hors ligne, preuves photo locales et contrôles de synchronisation Play</string>
+    <string name="settings_privacy_policy_btn">Politique de confidentialité</string>
+    <string name="settings_privacy_dialog_title">Politique de confidentialité de MeterLens</string>
+    <string name="settings_privacy_dialog_body">Les relevés, tarifs et preuves photo horodatées sont stockés localement sur votre appareil. Les images caméra pour l\'OCR sont traitées uniquement sur l\'appareil et jamais envoyées. La version FOSS n\'inclut aucune permission réseau, analyse ou Firebase. Sur la version Play, la connexion Google optionnelle synchronise uniquement les métadonnées des compteurs, relevés et tarifs dans votre espace privé (jamais les photos).</string>
+    <string name="settings_privacy_open_web_btn">Ouvrir la politique complète</string>
+    <string name="settings_delete_portal_btn">Portail de suppression de compte</string>
+    <string name="settings_delete_account_btn">Supprimer le compte</string>
+    <string name="settings_delete_account_dialog_title">Supprimer le compte cloud ?</string>
+    <string name="settings_delete_account_dialog_body">Cette action supprime définitivement vos compteurs, relevés et tarifs synchronisés sous /tenants/%1$s/users/{uid} ainsi que votre compte d\'authentification. Les relevés locaux restent sur cet appareil sauf suppression séparée.</string>
+    <string name="settings_delete_account_confirm_btn">Supprimer le compte</string>
+    <string name="dialog_digits_decrease_cd">Diminuer le nombre de chiffres</string>
+    <string name="dialog_digits_increase_cd">Augmenter le nombre de chiffres</string>
+    <string name="dialog_decimals_decrease_cd">Diminuer les décimales</string>
+    <string name="dialog_decimals_increase_cd">Augmenter les décimales</string>
+    <string name="dialog_cycle_day_decrease_cd">Diminuer le jour de réinitialisation du cycle</string>
+    <string name="dialog_cycle_day_increase_cd">Augmenter le jour de réinitialisation du cycle</string>
+    <string name="msg_account_deleted">Compte cloud et données synchronisées supprimés.</string>
+    <string name="msg_account_delete_failed_format">Échec de la suppression du compte : %1$s</string>
+    <string name="msg_sign_out_failed_format">Échec de la déconnexion : %1$s</string>
+    <string name="msg_settings_update_failed_format">Échec de la mise à jour du paramètre : %1$s</string>
+    <string name="msg_open_link_failed_format">Impossible d\'ouvrir le navigateur. Visitez : %1$s</string>
+    <string name="msg_recent_login_required">Connexion récente requise. Déconnectez-vous puis reconnectez-vous avant de réessayer.</string>
 </resources>

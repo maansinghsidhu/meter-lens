@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">Night / Off-Peak</string>
     <string name="tariff_line_solar_export">Solar Export Credit</string>
     <string name="tariff_line_overflow_tier">Overflow Tier</string>
+
+    <!-- Privacy Policy, Account Deletion & Accessibility -->
+    <string name="action_close">Close</string>
+    <string name="settings_privacy_title">Privacy &amp; Account Data</string>
+    <string name="settings_privacy_subtitle">Offline camera OCR, local photo proofs, and optional Play sync controls</string>
+    <string name="settings_privacy_policy_btn">Privacy Policy</string>
+    <string name="settings_privacy_dialog_title">MeterLens Privacy Policy</string>
+    <string name="settings_privacy_dialog_body">Meter readings, tariffs, and timestamped photo proofs are stored locally on your device. Camera frames for OCR are processed strictly on-device and never uploaded. FOSS builds include zero network permissions, analytics, or Firebase. On Play builds, optional Google Sign-In syncs only meter, reading, and tariff metadata under your private tenant path (never photo proofs).</string>
+    <string name="settings_privacy_open_web_btn">Open Full Privacy Policy</string>
+    <string name="settings_delete_portal_btn">Delete Account Portal</string>
+    <string name="settings_delete_account_btn">Delete Account</string>
+    <string name="settings_delete_account_dialog_title">Delete Cloud Account?</string>
+    <string name="settings_delete_account_dialog_body">This permanently deletes your cloud-synced meters, readings, and tariffs under /tenants/%1$s/users/{uid} and removes your authentication account. Local readings stored on this device remain unless deleted separately.</string>
+    <string name="settings_delete_account_confirm_btn">Delete Account</string>
+    <string name="dialog_digits_decrease_cd">Decrease total digits</string>
+    <string name="dialog_digits_increase_cd">Increase total digits</string>
+    <string name="dialog_decimals_decrease_cd">Decrease decimal places</string>
+    <string name="dialog_decimals_increase_cd">Increase decimal places</string>
+    <string name="dialog_cycle_day_decrease_cd">Decrease billing cycle reset day</string>
+    <string name="dialog_cycle_day_increase_cd">Increase billing cycle reset day</string>
+    <string name="msg_account_deleted">Cloud account and synced data deleted.</string>
+    <string name="msg_account_delete_failed_format">Account deletion failed: %1$s</string>
+    <string name="msg_sign_out_failed_format">Sign-out failed: %1$s</string>
+    <string name="msg_settings_update_failed_format">Failed updating setting: %1$s</string>
+    <string name="msg_open_link_failed_format">Could not open browser. Visit: %1$s</string>
+    <string name="msg_recent_login_required">Recent sign-in required. Sign out and sign back in, then try again.</string>
 </resources>

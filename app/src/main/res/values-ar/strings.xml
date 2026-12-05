@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">الليل / خارج الذروة</string>
     <string name="tariff_line_solar_export">رصيد التصدير الشمسي</string>
     <string name="tariff_line_overflow_tier">شريحة الفائض</string>
+
+    <!-- الخصوصية وحذف الحساب وإمكانية الوصول -->
+    <string name="action_close">إغلاق</string>
+    <string name="settings_privacy_title">الخصوصية وبيانات الحساب</string>
+    <string name="settings_privacy_subtitle">التعرف الضوئي دون اتصال وإثباتات الصور المحلية وضوابط مزامنة Play الاختيارية</string>
+    <string name="settings_privacy_policy_btn">سياسة الخصوصية</string>
+    <string name="settings_privacy_dialog_title">سياسة خصوصية MeterLens</string>
+    <string name="settings_privacy_dialog_body">تُحفظ قراءات العدادات والتعرفات وإثباتات الصور المختومة بالوقت محليًا على جهازك. تُعالج إطارات الكاميرا للتعرف الضوئي على الجهاز فقط ولا تُرفع أبدًا. لا يتضمن إصدار FOSS أي أذونات شبكة أو تحليلات أو Firebase. في إصدار Play، يزامن تسجيل الدخول الاختياري عبر Google بيانات تعريف العدادات والقراءات والتعرفات فقط ضمن مسارك الخاص (دون الصور مطلقًا).</string>
+    <string name="settings_privacy_open_web_btn">فتح سياسة الخصوصية الكاملة</string>
+    <string name="settings_delete_portal_btn">بوابة حذف الحساب</string>
+    <string name="settings_delete_account_btn">حذف الحساب</string>
+    <string name="settings_delete_account_dialog_title">هل تريد حذف الحساب السحابي؟</string>
+    <string name="settings_delete_account_dialog_body">سيؤدي هذا إلى حذف العدادات والقراءات والتعرفات المتزامنة نهائيًا ضمن /tenants/%1$s/users/{uid} وإزالة حساب المصادقة الخاص بك. تبقى القراءات المحلية على هذا الجهاز ما لم تُحذف بشكل منفصل.</string>
+    <string name="settings_delete_account_confirm_btn">حذف الحساب</string>
+    <string name="dialog_digits_decrease_cd">إنقاص إجمالي الخانات</string>
+    <string name="dialog_digits_increase_cd">زيادة إجمالي الخانات</string>
+    <string name="dialog_decimals_decrease_cd">إنقاص الخانات العشرية</string>
+    <string name="dialog_decimals_increase_cd">زيادة الخانات العشرية</string>
+    <string name="dialog_cycle_day_decrease_cd">إنقاص يوم إعادة ضبط دورة الفوترة</string>
+    <string name="dialog_cycle_day_increase_cd">زيادة يوم إعادة ضبط دورة الفوترة</string>
+    <string name="msg_account_deleted">تم حذف الحساب السحابي والبيانات المتزامنة.</string>
+    <string name="msg_account_delete_failed_format">فشل حذف الحساب: %1$s</string>
+    <string name="msg_sign_out_failed_format">فشل تسجيل الخروج: %1$s</string>
+    <string name="msg_settings_update_failed_format">فشل تحديث الإعداد: %1$s</string>
+    <string name="msg_open_link_failed_format">تعذّر فتح المتصفح. تفضل بزيارة: %1$s</string>
+    <string name="msg_recent_login_required">يلزم تسجيل دخول حديث. سجّل الخروج ثم أعد تسجيل الدخول وحاول مجددًا.</string>
 </resources>

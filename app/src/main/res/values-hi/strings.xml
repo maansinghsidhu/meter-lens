@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">रात / ऑफ़-पीक</string>
     <string name="tariff_line_solar_export">सोलर निर्यात क्रेडिट</string>
     <string name="tariff_line_overflow_tier">अतिरिक्त स्लैब</string>
+
+    <!-- गोपनीयता, खाता हटाना और सुगम्यता -->
+    <string name="action_close">बंद करें</string>
+    <string name="settings_privacy_title">गोपनीयता और खाता डेटा</string>
+    <string name="settings_privacy_subtitle">ऑफ़लाइन कैमरा OCR, स्थानीय फ़ोटो प्रमाण और वैकल्पिक Play सिंक नियंत्रण</string>
+    <string name="settings_privacy_policy_btn">गोपनीयता नीति</string>
+    <string name="settings_privacy_dialog_title">MeterLens गोपनीयता नीति</string>
+    <string name="settings_privacy_dialog_body">मीटर रीडिंग, टैरिफ़ और टाइमस्टैम्प वाले फ़ोटो प्रमाण आपके डिवाइस पर स्थानीय रूप से संग्रहीत होते हैं। OCR के लिए कैमरा फ़्रेम केवल डिवाइस पर प्रोसेस होते हैं और कभी अपलोड नहीं किए जाते। FOSS बिल्ड में कोई नेटवर्क अनुमति, एनालिटिक्स या Firebase नहीं है। Play बिल्ड पर, वैकल्पिक Google साइन-इन आपके निजी टेनेंट पथ के अंतर्गत केवल मीटर, रीडिंग और टैरिफ़ मेटाडेटा सिंक करता है (फ़ोटो प्रमाण कभी नहीं)।</string>
+    <string name="settings_privacy_open_web_btn">पूरी गोपनीयता नीति खोलें</string>
+    <string name="settings_delete_portal_btn">खाता हटाने का पोर्टल</string>
+    <string name="settings_delete_account_btn">खाता हटाएं</string>
+    <string name="settings_delete_account_dialog_title">क्लाउड खाता हटाएं?</string>
+    <string name="settings_delete_account_dialog_body">यह /tenants/%1$s/users/{uid} के अंतर्गत आपके क्लाउड-सिंक किए गए मीटर, रीडिंग और टैरिफ़ को स्थायी रूप से हटा देता है और आपका प्रमाणीकरण खाता हटा देता है। इस डिवाइस पर संग्रहीत स्थानीय रीडिंग तब तक बनी रहेंगी जब तक उन्हें अलग से न हटाया जाए।</string>
+    <string name="settings_delete_account_confirm_btn">खाता हटाएं</string>
+    <string name="dialog_digits_decrease_cd">कुल अंक कम करें</string>
+    <string name="dialog_digits_increase_cd">कुल अंक बढ़ाएं</string>
+    <string name="dialog_decimals_decrease_cd">दशमलव स्थान कम करें</string>
+    <string name="dialog_decimals_increase_cd">दशमलव स्थान बढ़ाएं</string>
+    <string name="dialog_cycle_day_decrease_cd">बिलिंग चक्र रीसेट दिन कम करें</string>
+    <string name="dialog_cycle_day_increase_cd">बिलिंग चक्र रीसेट दिन बढ़ाएं</string>
+    <string name="msg_account_deleted">क्लाउड खाता और सिंक डेटा हटा दिया गया।</string>
+    <string name="msg_account_delete_failed_format">खाता हटाने में विफल: %1$s</string>
+    <string name="msg_sign_out_failed_format">साइन आउट विफल: %1$s</string>
+    <string name="msg_settings_update_failed_format">सेटिंग अपडेट करने में विफल: %1$s</string>
+    <string name="msg_open_link_failed_format">ब्राउज़र नहीं खुल सका। देखें: %1$s</string>
+    <string name="msg_recent_login_required">हाल ही का साइन-इन आवश्यक है। साइन आउट करें, फिर से साइन इन करें और पुनः प्रयास करें।</string>
 </resources>

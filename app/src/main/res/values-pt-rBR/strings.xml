@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">Noite / Fora de Ponta</string>
     <string name="tariff_line_solar_export">Crédito solar injetado</string>
     <string name="tariff_line_overflow_tier">Faixa excedente</string>
+
+    <!-- Privacidade, exclusão de conta e acessibilidade -->
+    <string name="action_close">Fechar</string>
+    <string name="settings_privacy_title">Privacidade e Dados da Conta</string>
+    <string name="settings_privacy_subtitle">OCR offline pela câmera, fotos locais e controles opcionais de sincronização</string>
+    <string name="settings_privacy_policy_btn">Política de Privacidade</string>
+    <string name="settings_privacy_dialog_title">Política de Privacidade do MeterLens</string>
+    <string name="settings_privacy_dialog_body">Leituras, tarifas e comprovantes em foto são armazenados localmente no seu dispositivo. Os quadros da câmera para OCR são processados apenas no dispositivo e nunca enviados. A versão FOSS não possui permissões de rede, rastreadores ou Firebase. Na versão Play, o login opcional com Google sincroniza apenas metadados de medidores, leituras e tarifas em sua rota privada (nunca fotos).</string>
+    <string name="settings_privacy_open_web_btn">Abrir Política de Privacidade Completa</string>
+    <string name="settings_delete_portal_btn">Portal de Exclusão de Conta</string>
+    <string name="settings_delete_account_btn">Excluir Conta</string>
+    <string name="settings_delete_account_dialog_title">Excluir Conta na Nuvem?</string>
+    <string name="settings_delete_account_dialog_body">Isso exclui permanentemente seus medidores, leituras e tarifas sincronizados em /tenants/%1$s/users/{uid} e remove sua conta de autenticação. As leituras locais neste dispositivo permanecem, a menos que sejam excluídas separadamente.</string>
+    <string name="settings_delete_account_confirm_btn">Excluir Conta</string>
+    <string name="dialog_digits_decrease_cd">Diminuir total de dígitos</string>
+    <string name="dialog_digits_increase_cd">Aumentar total de dígitos</string>
+    <string name="dialog_decimals_decrease_cd">Diminuir casas decimais</string>
+    <string name="dialog_decimals_increase_cd">Aumentar casas decimais</string>
+    <string name="dialog_cycle_day_decrease_cd">Diminuir dia de reinício do ciclo</string>
+    <string name="dialog_cycle_day_increase_cd">Aumentar dia de reinício do ciclo</string>
+    <string name="msg_account_deleted">Conta na nuvem e dados sincronizados excluídos.</string>
+    <string name="msg_account_delete_failed_format">Falha ao excluir conta: %1$s</string>
+    <string name="msg_sign_out_failed_format">Falha ao sair: %1$s</string>
+    <string name="msg_settings_update_failed_format">Falha ao atualizar configuração: %1$s</string>
+    <string name="msg_open_link_failed_format">Não foi possível abrir o navegador. Acesse: %1$s</string>
+    <string name="msg_recent_login_required">Login recente necessário. Saia e entre novamente antes de tentar de novo.</string>
 </resources>

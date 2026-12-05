@@ -58,10 +58,24 @@ class PhotoProofStore(private val context: Context) {
         }
     }
 
+    fun isProofPathInsideRoot(filePath: String?): Boolean {
+        if (filePath.isNullOrBlank()) return false
+        return runCatching {
+            val rootPrefix = rootDir.canonicalPath + File.separator
+            File(filePath).canonicalPath.startsWith(rootPrefix)
+        }.getOrDefault(false)
+    }
+
     suspend fun deleteProof(filePath: String?) {
         if (filePath.isNullOrBlank()) return
         withContext(Dispatchers.IO) {
-            runCatching { File(filePath).takeIf { it.exists() }?.delete() }
+            runCatching {
+                val target = File(filePath)
+                val rootPrefix = rootDir.canonicalPath + File.separator
+                if (target.canonicalPath.startsWith(rootPrefix) && target.exists()) {
+                    target.delete()
+                }
+            }
         }
     }
 

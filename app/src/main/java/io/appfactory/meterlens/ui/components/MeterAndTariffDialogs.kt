@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -25,11 +28,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -59,6 +66,42 @@ private class MeterFormState(initial: UtilityMeter?) {
     var pinnedToWidget by mutableStateOf(initial?.pinnedToWidget ?: true)
     var notes by mutableStateOf(initial?.notes ?: "")
     var nameError by mutableStateOf(false)
+
+    companion object {
+        val Saver =
+            listSaver<MeterFormState, Any?>(
+                save = {
+                    listOf(
+                        it.name,
+                        it.utilityType.name,
+                        it.unit.name,
+                        it.dialDigits,
+                        it.decimalPlaces,
+                        it.registerMode.name,
+                        it.displayStyle.name,
+                        it.selectedTariffId,
+                        it.pinnedToWidget,
+                        it.notes,
+                        it.nameError,
+                    )
+                },
+                restore = { saved ->
+                    MeterFormState(null).apply {
+                        name = saved[0] as String
+                        utilityType = UtilityType.valueOf(saved[1] as String)
+                        unit = MeterUnit.valueOf(saved[2] as String)
+                        dialDigits = saved[3] as Int
+                        decimalPlaces = saved[4] as Int
+                        registerMode = MeterRegisterMode.valueOf(saved[5] as String)
+                        displayStyle = MeterDisplayStyle.valueOf(saved[6] as String)
+                        selectedTariffId = saved[7] as String?
+                        pinnedToWidget = saved[8] as Boolean
+                        notes = saved[9] as String
+                        nameError = saved[10] as Boolean
+                    }
+                },
+            )
+    }
 }
 
 @Composable
@@ -68,7 +111,7 @@ fun MeterEditorDialog(
     onDismiss: () -> Unit,
     onSave: (UtilityMeter) -> Unit,
 ) {
-    val form = remember(initialMeter) { MeterFormState(initialMeter) }
+    val form = rememberSaveable(initialMeter?.id, saver = MeterFormState.Saver) { MeterFormState(initialMeter) }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -186,6 +229,53 @@ private fun MeterBasicFields(form: MeterFormState, isNew: Boolean) {
 
 @Composable
 private fun MeterHardwareConfigFields(form: MeterFormState, tariffs: List<UtilityTariff>) {
+    MeterStyleAndRegisterSelectors(form = form)
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        DialCounterChipGroup(
+            title = stringResource(R.string.dialog_total_digits_format, form.dialDigits),
+            minusContentDescription = stringResource(R.string.dialog_digits_decrease_cd),
+            plusContentDescription = stringResource(R.string.dialog_digits_increase_cd),
+            onMinus = { form.dialDigits = (form.dialDigits - 1).coerceIn(3, 12) },
+            onPlus = { form.dialDigits = (form.dialDigits + 1).coerceIn(3, 12) },
+            modifier = Modifier.weight(1f),
+        )
+        DialCounterChipGroup(
+            title = stringResource(R.string.dialog_decimals_format, form.decimalPlaces),
+            minusContentDescription = stringResource(R.string.dialog_decimals_decrease_cd),
+            plusContentDescription = stringResource(R.string.dialog_decimals_increase_cd),
+            onMinus = { form.decimalPlaces = (form.decimalPlaces - 1).coerceIn(0, minOf(4, form.dialDigits - 1)) },
+            onPlus = { form.decimalPlaces = (form.decimalPlaces + 1).coerceIn(0, minOf(4, form.dialDigits - 1)) },
+            modifier = Modifier.weight(1f),
+        )
+    }
+    MeterTariffPickerRow(form = form, tariffs = tariffs)
+    Row(
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(
+                value = form.pinnedToWidget,
+                role = Role.Switch,
+                onValueChange = { form.pinnedToWidget = it },
+            ),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.dialog_pin_widget_label), style = MaterialTheme.typography.bodyMedium)
+        Switch(checked = form.pinnedToWidget, onCheckedChange = null)
+    }
+    OutlinedTextField(
+        value = form.notes,
+        onValueChange = { form.notes = it.take(500) },
+        label = { Text(stringResource(R.string.dialog_meter_notes_hint)) },
+        maxLines = 2,
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun MeterStyleAndRegisterSelectors(form: MeterFormState) {
     Text(stringResource(R.string.dialog_display_style_label), style = MaterialTheme.typography.labelLarge)
     Row(
         modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -211,55 +301,29 @@ private fun MeterHardwareConfigFields(form: MeterFormState, tariffs: List<Utilit
             )
         }
     }
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        DialCounterChipGroup(
-            title = stringResource(R.string.dialog_total_digits_format, form.dialDigits),
-            onMinus = { form.dialDigits = (form.dialDigits - 1).coerceIn(3, 12) },
-            onPlus = { form.dialDigits = (form.dialDigits + 1).coerceIn(3, 12) },
-            modifier = Modifier.weight(1f),
+}
+
+@Composable
+private fun MeterTariffPickerRow(form: MeterFormState, tariffs: List<UtilityTariff>) {
+    if (tariffs.isEmpty()) return
+    Text(stringResource(R.string.dialog_linked_tariff_label), style = MaterialTheme.typography.labelLarge)
+    Row(
+        modifier = Modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        FilterChip(
+            selected = form.selectedTariffId == null,
+            onClick = { form.selectedTariffId = null },
+            label = { Text(stringResource(R.string.dialog_linked_tariff_none)) },
         )
-        DialCounterChipGroup(
-            title = stringResource(R.string.dialog_decimals_format, form.decimalPlaces),
-            onMinus = { form.decimalPlaces = (form.decimalPlaces - 1).coerceIn(0, minOf(4, form.dialDigits - 1)) },
-            onPlus = { form.decimalPlaces = (form.decimalPlaces + 1).coerceIn(0, minOf(4, form.dialDigits - 1)) },
-            modifier = Modifier.weight(1f),
-        )
-    }
-    if (tariffs.isNotEmpty()) {
-        Text(stringResource(R.string.dialog_linked_tariff_label), style = MaterialTheme.typography.labelLarge)
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
+        tariffs.forEach { t ->
             FilterChip(
-                selected = form.selectedTariffId == null,
-                onClick = { form.selectedTariffId = null },
-                label = { Text(stringResource(R.string.dialog_linked_tariff_none)) },
+                selected = form.selectedTariffId == t.id,
+                onClick = { form.selectedTariffId = t.id },
+                label = { Text(t.name) },
             )
-            tariffs.forEach { t ->
-                FilterChip(
-                    selected = form.selectedTariffId == t.id,
-                    onClick = { form.selectedTariffId = t.id },
-                    label = { Text(t.name) },
-                )
-            }
         }
     }
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(R.string.dialog_pin_widget_label), style = MaterialTheme.typography.bodyMedium)
-        Switch(checked = form.pinnedToWidget, onCheckedChange = { form.pinnedToWidget = it })
-    }
-    OutlinedTextField(
-        value = form.notes,
-        onValueChange = { form.notes = it.take(500) },
-        label = { Text(stringResource(R.string.dialog_meter_notes_hint)) },
-        maxLines = 2,
-        modifier = Modifier.fillMaxWidth(),
-    )
 }
 
 @Composable
@@ -274,6 +338,8 @@ private fun MeterDialogActions(onDismiss: () -> Unit, onSave: () -> Unit) {
 @Composable
 private fun DialCounterChipGroup(
     title: String,
+    minusContentDescription: String,
+    plusContentDescription: String,
     onMinus: () -> Unit,
     onPlus: () -> Unit,
     modifier: Modifier = Modifier,
@@ -291,8 +357,24 @@ private fun DialCounterChipGroup(
             Text(title, style = MaterialTheme.typography.labelMedium)
             Spacer(modifier = Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = onMinus) { Text("-") }
-                TextButton(onClick = onPlus) { Text("+") }
+                TextButton(
+                    onClick = onMinus,
+                    modifier =
+                    Modifier
+                        .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                        .semantics { contentDescription = minusContentDescription },
+                ) {
+                    Text("-")
+                }
+                TextButton(
+                    onClick = onPlus,
+                    modifier =
+                    Modifier
+                        .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                        .semantics { contentDescription = plusContentDescription },
+                ) {
+                    Text("+")
+                }
             }
         }
     }
@@ -320,6 +402,42 @@ private class TariffFormState(initial: UtilityTariff?) {
     var peakRateText by mutableStateOf(
         String.format(Locale.US, "%.2f", (initial?.touWindows?.firstOrNull()?.ratePerUnitCents ?: 31.0) / 100.0),
     )
+
+    companion object {
+        val Saver =
+            listSaver<TariffFormState, Any?>(
+                save = {
+                    listOf(
+                        it.name,
+                        it.utilityType.name,
+                        it.modelType.name,
+                        it.rateText,
+                        it.nightText,
+                        it.standingText,
+                        it.solarText,
+                        it.cycleDay,
+                        it.tier1LimitText,
+                        it.tier2RateText,
+                        it.peakRateText,
+                    )
+                },
+                restore = { saved ->
+                    TariffFormState(null).apply {
+                        name = saved[0] as String
+                        utilityType = UtilityType.valueOf(saved[1] as String)
+                        modelType = TariffModelType.valueOf(saved[2] as String)
+                        rateText = saved[3] as String
+                        nightText = saved[4] as String
+                        standingText = saved[5] as String
+                        solarText = saved[6] as String
+                        cycleDay = saved[7] as Int
+                        tier1LimitText = saved[8] as String
+                        tier2RateText = saved[9] as String
+                        peakRateText = saved[10] as String
+                    }
+                },
+            )
+    }
 }
 
 @Composable
@@ -331,7 +449,7 @@ fun TariffEditorDialog(
     onDismiss: () -> Unit,
     onSave: (UtilityTariff) -> Unit,
 ) {
-    val form = remember(initialTariff) { TariffFormState(initialTariff) }
+    val form = rememberSaveable(initialTariff?.id, saver = TariffFormState.Saver) { TariffFormState(initialTariff) }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -468,6 +586,8 @@ private fun TariffNumericFields(form: TariffFormState, currencyCode: String) {
     }
     DialCounterChipGroup(
         title = stringResource(R.string.dialog_tariff_cycle_day_format, form.cycleDay),
+        minusContentDescription = stringResource(R.string.dialog_cycle_day_decrease_cd),
+        plusContentDescription = stringResource(R.string.dialog_cycle_day_increase_cd),
         onMinus = { form.cycleDay = (form.cycleDay - 1).coerceIn(1, 28) },
         onPlus = { form.cycleDay = (form.cycleDay + 1).coerceIn(1, 28) },
         modifier = Modifier.fillMaxWidth(),

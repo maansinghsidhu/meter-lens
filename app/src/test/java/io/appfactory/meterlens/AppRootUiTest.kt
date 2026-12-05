@@ -2,20 +2,26 @@ package io.appfactory.meterlens
 
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.meterlens.data.local.MeterLensDatabase
 import io.appfactory.meterlens.platform.AppTier
 import io.appfactory.meterlens.platform.LocalPreviewEntitlementRepository
+import io.appfactory.meterlens.platform.PlatformFactory
 import io.appfactory.meterlens.ui.AppRoot
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -163,6 +169,41 @@ class AppRootUiTest {
         waitForText(composeRule, "Log Meter Reading")
         composeRule.onNodeWithText("16999.5").assertIsDisplayed()
         composeRule.onNodeWithText("Preserved meter note").assertIsDisplayed()
+    }
+
+    @Test
+    fun appRoot_settingsPrivacyPolicyDialogAndAccountDeletionUi() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val isPlayFlavor = PlatformFactory.createCloudSyncRepository(ctx).isCloudSyncSupported
+
+        composeRule.setContent {
+            AppRoot(overrideDarkTheme = false)
+        }
+
+        waitForText(composeRule, "Settings")
+        composeRule.onNodeWithText("Settings").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("Distribution & Tenant Isolation").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("Privacy Policy"))
+        composeRule.onNodeWithText("Privacy Policy").performClick()
+        waitForText(composeRule, "MeterLens Privacy Policy")
+        composeRule.onNodeWithText("Open Full Privacy Policy").assertIsDisplayed()
+        composeRule.onNodeWithText("Close").performClick()
+
+        if (isPlayFlavor) {
+            composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("Delete Account Portal"))
+            composeRule.onNodeWithText("Delete Account Portal").assertIsDisplayed()
+            composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("Sign in with Google (Optional)"))
+            composeRule.onNodeWithText("Sign in with Google (Optional)").performClick()
+            waitForText(composeRule, "Delete Account")
+            composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("Delete Account"))
+            composeRule.onNodeWithText("Delete Account").performClick()
+            waitForText(composeRule, "Delete Cloud Account?")
+            composeRule.onNode(hasText("Delete Account") and hasAnyAncestor(isDialog())).performClick()
+            waitForText(composeRule, "Sign in with Google (Optional)")
+        }
     }
 }
 

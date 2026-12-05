@@ -1,7 +1,7 @@
 package io.appfactory.meterlens.platform
 
 /**
- * Strict tenant boundary identifier for MeterLens inside shared Firebase project `fleet-01-maani`.
+ * Strict tenant boundary identifier for MeterLens inside the shared Firebase project.
  * Never share collections, configs, or local storage with sibling tenants.
  */
 object TenantConfig {

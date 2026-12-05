@@ -306,6 +306,9 @@ class MeterLensViewModel(private val appContext: Context, private val container:
                         )
                         onSaved()
                     }.onFailure { err ->
+                        if (savedProof != null) {
+                            runSafeSuspend { container.photoProofStore.deleteProof(savedProof.filePath) }
+                        }
                         showMessage(str(R.string.msg_reading_save_failed_format, err.message.orEmpty()))
                     }
             }
@@ -329,28 +332,48 @@ class MeterLensViewModel(private val appContext: Context, private val container:
     }
 
     fun updateThemeMode(mode: ThemeMode) {
-        viewModelScope.launch { container.preferencesRepository.setThemeMode(mode) }
+        viewModelScope.launch {
+            runSafeSuspend { container.preferencesRepository.setThemeMode(mode) }
+                .onFailure { err ->
+                    showMessage(str(R.string.msg_settings_update_failed_format, err.message.orEmpty()))
+                }
+        }
     }
 
     fun updateDynamicColor(enabled: Boolean) {
-        viewModelScope.launch { container.preferencesRepository.setDynamicColor(enabled) }
+        viewModelScope.launch {
+            runSafeSuspend { container.preferencesRepository.setDynamicColor(enabled) }
+                .onFailure { err ->
+                    showMessage(str(R.string.msg_settings_update_failed_format, err.message.orEmpty()))
+                }
+        }
     }
 
     fun updateCurrencyCode(code: String) {
-        viewModelScope.launch { container.preferencesRepository.setCurrencyCode(code) }
+        viewModelScope.launch {
+            runSafeSuspend { container.preferencesRepository.setCurrencyCode(code) }
+                .onFailure { err ->
+                    showMessage(str(R.string.msg_settings_update_failed_format, err.message.orEmpty()))
+                }
+        }
     }
 
     fun updateReminder(enabled: Boolean, dayOfMonth: Int, hour: Int) {
         viewModelScope.launch {
-            container.preferencesRepository.setReminderConfig(enabled, dayOfMonth, hour)
-            MonthlyReminderWorker.schedulePeriodicReminder(appContext, enabled)
-            showMessage(
-                if (enabled) {
-                    str(R.string.msg_reminder_set_format, dayOfMonth)
-                } else {
-                    str(R.string.msg_reminder_paused)
-                },
-            )
+            runSafeSuspend {
+                container.preferencesRepository.setReminderConfig(enabled, dayOfMonth, hour)
+                MonthlyReminderWorker.schedulePeriodicReminder(appContext, enabled)
+            }.onSuccess {
+                showMessage(
+                    if (enabled) {
+                        str(R.string.msg_reminder_set_format, dayOfMonth)
+                    } else {
+                        str(R.string.msg_reminder_paused)
+                    },
+                )
+            }.onFailure { err ->
+                showMessage(str(R.string.msg_settings_update_failed_format, err.message.orEmpty()))
+            }
         }
     }
 
@@ -462,8 +485,35 @@ class MeterLensViewModel(private val appContext: Context, private val container:
 
     fun signOut() {
         viewModelScope.launch {
-            container.authRepository.signOut()
-            showMessage(str(R.string.msg_signed_out))
+            runSafeSuspend { container.authRepository.signOut() }
+                .onSuccess { showMessage(str(R.string.msg_signed_out)) }
+                .onFailure { err -> showMessage(str(R.string.msg_sign_out_failed_format, err.message.orEmpty())) }
+        }
+    }
+
+    fun deleteAccount() {
+        viewModelScope.launch {
+            overlays.update { it.copy(isSyncing = true) }
+            runSafeSuspend {
+                container.authRepository.deleteAccount { uid ->
+                    container.cloudSyncRepository.deleteUserCloudData(uid)
+                }.getOrThrow()
+                container.preferencesRepository.clearCloudSync()
+            }.onSuccess {
+                overlays.update {
+                    it.copy(
+                        isSyncing = false,
+                        statusMessage = str(R.string.msg_account_deleted),
+                    )
+                }
+            }.onFailure { err ->
+                overlays.update {
+                    it.copy(
+                        isSyncing = false,
+                        statusMessage = str(R.string.msg_account_delete_failed_format, err.message.orEmpty()),
+                    )
+                }
+            }
         }
     }
 

@@ -22,4 +22,6 @@ class PlatformCloudSyncRepository : CloudSyncRepository {
                 "${bundle.readings.size} reading(s) 100% offline.",
         ),
     )
+
+    override suspend fun deleteUserCloudData(uid: String): Result<Unit> = Result.success(Unit)
 }

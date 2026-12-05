@@ -344,4 +344,30 @@
     <string name="tariff_line_night_offpeak">Malam / Luar Puncak</string>
     <string name="tariff_line_solar_export">Kredit Ekspor Surya</string>
     <string name="tariff_line_overflow_tier">Lapisan Lebih</string>
+
+    <!-- Privasi, Penghapusan Akun & Aksesibilitas -->
+    <string name="action_close">Tutup</string>
+    <string name="settings_privacy_title">Privasi &amp; Data Akun</string>
+    <string name="settings_privacy_subtitle">OCR kamera offline, bukti foto lokal, dan kontrol sinkronisasi Play opsional</string>
+    <string name="settings_privacy_policy_btn">Kebijakan Privasi</string>
+    <string name="settings_privacy_dialog_title">Kebijakan Privasi MeterLens</string>
+    <string name="settings_privacy_dialog_body">Pembacaan meter, tarif, dan bukti foto berstempel waktu disimpan secara lokal di perangkat Anda. Frame kamera untuk OCR diproses sepenuhnya di perangkat dan tidak pernah diunggah. Build FOSS tidak memiliki izin jaringan, analitik, atau Firebase. Pada build Play, Login Google opsional hanya menyinkronkan metadata meter, pembacaan, dan tarif di jalur tenant pribadi Anda (tidak pernah foto).</string>
+    <string name="settings_privacy_open_web_btn">Buka Kebijakan Privasi Lengkap</string>
+    <string name="settings_delete_portal_btn">Portal Penghapusan Akun</string>
+    <string name="settings_delete_account_btn">Hapus Akun</string>
+    <string name="settings_delete_account_dialog_title">Hapus Akun Cloud?</string>
+    <string name="settings_delete_account_dialog_body">Tindakan ini menghapus secara permanen meter, pembacaan, dan tarif yang disinkronkan di /tenants/%1$s/users/{uid} serta menghapus akun autentikasi Anda. Pembacaan lokal di perangkat ini tetap ada kecuali dihapus secara terpisah.</string>
+    <string name="settings_delete_account_confirm_btn">Hapus Akun</string>
+    <string name="dialog_digits_decrease_cd">Kurangi total digit</string>
+    <string name="dialog_digits_increase_cd">Tambah total digit</string>
+    <string name="dialog_decimals_decrease_cd">Kurangi angka desimal</string>
+    <string name="dialog_decimals_increase_cd">Tambah angka desimal</string>
+    <string name="dialog_cycle_day_decrease_cd">Kurangi hari reset siklus tagihan</string>
+    <string name="dialog_cycle_day_increase_cd">Tambah hari reset siklus tagihan</string>
+    <string name="msg_account_deleted">Akun cloud dan data tersinkronisasi telah dihapus.</string>
+    <string name="msg_account_delete_failed_format">Gagal menghapus akun: %1$s</string>
+    <string name="msg_sign_out_failed_format">Gagal keluar: %1$s</string>
+    <string name="msg_settings_update_failed_format">Gagal memperbarui pengaturan: %1$s</string>
+    <string name="msg_open_link_failed_format">Tidak dapat membuka browser. Kunjungi: %1$s</string>
+    <string name="msg_recent_login_required">Login terbaru diperlukan. Keluar lalu masuk kembali sebelum mencoba lagi.</string>
 </resources>

@@ -112,6 +112,13 @@ class UserPreferencesRepository(private val context: Context) {
         }
     }
 
+    suspend fun clearCloudSync() {
+        context.meterLensPrefsDataStore.edit { prefs ->
+            prefs.remove(Keys.lastCloudSyncAtMs)
+            prefs.remove(Keys.lastCloudSyncSummary)
+        }
+    }
+
     private fun mapSettings(prefs: Preferences): MeterLensSettings {
         val rawTheme = prefs[Keys.themeMode] ?: ThemeMode.SYSTEM.name
         val themeMode = runCatching { ThemeMode.valueOf(rawTheme) }.getOrDefault(ThemeMode.SYSTEM)

@@ -23,6 +23,7 @@ object ConsumptionAnalyticsEngine {
     private const val MILLIS_PER_DAY = 86_400_000.0
     private const val MIN_DAYS_SPAN = 1.0 / 24.0
     private const val AVERAGE_MONTH_DAYS = 30.4375
+    private const val MAX_BUCKET_LOOKBACK_MONTHS = 23L
 
     fun analyzeMeter(
         meter: UtilityMeter,
@@ -161,10 +162,20 @@ object ConsumptionAnalyticsEngine {
     ): List<MonthlyConsumptionBucket> {
         if (intervals.isEmpty()) return emptyList()
         val unitAccumulator = sortedMapOf<YearMonth, Triple<Double, Double, Double>>()
+        val latestEndMs = intervals.maxOf { it.endMs }
+        val latestYm = YearMonth.from(Instant.ofEpochMilli(latestEndMs).atZone(zoneId))
+        val minWindowStartMs =
+            latestYm
+                .minusMonths(MAX_BUCKET_LOOKBACK_MONTHS)
+                .atDay(1)
+                .atStartOfDay(zoneId)
+                .toInstant()
+                .toEpochMilli()
 
         for (interval in intervals) {
+            if (interval.endMs <= minWindowStartMs) continue
             val totalMillis = max(1L, interval.endMs - interval.startMs).toDouble()
-            var cursorMs = interval.startMs
+            var cursorMs = maxOf(interval.startMs, minWindowStartMs)
             while (cursorMs < interval.endMs) {
                 val ym = YearMonth.from(Instant.ofEpochMilli(cursorMs).atZone(zoneId))
                 val nextMonthStartMs = ym.plusMonths(1).atDay(1).atStartOfDay(zoneId).toInstant().toEpochMilli()
