@@ -10,7 +10,7 @@ appId: io.appfactory.meterlens
 - extendedWaitUntil:
     visible: "Tier & Billing Architecture"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/33_settings_top"
+- takeScreenshot: "33_settings_top"
 
 # Tier switcher
 - tapOn: "Pro Preview"
@@ -31,7 +31,7 @@ appId: io.appfactory.meterlens
 - tapOn:
     text: "Allow"
     optional: true
-- takeScreenshot: "maestro-artifacts/buttons/34_settings_reminders"
+- takeScreenshot: "34_settings_reminders"
 
 # Language Picker Dialog
 - scrollUntilVisible:
@@ -43,7 +43,7 @@ appId: io.appfactory.meterlens
     timeout: 5000
 - assertVisible: "System Default"
 - assertVisible: "العربية"
-- takeScreenshot: "maestro-artifacts/buttons/35_settings_language_dialog"
+- takeScreenshot: "35_settings_language_dialog"
 - tapOn: "Cancel"
 
 # Theme, Dynamic Color & Currency
@@ -53,7 +53,7 @@ appId: io.appfactory.meterlens
 - tapOn: "Dark"
 - tapOn: "Material You Dynamic Color"
 - tapOn: "EUR"
-- takeScreenshot: "maestro-artifacts/buttons/36_settings_dark_eur"
+- takeScreenshot: "36_settings_dark_eur"
 
 # Privacy Policy Dialog
 - scrollUntilVisible:
@@ -64,7 +64,7 @@ appId: io.appfactory.meterlens
     visible: "MeterLens Privacy Policy"
     timeout: 5000
 - assertVisible: "Open Full Privacy Policy"
-- takeScreenshot: "maestro-artifacts/buttons/37_settings_privacy_dialog"
+- takeScreenshot: "37_settings_privacy_dialog"
 - tapOn: "Close"
 
 # Load Sample Home from Settings and verify EUR currency & Dark theme on Meters
@@ -77,4 +77,4 @@ appId: io.appfactory.meterlens
     visible: "Main Panel Electric"
     timeout: 10000
 - assertVisible: ".*€.*"
-- takeScreenshot: "maestro-artifacts/buttons/38_meters_dark_eur_persisted"
+- takeScreenshot: "38_meters_dark_eur_persisted"

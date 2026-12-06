@@ -3,7 +3,7 @@ set -euo pipefail
 
 APP_ID="io.appfactory.meterlens"
 export PATH="$HOME/.maestro/bin:$PATH"
-mkdir -p maestro-artifacts/buttons maestro-artifacts/i18n
+mkdir -p maestro-artifacts/buttons maestro-artifacts/i18n maestro-artifacts/maestro-raw maestro-artifacts/debug
 
 if ! command -v maestro >/dev/null 2>&1; then
   echo "Installing Maestro CLI..."
@@ -27,17 +27,26 @@ if [ -d ".maestro" ] && [ -n "$(find .maestro -maxdepth 1 \( -name '*.yaml' -o -
   maestro test .maestro/ \
     --format junit \
     --output maestro-artifacts/maestro-report.xml \
+    --test-output-dir maestro-artifacts/maestro-raw \
     --debug-output maestro-artifacts/debug || MAESTRO_EXIT=$?
 else
   echo "::error::No .maestro/*.yaml flows found!"
   MAESTRO_EXIT=1
 fi
 
-# Collect any screenshots written by takeScreenshot in current dir if Maestro didn't write into subdir
-for f in *.png; do
-  [ -e "$f" ] || continue
-  mv -f "$f" maestro-artifacts/buttons/
-done
+# Collect all numbered button screenshots written by takeScreenshot across Maestro output locations
+while IFS= read -r -d '' png; do
+  cp -f "$png" "maestro-artifacts/buttons/$(basename "$png")"
+done < <(find . maestro-artifacts/maestro-raw maestro-artifacts/debug "${HOME}/.maestro" \
+  -maxdepth 6 -type f -name '[0-9][0-9]_*.png' ! -path './maestro-artifacts/buttons/*' ! -path './maestro-artifacts/i18n/*' -print0 2>/dev/null || true)
+
+BUTTON_COUNT=$(find maestro-artifacts/buttons -maxdepth 1 -type f -name '*.png' | wc -l | tr -d ' ')
+echo "Collected ${BUTTON_COUNT} button audit screenshot(s) into maestro-artifacts/buttons/."
+if [ "${BUTTON_COUNT}" -eq 0 ]; then
+  echo "::error::Zero button screenshots were collected from Maestro!"
+  find maestro-artifacts "${HOME}/.maestro" -maxdepth 5 -type f 2>/dev/null | head -n 80 || true
+  MAESTRO_EXIT=1
+fi
 
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 adb shell pkill -2 screenrecord || true

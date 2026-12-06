@@ -17,20 +17,20 @@ appId: io.appfactory.meterlens
     visible: "Water Leak & Standby Anomaly Radar"
     timeout: 10000
 - assertVisible: "Monthly Bill Distribution by Meter"
-- takeScreenshot: "maestro-artifacts/buttons/21_analytics_free_view"
+- takeScreenshot: "21_analytics_free_view"
 
 - tapOn: "Enable Pro Preview to Scan"
 - extendedWaitUntil:
     visible: "Possible Water Leak Detected"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/22_analytics_pro_anomalies"
+- takeScreenshot: "22_analytics_pro_anomalies"
 
 - tapOn: "Basement Water Main"
 - extendedWaitUntil:
     visible: "Leak & Standby Anomaly Radar"
     timeout: 10000
 - assertVisible: "Possible Water Leak Detected"
-- takeScreenshot: "maestro-artifacts/buttons/23_detail_water_anomaly"
+- takeScreenshot: "23_detail_water_anomaly"
 
 - tapOn: "Back"
 - extendedWaitUntil:
@@ -38,8 +38,11 @@ appId: io.appfactory.meterlens
     timeout: 10000
 - tapOn: "Analytics"
 - extendedWaitUntil:
-    visible: "Tariff Studio (4)"
+    visible: "Water Leak & Standby Anomaly Radar"
     timeout: 10000
+- scrollUntilVisible:
+    element: "Tariff Studio (4)"
+    direction: DOWN
 
 # Create Tariff via Tariff Studio
 - scrollUntilVisible:
@@ -49,7 +52,7 @@ appId: io.appfactory.meterlens
 - extendedWaitUntil:
     visible: "Create Tariff Plan"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/24_tariff_dialog_create"
+- takeScreenshot: "24_tariff_dialog_create"
 - tapOn: "Multi-Tier & TOU"
 - tapOn: "Tariff Name (e.g. City Electric TOU)"
 - inputText: "Audit Peak TOU"
@@ -68,7 +71,7 @@ appId: io.appfactory.meterlens
     element: "Audit Peak TOU"
     direction: DOWN
 - assertVisible: "Audit Peak TOU"
-- takeScreenshot: "maestro-artifacts/buttons/25_analytics_tariff_created"
+- takeScreenshot: "25_analytics_tariff_created"
 
 # Edit first tariff and save, then delete first tariff to verify both icon buttons
 - tapOn:
@@ -81,9 +84,10 @@ appId: io.appfactory.meterlens
     element: "Save Tariff"
     direction: DOWN
 - tapOn: "Save Tariff"
-- extendedWaitUntil:
-    visible: "Tariff Studio (5)"
-    timeout: 5000
+- scrollUntilVisible:
+    element: "Tariff Studio (5)"
+    direction: UP
+- assertVisible: "Tariff Studio (5)"
 
 - tapOn:
     text: "Delete tariff"
@@ -91,7 +95,7 @@ appId: io.appfactory.meterlens
 - extendedWaitUntil:
     visible: "Tariff Studio (4)"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/26_analytics_tariff_deleted"
+- takeScreenshot: "26_analytics_tariff_deleted"
 
 # Navigate to Meters -> tap Home FAB ("Scan Meter OCR") -> exercise OCR controls
 - tapOn: "Meters"
@@ -102,7 +106,7 @@ appId: io.appfactory.meterlens
 - extendedWaitUntil:
     visible: "On-Device Meter OCR"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/27_ocr_scanner_initial"
+- takeScreenshot: "27_ocr_scanner_initial"
 
 - tapOn: "Torch"
 - tapOn: "Freeze"
@@ -115,10 +119,10 @@ appId: io.appfactory.meterlens
     element: "Test 7-Seg LCD"
     direction: DOWN
 - tapOn: "Test 7-Seg LCD"
-- extendedWaitUntil:
-    visible: "Detected: 01651.4 kWh"
-    timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/28_ocr_seven_seg_decoded"
+- scrollUntilVisible:
+    element: "Detected: 01651.4 kWh"
+    direction: DOWN
+- takeScreenshot: "28_ocr_seven_seg_decoded"
 
 - scrollUntilVisible:
     element: "Increment selected digit"
@@ -127,7 +131,7 @@ appId: io.appfactory.meterlens
 - extendedWaitUntil:
     visible: "Detected: 11651.4 kWh"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/29_ocr_digit_incremented"
+- takeScreenshot: "29_ocr_digit_incremented"
 
 - tapOn: "Decrement selected digit"
 - extendedWaitUntil:
@@ -141,30 +145,31 @@ appId: io.appfactory.meterlens
     element: "Test Drum + Glare"
     direction: DOWN
 - tapOn: "Test Drum + Glare"
-- extendedWaitUntil:
-    visible: "Save + Proof"
-    timeout: 10000
-- assertVisible: "Detected: .*"
-- takeScreenshot: "maestro-artifacts/buttons/30_ocr_drum_glare_decoded"
-
 - scrollUntilVisible:
     element: "Save + Proof"
     direction: DOWN
+- assertVisible: "Detected: .*"
+- takeScreenshot: "30_ocr_drum_glare_decoded"
+
 - tapOn: "Save + Proof"
 - extendedWaitUntil:
-    visible: "READING LEDGER (6)"
+    visible: "Main Panel Electric"
     timeout: 10000
+- scrollUntilVisible:
+    element: "READING LEDGER (6)"
+    direction: DOWN
+- assertVisible: "READING LEDGER (6)"
 - scrollUntilVisible:
     element: "Proof"
     direction: DOWN
 - assertVisible: "Proof"
-- takeScreenshot: "maestro-artifacts/buttons/31_detail_ocr_proof_saved"
+- takeScreenshot: "31_detail_ocr_proof_saved"
 
 - tapOn: "Proof"
 - extendedWaitUntil:
     visible: "Photo Proof Evidence"
     timeout: 10000
 - assertVisible: "SHA-256: .*"
-- takeScreenshot: "maestro-artifacts/buttons/32_photo_proof_viewer"
+- takeScreenshot: "32_photo_proof_viewer"
 - tapOn: "Close photo proof"
 - assertNotVisible: "Photo Proof Evidence"

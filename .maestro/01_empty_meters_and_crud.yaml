@@ -9,14 +9,14 @@ appId: io.appfactory.meterlens
 - assertVisible: "Precision Utility Meter Ledger"
 - assertVisible: "Add Meter"
 - assertVisible: "Sample Home"
-- takeScreenshot: "maestro-artifacts/buttons/01_meters_empty_state"
+- takeScreenshot: "01_meters_empty_state"
 
 # Open Add Meter dialog and configure meter hardware/utility options
 - tapOn: "Add Meter"
 - extendedWaitUntil:
     visible: "Add Utility Meter"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/02_meter_dialog_open"
+- takeScreenshot: "02_meter_dialog_open"
 - tapOn: "Water"
 - tapOn: "m³"
 - tapOn: "Rolling Drum"
@@ -44,7 +44,7 @@ appId: io.appfactory.meterlens
     visible: "Audit Water Meter"
     timeout: 10000
 - assertVisible: "1 active meter(s) · FREE Tier"
-- takeScreenshot: "maestro-artifacts/buttons/03_meters_created_audit_meter"
+- takeScreenshot: "03_meters_created_audit_meter"
 
 # Open Meter Detail & test Edit Meter
 - tapOn: "Audit Water Meter"
@@ -52,7 +52,7 @@ appId: io.appfactory.meterlens
     visible: "READING LEDGER (0)"
     timeout: 10000
 - assertVisible: "CURRENT REGISTER (ROLLING DRUM)"
-- takeScreenshot: "maestro-artifacts/buttons/04_detail_new_meter"
+- takeScreenshot: "04_detail_new_meter"
 
 - tapOn: "Edit Meter"
 - extendedWaitUntil:
@@ -69,7 +69,7 @@ appId: io.appfactory.meterlens
 - extendedWaitUntil:
     visible: "Audit Water Edited"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/05_detail_edited_meter"
+- takeScreenshot: "05_detail_edited_meter"
 
 # Open Log Reading, test empty validation, then save dual-register rollover reading
 - tapOn: "Log Reading"
@@ -81,7 +81,7 @@ appId: io.appfactory.meterlens
     direction: DOWN
 - tapOn: "Save Reading"
 - assertVisible: "Enter a valid non-negative reading"
-- takeScreenshot: "maestro-artifacts/buttons/06_log_validation_error"
+- takeScreenshot: "06_log_validation_error"
 
 - scrollUntilVisible:
     element: "Day / Peak Reading (m³)"
@@ -108,7 +108,7 @@ appId: io.appfactory.meterlens
     visible: "READING LEDGER (1)"
     timeout: 10000
 - assertVisible: "0000250 m³"
-- takeScreenshot: "maestro-artifacts/buttons/07_detail_reading_saved"
+- takeScreenshot: "07_detail_reading_saved"
 
 # Delete individual reading
 - scrollUntilVisible:
@@ -118,7 +118,7 @@ appId: io.appfactory.meterlens
 - extendedWaitUntil:
     visible: "READING LEDGER (0)"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/08_detail_reading_deleted"
+- takeScreenshot: "08_detail_reading_deleted"
 
 # Delete meter dialog Cancel then Confirm
 - scrollUntilVisible:
@@ -139,4 +139,4 @@ appId: io.appfactory.meterlens
     visible: "Precision Utility Meter Ledger"
     timeout: 10000
 - assertNotVisible: "Audit Water Edited"
-- takeScreenshot: "maestro-artifacts/buttons/09_meters_after_delete"
+- takeScreenshot: "09_meters_after_delete"
