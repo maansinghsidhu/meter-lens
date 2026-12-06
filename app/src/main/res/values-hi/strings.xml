@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">रात / ऑफ़-पीक</string>
     <string name="tariff_line_solar_export">सोलर निर्यात क्रेडिट</string>
     <string name="tariff_line_overflow_tier">अतिरिक्त स्लैब</string>
+    <string name="tariff_line_standing_charge_format">स्थायी शुल्क (%1$s दिन)</string>
 
     <!-- गोपनीयता, खाता हटाना और सुगम्यता -->
     <string name="action_close">बंद करें</string>

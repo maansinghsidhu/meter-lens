@@ -60,6 +60,7 @@ class LocalizationTest {
             val langTitle = localized.getString(R.string.settings_language_title)
             val footerSample = localized.getString(R.string.meters_status_footer_format, 4, "PRO")
             val confSample = localized.getString(R.string.ocr_confidence_format, 95)
+            val standingSample = localized.getString(R.string.tariff_line_standing_charge_format, "30")
             assertFalse("Blank app_name for ${locale.languageTag}", appName.isBlank())
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
@@ -70,6 +71,10 @@ class LocalizationTest {
             assertTrue(
                 "Missing formatted percent for ${locale.languageTag}",
                 confSample.contains("95") || confSample.contains("٩٥"),
+            )
+            assertTrue(
+                "Missing formatted days for ${locale.languageTag}",
+                standingSample.contains("30") || standingSample.contains("٣٠"),
             )
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
         }

@@ -6,3 +6,6 @@ keystore.properties
 .gradle/
 build/
 app/build/
+graphify-out/
+maestro-artifacts/
+.qa-artifacts/

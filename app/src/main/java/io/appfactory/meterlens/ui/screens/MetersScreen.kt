@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.engine.SevenSegmentAndDrumClassifier
@@ -297,19 +298,21 @@ private fun MetersEmptyStateCard(onAddMeter: () -> Unit, onLoadSampleHome: () ->
             ) {
                 Button(
                     onClick = onAddMeter,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.meters_add_btn))
+                    Text(stringResource(R.string.meters_add_btn), textAlign = TextAlign.Center, maxLines = 2)
                 }
                 OutlinedButton(
                     onClick = onLoadSampleHome,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(Icons.Default.Home, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.meters_sample_home_btn))
+                    Text(stringResource(R.string.meters_sample_home_btn), textAlign = TextAlign.Center, maxLines = 2)
                 }
             }
         }
@@ -367,22 +370,26 @@ private fun MeterLedgerCard(
             ) {
                 OutlinedButton(
                     onClick = onQuickLog,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.meters_log_reading_btn))
+                    Text(stringResource(R.string.meters_log_reading_btn), textAlign = TextAlign.Center, maxLines = 2)
                 }
                 Button(
                     onClick = onScanOcr,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        stringResource(
+                        text = stringResource(
                             if (tier == AppTier.PRO) R.string.meters_scan_ocr_btn else R.string.meters_ocr_pro_btn,
                         ),
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
                     )
                 }
             }

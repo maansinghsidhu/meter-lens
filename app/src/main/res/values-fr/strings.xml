@@ -176,7 +176,7 @@
     <string name="settings_tier_title">Offre et architecture tarifaire</string>
     <string name="settings_tier_status_format">Niveau actif : %1$s · Source : %2$s · Play Billing actif : %3$s</string>
     <string name="settings_tier_free_chip">Base Gratuite</string>
-    <string name="settings_tier_pro_chip">Pro Preview</string>
+    <string name="settings_tier_pro_chip">Aperçu Pro</string>
     <string name="settings_dist_title">Distribution et isolation</string>
     <string name="settings_dist_channel_format">Canal : %1$s · ID locataire : %2$s</string>
     <string name="settings_dist_foss_note" formatted="false">Version FOSS 100% open source : sans GMS, sans Firebase, sans traceur et sans permission INTERNET. Relevés, tarifs et photos restent sur l\'appareil.</string>
@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">Nuit / Heures Creuses</string>
     <string name="tariff_line_solar_export">Crédit d\'export solaire</string>
     <string name="tariff_line_overflow_tier">Tranche supérieure</string>
+    <string name="tariff_line_standing_charge_format">Abonnement (%1$s j)</string>
 
     <!-- Confidentialité, suppression de compte et accessibilité -->
     <string name="action_close">Fermer</string>

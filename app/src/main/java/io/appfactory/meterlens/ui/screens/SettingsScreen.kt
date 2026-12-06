@@ -62,6 +62,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.appfactory.meterlens.BuildConfig
@@ -567,30 +568,47 @@ private fun DataPortabilityCard(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(stringResource(R.string.settings_data_title), style = MaterialTheme.typography.titleMedium)
+            val btnPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedButton(onClick = onImportCsv, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = onImportCsv,
+                    contentPadding = btnPadding,
+                    modifier = Modifier.weight(1f),
+                ) {
                     Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.settings_import_csv_btn))
+                    Text(stringResource(R.string.settings_import_csv_btn), textAlign = TextAlign.Center, maxLines = 2)
                 }
-                OutlinedButton(onClick = onExportCsv, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = onExportCsv,
+                    contentPadding = btnPadding,
+                    modifier = Modifier.weight(1f),
+                ) {
                     Icon(Icons.Default.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.settings_export_csv_btn))
+                    Text(stringResource(R.string.settings_export_csv_btn), textAlign = TextAlign.Center, maxLines = 2)
                 }
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedButton(onClick = onExportJson, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.settings_backup_json_btn))
+                OutlinedButton(
+                    onClick = onExportJson,
+                    contentPadding = btnPadding,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(R.string.settings_backup_json_btn), textAlign = TextAlign.Center, maxLines = 2)
                 }
-                OutlinedButton(onClick = onRestoreJson, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.settings_restore_json_btn))
+                OutlinedButton(
+                    onClick = onRestoreJson,
+                    contentPadding = btnPadding,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(R.string.settings_restore_json_btn), textAlign = TextAlign.Center, maxLines = 2)
                 }
             }
             TextButton(onClick = onLoadSampleHome) {

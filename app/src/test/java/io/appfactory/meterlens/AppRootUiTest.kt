@@ -160,6 +160,12 @@ class AppRootUiTest {
         composeRule.onNodeWithText("Log Reading").performClick()
         waitForText(composeRule, "Log Meter Reading")
 
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        waitForText(composeRule, "READING LEDGER", substring = true)
+
+        composeRule.onNodeWithText("Log Reading").performClick()
+        waitForText(composeRule, "Log Meter Reading")
+
         composeRule.onNodeWithText("Counter Reading (kWh)").performScrollTo().performTextReplacement("16999.5")
         composeRule.onNodeWithText("Notes (optional)").performScrollTo().performTextInput("Preserved meter note")
         composeRule.waitForIdle()

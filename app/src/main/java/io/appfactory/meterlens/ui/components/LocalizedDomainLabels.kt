@@ -51,11 +51,15 @@ fun localizedAnomalyExplanation(anomaly: AnomalyAssessment): String {
 }
 
 @Composable
-fun localizedTariffLineLabel(rawLabel: String): String = when (rawLabel) {
-    "Standard Rate" -> stringResource(R.string.tariff_line_standard_rate)
-    "Day / Peak" -> stringResource(R.string.tariff_line_day_peak)
-    "Night / Off-Peak" -> stringResource(R.string.tariff_line_night_offpeak)
-    "Solar Export Credit" -> stringResource(R.string.tariff_line_solar_export)
-    "Overflow Tier" -> stringResource(R.string.tariff_line_overflow_tier)
+fun localizedTariffLineLabel(rawLabel: String): String = when {
+    rawLabel == "Standard Rate" -> stringResource(R.string.tariff_line_standard_rate)
+    rawLabel == "Day / Peak" -> stringResource(R.string.tariff_line_day_peak)
+    rawLabel == "Night / Off-Peak" -> stringResource(R.string.tariff_line_night_offpeak)
+    rawLabel == "Solar Export Credit" -> stringResource(R.string.tariff_line_solar_export)
+    rawLabel == "Overflow Tier" -> stringResource(R.string.tariff_line_overflow_tier)
+    rawLabel.startsWith("Standing Charge (") && rawLabel.endsWith("d)") -> {
+        val days = rawLabel.removePrefix("Standing Charge (").removeSuffix("d)")
+        stringResource(R.string.tariff_line_standing_charge_format, days)
+    }
     else -> rawLabel
 }

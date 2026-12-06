@@ -174,6 +174,7 @@ private fun AppRootHost(
             state = state,
             mainVm = mainVm,
             navigateTo = navigateTo,
+            onNavigateBack = { activeDest = resolveBackTarget(activeDest, previousDest, activeMeterId) },
             onSelectMeterId = { activeMeterId = it },
             onShowCreateMeter = { showCreateMeter = true },
             onEditMeterId = { editMeterId = it },
@@ -219,6 +220,7 @@ private fun rememberAppNavCallbacks(
     state: MeterLensUiState,
     mainVm: MeterLensViewModel,
     navigateTo: (AppNavDestination) -> Unit,
+    onNavigateBack: () -> Unit,
     onSelectMeterId: (String?) -> Unit,
     onShowCreateMeter: () -> Unit,
     onEditMeterId: (String?) -> Unit,
@@ -226,6 +228,7 @@ private fun rememberAppNavCallbacks(
     onEditTariffId: (String?) -> Unit,
 ): AppNavCallbacks = AppNavCallbacks(
     onNavigate = navigateTo,
+    onNavigateBack = onNavigateBack,
     onSelectMeter = { id ->
         onSelectMeterId(id)
         navigateTo(AppNavDestination.METER_DETAIL)
@@ -263,6 +266,7 @@ private fun resolveBackTarget(
 
 private data class AppNavCallbacks(
     val onNavigate: (AppNavDestination) -> Unit,
+    val onNavigateBack: () -> Unit,
     val onSelectMeter: (String) -> Unit,
     val onQuickLog: (String) -> Unit,
     val onNavigateOcr: (String?) -> Unit,
@@ -523,7 +527,7 @@ private fun RenderLogReading(
         meters = state.meters,
         initialMeterId = activeMeterId,
         latestValuesByMeter = latestMap,
-        onBack = { callbacks.onNavigate(AppNavDestination.METERS) },
+        onBack = callbacks.onNavigateBack,
         onAddMeterFirst = {
             callbacks.onNavigate(AppNavDestination.METERS)
             callbacks.onCreateMeter()
@@ -567,7 +571,7 @@ private fun RenderOcrScan(
         pendingSharedUri = state.pendingSharedImageUri,
         ocrState = ocrState,
         onConsumeSharedUri = { mainVm.setPendingSharedImage(null) },
-        onBack = { callbacks.onNavigate(AppNavDestination.METERS) },
+        onBack = callbacks.onNavigateBack,
         onAddMeterFirst = {
             callbacks.onNavigate(AppNavDestination.METERS)
             callbacks.onCreateMeter()

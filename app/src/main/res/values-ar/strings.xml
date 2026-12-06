@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">الليل / خارج الذروة</string>
     <string name="tariff_line_solar_export">رصيد التصدير الشمسي</string>
     <string name="tariff_line_overflow_tier">شريحة الفائض</string>
+    <string name="tariff_line_standing_charge_format">الرسوم الثابتة (%1$s يوم)</string>
 
     <!-- الخصوصية وحذف الحساب وإمكانية الوصول -->
     <string name="action_close">إغلاق</string>

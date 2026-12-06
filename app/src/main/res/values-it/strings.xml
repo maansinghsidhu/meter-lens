@@ -176,7 +176,7 @@
     <string name="settings_tier_title">Livello e architettura di pagamento</string>
     <string name="settings_tier_status_format">Livello attivo: %1$s · Origine: %2$s · Play Billing attivo: %3$s</string>
     <string name="settings_tier_free_chip">Base Gratis</string>
-    <string name="settings_tier_pro_chip">Pro Preview</string>
+    <string name="settings_tier_pro_chip">Anteprima Pro</string>
     <string name="settings_dist_title">Distribuzione e isolamento tenant</string>
     <string name="settings_dist_channel_format">Canale: %1$s · ID tenant: %2$s</string>
     <string name="settings_dist_foss_note" formatted="false">Build FOSS 100% open source: zero GMS, zero Firebase, zero tracker e nessun permesso INTERNET. Letture, tariffe e foto restano sul dispositivo.</string>
@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">Notte / Fuori punta</string>
     <string name="tariff_line_solar_export">Credito scambio solare</string>
     <string name="tariff_line_overflow_tier">Scaglione extra</string>
+    <string name="tariff_line_standing_charge_format">Quota fissa (%1$s g)</string>
 
     <!-- Privacy, eliminazione account e accessibilità -->
     <string name="action_close">Chiudi</string>

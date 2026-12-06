@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">Malam / Luar Puncak</string>
     <string name="tariff_line_solar_export">Kredit Ekspor Surya</string>
     <string name="tariff_line_overflow_tier">Lapisan Lebih</string>
+    <string name="tariff_line_standing_charge_format">Biaya Tetap (%1$s hr)</string>
 
     <!-- Privasi, Penghapusan Akun & Aksesibilitas -->
     <string name="action_close">Tutup</string>

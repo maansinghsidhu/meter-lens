@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">夜间 / 谷时</string>
     <string name="tariff_line_solar_export">光伏上网补贴</string>
     <string name="tariff_line_overflow_tier">超额阶梯</string>
+    <string name="tariff_line_standing_charge_format">固定基本费 (%1$s天)</string>
 
     <!-- 隐私政策、账号删除与无障碍 -->
     <string name="action_close">关闭</string>
