@@ -176,7 +176,7 @@
     <string name="settings_tier_title">Stufe &amp; Abrechnungsarchitektur</string>
     <string name="settings_tier_status_format">Aktive Stufe: %1$s · Quelle: %2$s · Play Billing aktiv: %3$s</string>
     <string name="settings_tier_free_chip">Free Basis</string>
-    <string name="settings_tier_pro_chip">Pro Preview</string>
+    <string name="settings_tier_pro_chip">Pro-Vorschau</string>
     <string name="settings_dist_title">Distribution &amp; Mandantentrennung</string>
     <string name="settings_dist_channel_format">Kanal: %1$s · Mandanten-ID: %2$s</string>
     <string name="settings_dist_foss_note" formatted="false">100% Open-Source-FOSS-Build: kein GMS, kein Firebase, keine Tracker und keine INTERNET-Berechtigung. Alle Daten bleiben lokal auf dem Gerät.</string>
@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">Nacht / NT</string>
     <string name="tariff_line_solar_export">Solareinspeisevergütung</string>
     <string name="tariff_line_overflow_tier">Überschreitungsstufe</string>
+    <string name="tariff_line_standing_charge_format">Grundgebühr (%1$s T.)</string>
 
     <!-- Datenschutz, Kontolöschung & Barrierefreiheit -->
     <string name="action_close">Schließen</string>

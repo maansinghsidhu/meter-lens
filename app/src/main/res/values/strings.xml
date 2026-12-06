@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">Night / Off-Peak</string>
     <string name="tariff_line_solar_export">Solar Export Credit</string>
     <string name="tariff_line_overflow_tier">Overflow Tier</string>
+    <string name="tariff_line_standing_charge_format">Standing Charge (%1$sd)</string>
 
     <!-- Privacy Policy, Account Deletion & Accessibility -->
     <string name="action_close">Close</string>

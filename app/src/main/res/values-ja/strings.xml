@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">夜間 / オフピーク</string>
     <string name="tariff_line_solar_export">太陽光売電クレジット</string>
     <string name="tariff_line_overflow_tier">超過段階</string>
+    <string name="tariff_line_standing_charge_format">基本料金 (%1$s日)</string>
 
     <!-- プライバシー・アカウント削除・アクセシビリティ -->
     <string name="action_close">閉じる</string>

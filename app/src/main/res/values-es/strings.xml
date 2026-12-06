@@ -176,7 +176,7 @@
     <string name="settings_tier_title">Nivel y arquitectura de pago</string>
     <string name="settings_tier_status_format">Nivel activo: %1$s · Origen: %2$s · Play Billing activo: %3$s</string>
     <string name="settings_tier_free_chip">Núcleo Gratis</string>
-    <string name="settings_tier_pro_chip">Pro Preview</string>
+    <string name="settings_tier_pro_chip">Vista previa Pro</string>
     <string name="settings_dist_title">Distribución y aislamiento</string>
     <string name="settings_dist_channel_format">Canal: %1$s · ID de inquilino: %2$s</string>
     <string name="settings_dist_foss_note" formatted="false">Compilación FOSS 100% código abierto: cero GMS, cero Firebase, cero rastreadores y sin permiso INTERNET. Todas las lecturas, tarifas y fotos se quedan en el dispositivo.</string>
@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">Noche / Valle</string>
     <string name="tariff_line_solar_export">Crédito de exportación solar</string>
     <string name="tariff_line_overflow_tier">Tramo excedente</string>
+    <string name="tariff_line_standing_charge_format">Cargo fijo (%1$s d)</string>
 
     <!-- Privacidad, eliminación de cuenta y accesibilidad -->
     <string name="action_close">Cerrar</string>

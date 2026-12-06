@@ -144,7 +144,7 @@ class OcrScannerViewModel(private val appContext: Context, private val container
                 _state.value = _state.value.copy(statusNote = errMsg)
                 return@launch
             }
-            val style = meter?.displayStyle ?: _state.value.displayStyle
+            val style = _state.value.displayStyle
             runCatching {
                 container.meterOcrEngine.recognizeBitmap(
                     bitmap = bmp,
@@ -175,11 +175,16 @@ class OcrScannerViewModel(private val appContext: Context, private val container
         }
     }
 
-    fun runSampleDialDemo(sampleDigits: String, meter: UtilityMeter?, addGlare: Boolean = false) {
+    fun runSampleDialDemo(
+        sampleDigits: String,
+        meter: UtilityMeter?,
+        addGlare: Boolean = false,
+        forcedDisplayStyle: MeterDisplayStyle? = null,
+    ) {
         viewModelScope.launch {
             val dialDigits = meter?.dialDigits ?: 6
             val decimals = meter?.decimalPlaces ?: 1
-            val style = meter?.displayStyle ?: _state.value.displayStyle
+            val style = forcedDisplayStyle ?: _state.value.displayStyle
             val padded = sampleDigits.filter { it.isDigit() }.padStart(dialDigits, '0').take(dialDigits)
             val bmp = BitmapLumaExtractor.createSampleDialBitmap(padded, style, addGlare)
             val res =

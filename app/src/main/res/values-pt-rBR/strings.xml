@@ -176,7 +176,7 @@
     <string name="settings_tier_title">Nível e arquitetura de assinatura</string>
     <string name="settings_tier_status_format">Nível ativo: %1$s · Origem: %2$s · Play Billing ativo: %3$s</string>
     <string name="settings_tier_free_chip">Núcleo Grátis</string>
-    <string name="settings_tier_pro_chip">Pro Preview</string>
+    <string name="settings_tier_pro_chip">Prévia Pro</string>
     <string name="settings_dist_title">Distribuição e isolamento</string>
     <string name="settings_dist_channel_format">Canal: %1$s · ID do locatário: %2$s</string>
     <string name="settings_dist_foss_note" formatted="false">Compilação FOSS 100% código aberto: zero GMS, zero Firebase, zero rastreadores e sem permissão INTERNET. Leituras, tarifas e fotos ficam apenas no aparelho.</string>
@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">Noite / Fora de Ponta</string>
     <string name="tariff_line_solar_export">Crédito solar injetado</string>
     <string name="tariff_line_overflow_tier">Faixa excedente</string>
+    <string name="tariff_line_standing_charge_format">Taxa fixa (%1$s d)</string>
 
     <!-- Privacidade, exclusão de conta e acessibilidade -->
     <string name="action_close">Fechar</string>

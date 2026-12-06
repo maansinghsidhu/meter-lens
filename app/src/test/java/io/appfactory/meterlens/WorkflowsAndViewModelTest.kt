@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.meterlens.data.local.MeterLensDatabase
+import io.appfactory.meterlens.domain.model.MeterDisplayStyle
 import io.appfactory.meterlens.domain.sample.SampleHomeGenerator
 import io.appfactory.meterlens.ui.viewmodel.MeterLensViewModel
 import io.appfactory.meterlens.ui.viewmodel.OcrDigitAction
@@ -69,6 +70,18 @@ class WorkflowsAndViewModelTest {
         ocrVm.handleDigitAction(OcrDigitAction.Cycle(index = 0, decimalPlaces = meter.decimalPlaces))
         val afterCycle = ocrVm.state.value.ocrResult!!.formattedValue
         assertNotEquals(afterStep, afterCycle)
+
+        ocrVm.runSampleDialDemo(
+            sampleDigits = "004648",
+            meter = meter,
+            addGlare = true,
+            forcedDisplayStyle = MeterDisplayStyle.MECHANICAL_DRUM,
+        )
+        awaitCondition {
+            ocrVm.state.value.displayStyle == MeterDisplayStyle.MECHANICAL_DRUM &&
+                ocrVm.state.value.ocrResult?.displayStyle == MeterDisplayStyle.MECHANICAL_DRUM
+        }
+        assertEquals(MeterDisplayStyle.MECHANICAL_DRUM, ocrVm.state.value.displayStyle)
 
         val defaultNote = "Align meter digits inside the reticle band"
         val missingUri = Uri.fromFile(File(context.cacheDir, "missing_ocr_photo.jpg"))

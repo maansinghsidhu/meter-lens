@@ -65,6 +65,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.appfactory.meterlens.BuildConfig
@@ -100,7 +101,7 @@ fun OcrScanScreen(
     onCameraUnavailable: () -> Unit,
     onLiveFrame: suspend (Bitmap, UtilityMeter?) -> Unit,
     onAnalyzeUri: (Uri, UtilityMeter?) -> Unit,
-    onRunSampleDial: (String, UtilityMeter?, Boolean) -> Unit,
+    onRunSampleDial: (String, UtilityMeter?, Boolean, MeterDisplayStyle?) -> Unit,
     onSelectDigit: (Int) -> Unit,
     onCycleDigit: (Int, Int) -> Unit,
     onStepDigit: (Int, Int, Int) -> Unit,
@@ -125,6 +126,9 @@ fun OcrScanScreen(
         }
     }
     val activeMeter = meters.firstOrNull { it.id == selectedMeterId } ?: meters.firstOrNull()
+    LaunchedEffect(activeMeter?.id) {
+        activeMeter?.let { onSetDisplayStyle(it.displayStyle) }
+    }
 
     var hasCameraPermission by remember {
         mutableStateOf(
@@ -203,7 +207,7 @@ private fun OcrScannerListBody(
     onCameraUnavailable: () -> Unit,
     onLiveFrame: suspend (Bitmap, UtilityMeter?) -> Unit,
     onPickPhoto: () -> Unit,
-    onRunSampleDial: (String, UtilityMeter?, Boolean) -> Unit,
+    onRunSampleDial: (String, UtilityMeter?, Boolean, MeterDisplayStyle?) -> Unit,
     onSelectDigit: (Int) -> Unit,
     onCycleDigit: (Int, Int) -> Unit,
     onStepDigit: (Int, Int, Int) -> Unit,
@@ -243,8 +247,12 @@ private fun OcrScannerListBody(
                 onCameraUnavailable = onCameraUnavailable,
                 onLiveFrame = { bmp -> onLiveFrame(bmp, activeMeter) },
                 onPickPhoto = onPickPhoto,
-                onSampleSevenSeg = { onRunSampleDial("016514", activeMeter, false) },
-                onSampleGlareDrum = { onRunSampleDial("004648", activeMeter, true) },
+                onSampleSevenSeg = {
+                    onRunSampleDial("016514", activeMeter, false, MeterDisplayStyle.SEVEN_SEGMENT_LCD)
+                },
+                onSampleGlareDrum = {
+                    onRunSampleDial("004648", activeMeter, true, MeterDisplayStyle.MECHANICAL_DRUM)
+                },
                 onAddMeterFirst = onAddMeterFirst,
             )
         }
@@ -530,6 +538,7 @@ private fun OcrViewportActionButtons(
     onSampleSevenSeg: () -> Unit,
     onSampleGlareDrum: () -> Unit,
 ) {
+    val compactPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -537,6 +546,7 @@ private fun OcrViewportActionButtons(
     ) {
         OutlinedButton(
             onClick = onToggleTorch,
+            contentPadding = compactPadding,
             modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp),
         ) {
             Icon(
@@ -545,10 +555,11 @@ private fun OcrViewportActionButtons(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(4.dp))
-            Text(stringResource(R.string.ocr_torch_btn))
+            Text(stringResource(R.string.ocr_torch_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = onToggleFreeze,
+            contentPadding = compactPadding,
             modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp),
         ) {
             Icon(
@@ -557,15 +568,20 @@ private fun OcrViewportActionButtons(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(4.dp))
-            Text(stringResource(if (isFrozen) R.string.ocr_live_btn else R.string.ocr_freeze_btn))
+            Text(
+                stringResource(if (isFrozen) R.string.ocr_live_btn else R.string.ocr_freeze_btn),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         OutlinedButton(
             onClick = onPickPhoto,
+            contentPadding = compactPadding,
             modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp),
         ) {
             Icon(Icons.Default.PhotoLibrary, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text(stringResource(R.string.ocr_photo_btn))
+            Text(stringResource(R.string.ocr_photo_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     FlowRow(
@@ -573,11 +589,19 @@ private fun OcrViewportActionButtons(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        OutlinedButton(onClick = onSampleSevenSeg, modifier = Modifier.weight(1f)) {
-            Text(stringResource(R.string.ocr_test_seven_seg_btn))
+        OutlinedButton(
+            onClick = onSampleSevenSeg,
+            contentPadding = compactPadding,
+            modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp),
+        ) {
+            Text(stringResource(R.string.ocr_test_seven_seg_btn), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        OutlinedButton(onClick = onSampleGlareDrum, modifier = Modifier.weight(1f)) {
-            Text(stringResource(R.string.ocr_test_drum_glare_btn))
+        OutlinedButton(
+            onClick = onSampleGlareDrum,
+            contentPadding = compactPadding,
+            modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp),
+        ) {
+            Text(stringResource(R.string.ocr_test_drum_glare_btn), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }

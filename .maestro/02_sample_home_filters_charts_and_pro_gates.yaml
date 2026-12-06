@@ -1,0 +1,101 @@
+appId: io.appfactory.meterlens
+---
+# Flow 2: Sample Home, Filter Chips, Hero + Meter, Free Pro Gates, Chart Granularity, PDF Export & Alert Badge
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "MeterLens"
+    timeout: 15000
+- tapOn: "Sample Home"
+- extendedWaitUntil:
+    visible: "Main Panel Electric"
+    timeout: 10000
+- assertVisible: "Basement Water Main"
+- takeScreenshot: "maestro-artifacts/buttons/10_meters_sample_home"
+
+# Filter chips: Water -> Heating (empty) -> Show All Meters
+- tapOn: "Water"
+- assertVisible: "Basement Water Main"
+- assertNotVisible: "Main Panel Electric"
+- takeScreenshot: "maestro-artifacts/buttons/11_meters_filter_water"
+
+- tapOn: "Heating"
+- extendedWaitUntil:
+    visible: "No meters match Heating"
+    timeout: 5000
+- assertVisible: "Show All Meters"
+- takeScreenshot: "maestro-artifacts/buttons/12_meters_filter_empty"
+
+- tapOn: "Show All Meters"
+- extendedWaitUntil:
+    visible: "Main Panel Electric"
+    timeout: 5000
+
+# Hero + Meter button open & cancel
+- tapOn: "Meter"
+- extendedWaitUntil:
+    visible: "Add Utility Meter"
+    timeout: 5000
+- tapOn: "Cancel"
+
+# Free tier OCR Pro Gate dialog
+- tapOn:
+    text: "OCR (Pro)"
+    index: 0
+- extendedWaitUntil:
+    visible: "Camera Meter OCR (MeterLens Pro)"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/13_pro_gate_ocr_dialog"
+- tapOn: "Stay on Free"
+
+# Open Meter Detail -> Chart Monthly/Daily -> PDF Pro Gate -> Enable Pro Preview -> PDF Share Sheet
+- tapOn: "Main Panel Electric"
+- extendedWaitUntil:
+    visible: "Normalized Consumption"
+    timeout: 10000
+- tapOn: "Monthly"
+- assertVisible: ".*2026.*"
+- takeScreenshot: "maestro-artifacts/buttons/14_detail_chart_monthly"
+- tapOn: "Daily"
+- takeScreenshot: "maestro-artifacts/buttons/15_detail_chart_daily"
+
+- scrollUntilVisible:
+    element: "PDF (Pro)"
+    direction: DOWN
+- tapOn: "PDF (Pro)"
+- extendedWaitUntil:
+    visible: "Photo-Proof PDF Dispute Report (MeterLens Pro)"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/16_pro_gate_pdf_dialog"
+- tapOn: "Enable Pro Preview"
+- extendedWaitUntil:
+    visible: "PDF Report"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/17_detail_pro_unlocked"
+
+# Trigger real PDF generation + Android sharesheet and return cleanly
+- tapOn: "PDF Report"
+- extendedWaitUntil:
+    visible: "Share Billing Dispute Report"
+    timeout: 10000
+    optional: true
+- takeScreenshot: "maestro-artifacts/buttons/18_detail_pdf_share_sheet"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Bill Forecast & Dispute Packet"
+    timeout: 10000
+
+# Navigate back to Meters and tap Pro Alert Badge to jump to Anomaly Radar
+- scrollUntilVisible:
+    element: "Back"
+    direction: UP
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible: "1 Alert(s)"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/19_meters_pro_alert_badge"
+- tapOn: "1 Alert(s)"
+- extendedWaitUntil:
+    visible: "Possible Water Leak Detected"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/20_analytics_leak_radar"

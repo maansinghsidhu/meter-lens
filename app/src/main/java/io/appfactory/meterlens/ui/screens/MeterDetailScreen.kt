@@ -43,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.appfactory.meterlens.R
 import io.appfactory.meterlens.domain.engine.SevenSegmentAndDrumClassifier
@@ -306,15 +307,23 @@ private fun HeroMeterDrumCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedButton(onClick = onLogReading, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = onLogReading,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.weight(1f),
+                ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.meters_log_reading_btn))
+                    Text(stringResource(R.string.meters_log_reading_btn), textAlign = TextAlign.Center, maxLines = 2)
                 }
-                Button(onClick = onScanOcr, modifier = Modifier.weight(1f)) {
+                Button(
+                    onClick = onScanOcr,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.weight(1f),
+                ) {
                     Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.meters_scan_ocr_btn))
+                    Text(stringResource(R.string.meters_scan_ocr_btn), textAlign = TextAlign.Center, maxLines = 2)
                 }
             }
         }
@@ -329,8 +338,14 @@ private fun ConsumptionChartCard(
     accent: androidx.compose.ui.graphics.Color,
 ) {
     val zone = ZoneId.systemDefault()
-    val shortDate = remember { DateTimeFormatter.ofPattern("MMM d", Locale.getDefault()) }
-    val points = remember(snapshot, granularity) { buildMeterChartPoints(snapshot, granularity, shortDate, zone) }
+    val locale = Locale.getDefault()
+    val shortDate = remember(locale) { DateTimeFormatter.ofPattern("MMM d", locale) }
+    val dailyTemplate = stringResource(R.string.detail_chart_secondary_daily_format)
+    val monthlyTemplate = stringResource(R.string.detail_chart_secondary_monthly_format)
+    val points =
+        remember(snapshot, granularity, dailyTemplate, monthlyTemplate, locale) {
+            buildMeterChartPoints(snapshot, granularity, shortDate, zone, dailyTemplate, monthlyTemplate)
+        }
 
     SwissHairlineCard {
         Column(
@@ -380,27 +395,26 @@ private fun ConsumptionChartCard(
     }
 }
 
+@Suppress("LongParameterList")
 private fun buildMeterChartPoints(
     snapshot: MeterAnalyticsSnapshot,
     granularity: ChartGranularity,
     shortDate: DateTimeFormatter,
     zone: ZoneId,
+    dailyTemplate: String,
+    monthlyTemplate: String,
 ): List<ChartBarPoint> = if (granularity == ChartGranularity.DAILY_RATE) {
     val recent = snapshot.intervals.takeLast(10)
     recent.mapIndexed { idx, interval ->
         val label = Instant.ofEpochMilli(interval.endMs).atZone(zone).format(shortDate)
         val isAnomaly = idx == recent.lastIndex && snapshot.anomaly.severity != AnomalySeverity.NORMAL
+        val deltaStr = String.format(Locale.US, "%.1f", interval.deltaUnits)
+        val daysStr = String.format(Locale.US, "%.0f", interval.daysSpan)
         ChartBarPoint(
             label = label,
             value = interval.dailyBurnRate,
             secondaryLabel =
-            String.format(
-                Locale.US,
-                "+%.1f %s / %.0fd",
-                interval.deltaUnits,
-                snapshot.meter.unit.symbol,
-                interval.daysSpan,
-            ),
+            String.format(Locale.getDefault(), dailyTemplate, deltaStr, snapshot.meter.unit.symbol, daysStr),
             isAnomaly = isAnomaly,
         )
     }
@@ -410,7 +424,7 @@ private fun buildMeterChartPoints(
         ChartBarPoint(
             label = bucket.label,
             value = bucket.totalUnits,
-            secondaryLabel = "${bucket.yearMonth} (${covered}d)",
+            secondaryLabel = String.format(Locale.getDefault(), monthlyTemplate, bucket.yearMonth, covered),
         )
     }
 }

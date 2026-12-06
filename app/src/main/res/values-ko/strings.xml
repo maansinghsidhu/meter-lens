@@ -344,6 +344,7 @@
     <string name="tariff_line_night_offpeak">야간 / 경부하</string>
     <string name="tariff_line_solar_export">태양광 송전 크레딧</string>
     <string name="tariff_line_overflow_tier">초과 구간</string>
+    <string name="tariff_line_standing_charge_format">기본 요금 (%1$s일)</string>
 
     <!-- 개인정보 보호, 계정 삭제 및 접근성 -->
     <string name="action_close">닫기</string>

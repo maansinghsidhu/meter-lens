@@ -1,0 +1,80 @@
+appId: io.appfactory.meterlens
+---
+# Flow 4: Settings screen — Tier Switcher, Reminders, Language Picker, Theme, Dynamic Color, Currency, Privacy Policy, Sample Home Reload
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "MeterLens"
+    timeout: 15000
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Tier & Billing Architecture"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/33_settings_top"
+
+# Tier switcher
+- tapOn: "Pro Preview"
+- assertVisible: "Active Tier: PRO.*"
+- tapOn: "Free Core"
+- assertVisible: "Active Tier: FREE.*"
+
+# Reading reminder switch, cycle day stepper, and Test Alert
+- scrollUntilVisible:
+    element: "1st-of-Month Reading Reminder"
+    direction: DOWN
+- tapOn: "1st-of-Month Reading Reminder"
+- tapOn: "Increase reminder cycle day"
+- assertVisible: "Cycle Day: 2"
+- tapOn: "Decrease reminder cycle day"
+- assertVisible: "Cycle Day: 1"
+- tapOn: "Test Alert"
+- tapOn:
+    text: "Allow"
+    optional: true
+- takeScreenshot: "maestro-artifacts/buttons/34_settings_reminders"
+
+# Language Picker Dialog
+- scrollUntilVisible:
+    element: "Language"
+    direction: DOWN
+- tapOn: "Change"
+- extendedWaitUntil:
+    visible: "Choose Language"
+    timeout: 5000
+- assertVisible: "System Default"
+- assertVisible: "العربية"
+- takeScreenshot: "maestro-artifacts/buttons/35_settings_language_dialog"
+- tapOn: "Cancel"
+
+# Theme, Dynamic Color & Currency
+- scrollUntilVisible:
+    element: "Drafting Theme & Currency"
+    direction: DOWN
+- tapOn: "Dark"
+- tapOn: "Material You Dynamic Color"
+- tapOn: "EUR"
+- takeScreenshot: "maestro-artifacts/buttons/36_settings_dark_eur"
+
+# Privacy Policy Dialog
+- scrollUntilVisible:
+    element: "Privacy Policy"
+    direction: DOWN
+- tapOn: "Privacy Policy"
+- extendedWaitUntil:
+    visible: "MeterLens Privacy Policy"
+    timeout: 5000
+- assertVisible: "Open Full Privacy Policy"
+- takeScreenshot: "maestro-artifacts/buttons/37_settings_privacy_dialog"
+- tapOn: "Close"
+
+# Load Sample Home from Settings and verify EUR currency & Dark theme on Meters
+- scrollUntilVisible:
+    element: "Load / Refresh 4 Sample Home Meters"
+    direction: UP
+- tapOn: "Load / Refresh 4 Sample Home Meters"
+- tapOn: "Meters"
+- extendedWaitUntil:
+    visible: "Main Panel Electric"
+    timeout: 10000
+- assertVisible: ".*€.*"
+- takeScreenshot: "maestro-artifacts/buttons/38_meters_dark_eur_persisted"

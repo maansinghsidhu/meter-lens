@@ -485,9 +485,11 @@ fun TariffEditorDialog(
                 )
                 TariffSelectorFields(form = form, isProUnlocked = isProUnlocked, onRequirePro = onRequirePro)
                 TariffNumericFields(form = form, currencyCode = currencyCode)
+                val fallbackName =
+                    "${stringResource(form.utilityType.displayNameRes)} ${stringResource(form.modelType.labelRes)}"
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
-                    Button(onClick = { onSave(buildTariffFromForm(initialTariff, form, currencyCode)) }) {
+                    Button(onClick = { onSave(buildTariffFromForm(initialTariff, form, currencyCode, fallbackName)) }) {
                         Text(stringResource(R.string.dialog_save_tariff_btn))
                     }
                 }
@@ -636,7 +638,12 @@ private fun parseSafeDecimal(raw: String, fallback: Double): Double {
     return if (parsed != null && parsed.isFinite() && parsed >= 0.0) parsed else fallback
 }
 
-private fun buildTariffFromForm(initial: UtilityTariff?, form: TariffFormState, currencyCode: String): UtilityTariff {
+private fun buildTariffFromForm(
+    initial: UtilityTariff?,
+    form: TariffFormState,
+    currencyCode: String,
+    fallbackName: String,
+): UtilityTariff {
     val now = System.currentTimeMillis()
     val primaryCents = (parseSafeDecimal(form.rateText, 0.18) * 100.0).coerceAtLeast(0.0)
     val nightCents = (parseSafeDecimal(form.nightText, 0.11) * 100.0).coerceAtLeast(0.0)
@@ -665,7 +672,7 @@ private fun buildTariffFromForm(initial: UtilityTariff?, form: TariffFormState, 
         }
     return UtilityTariff(
         id = initial?.id ?: ("tariff-" + UUID.randomUUID().toString().take(12)),
-        name = form.name.trim().ifEmpty { "${form.utilityType.displayName} ${form.modelType.label}" },
+        name = form.name.trim().ifEmpty { fallbackName },
         utilityType = form.utilityType,
         unit = form.utilityType.defaultUnit,
         currencyCode = currencyCode,
